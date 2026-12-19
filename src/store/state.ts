@@ -1,6 +1,9 @@
 import { defineStore } from 'pinia'
 import { name } from '@/../package.json'
 import Player from '@/services/enum/Player'
+import AstronautCount from '@/services/AstronautCount'
+import GoalProgress from '@/services/GoalProgress'
+import StructureCount from '@/services/StructureCount'
 
 export const useStateStore = defineStore(`${name}.state`, {
   state: () => {
@@ -49,4 +52,31 @@ export interface Turn {
   round: number
   turn: number
   player: Player
+}
+
+export interface BotPersistence {
+  cardDeck: CardDeckPersistence
+  botState: BotStatePersistence
+}
+export interface CardDeckPersistence {
+  pile: number[]
+  /** First card: starting card of the round */
+  played: number[]
+}
+export interface BotStatePersistence {
+  victoryPoints: number
+  reputation: number
+  development: number
+  goals: GoalProgress[]
+  astronautsAvailable: AstronautCount
+  astronautsBase: AstronautCount
+  structuresBuilt: StructureCount
+  marsModules: StructureCount
+  /** VP of the funded projects */
+  projects: number[]
+  energyLevel: number
+  tourists: number
+  cargoSlots: string[]
+  factories: string[]
+  skyWatchPosition: number
 }
