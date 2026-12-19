@@ -22,7 +22,7 @@ export default function* toMars(context : BotActionContext, slot : CorporationSl
   const { botState } = context
   const { vp = [], developmentLevels = [] } = CorporationCards.get(Corporation.TO_MARS, context.difficultyLevel)
   const victoryPoints = vp[0]
-  const structures = MODULES.filter(structure => botState.getStructuresInCrater(structure) > 0)
+  const structures = MODULES.filter(item => botState.getStructuresInCrater(item) > 0)
   if (structures.length == 0) {
     return CorporationActionResult.SKIPPED
   }

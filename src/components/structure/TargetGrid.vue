@@ -52,7 +52,7 @@ export default defineComponent({
   align-items: center;
   justify-content: center;
   height: var(--cell-size);
-  color: #777;
+  color: #444;
   background-color: #fff;
   border: 1px solid #777;
   border-radius: 0.25rem;

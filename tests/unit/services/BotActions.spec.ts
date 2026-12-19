@@ -155,7 +155,7 @@ describe('services/BotActions', () => {
 
     for (const [index, structure] of structures.entries()) {
       const { currentStep } = mockBotActions(params, structures.slice(0, index).map(() => notPossible))
-      expect(currentStep?.structure, structure).to.eq(structure)
+      expect(currentStep?.structure, `step ${index}`).to.eq(structure)
     }
     expect(mockBotActions(params, [notPossible, notPossible, notPossible]).currentStep?.action).to.eq(Action.VISIT_LUNAR_GATEWAY)
   })
@@ -214,8 +214,8 @@ describe('services/BotActions', () => {
     for (const [index, slot] of [A, B, C].entries()) {
       const decisions = [executed, ...[A, B, C].slice(0, index).map(() => notPossible)]
       const { currentStep } = mockBotActions(params, decisions)
-      expect(currentStep?.action, slot).to.eq(Action.CORPORATION_ACTION)
-      expect(currentStep?.slot, slot).to.eq(slot)
+      expect(currentStep?.action, `step ${index}`).to.eq(Action.CORPORATION_ACTION)
+      expect(currentStep?.slot, `step ${index}`).to.eq(slot)
     }
     const step5 = mockBotActions(params, [executed, notPossible, notPossible, notPossible])
     expect(step5.currentStep?.action).to.eq(Action.GAIN_ASTRONAUT)

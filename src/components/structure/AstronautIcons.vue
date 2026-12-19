@@ -40,7 +40,10 @@ export default defineComponent({
           .filter(item => item.count > 0)
     },
     description() : string {
-      return this.items.map(item => `${item.count} ${this.t(`astronautType.${item.astronaut}`)}`).join(', ')
+      return this.items.map(({ astronaut, count }) => {
+        const name = this.t(`astronautType.${astronaut}`)
+        return `${count} ${name}`
+      }).join(', ')
     }
   }
 })

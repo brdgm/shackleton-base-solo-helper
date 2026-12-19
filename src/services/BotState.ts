@@ -150,9 +150,9 @@ export default class BotState {
    * @returns Progress of the Goal marker advanced, or undefined if all goals are claimed
    */
   public advanceGoal(activeSlot : CorporationSlot, cardLetters : readonly CorporationSlot[]) : GoalProgress|undefined {
-    const openGoals = this._state.value.goals.filter(goal => goal.steps < GOAL_STEPS)
-    const minSteps = Math.min(...openGoals.map(goal => goal.steps))
-    const furthestBack = openGoals.filter(goal => goal.steps == minSteps)
+    const openGoals = this._state.value.goals.filter(item => item.steps < GOAL_STEPS)
+    const minSteps = Math.min(...openGoals.map(item => item.steps))
+    const furthestBack = openGoals.filter(item => item.steps == minSteps)
     const goal = openGoals.find(item => item.slot == activeSlot)
         ?? furthestBack.find(item => cardLetters.includes(item.slot))
         ?? furthestBack[0]

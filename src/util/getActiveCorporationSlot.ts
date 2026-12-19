@@ -8,7 +8,7 @@ import CorporationSlot from '@/services/enum/CorporationSlot'
  * @param previousCard Previous card
  */
 export default function getActiveCorporationSlot(card : Card, previousCard : Card) : CorporationSlot {
-  const matchingLetters = card.letters.filter(letter => previousCard.nextLetters.includes(letter))
+  const matchingLetters = card.letters.filter(item => previousCard.nextLetters.includes(item))
   const letter = matchingLetters.length > 1 ? previousCard.nextRedLetter : matchingLetters[0]
   if (!letter) {
     throw new Error(`No matching letter on cards ${previousCard.id} and ${card.id}.`)
