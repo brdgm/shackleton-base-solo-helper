@@ -1,0 +1,34 @@
+{
+  "gameTitle": "Shackleton Base",
+  "home": {
+    "title": "Shackleton Base Solo Helper",
+    "play1": "Play against AstroBot, the solo opponent.",
+    "play2": "This application manages the solo Action cards, the solo Corporation cards, the Solo board, the Shuttle tiles and AstroBot's base, and guides you through the game and solo ruleset. It supports the 7 Corporations of the base game and both difficulty levels.",
+    "feedback": "Discussion and Feedback:"
+  },
+  "setup": {
+    "title": "Setup"
+  },
+  "setupBot": {
+    "title": "Setup AstroBot"
+  },
+  "notfound": {
+    "title": "Not Found"
+  },
+  "action": {
+    "playGame": "Play Game",
+    "abortGame": "Abort Game",
+    "abortGameConfirm": "Aborting the running game - are you sure?",
+    "cancel": "Cancel",
+    "backToHome": "Back to Home",
+    "back": "Back",
+    "close": "Close"
+  },
+  "footer": {
+    "credits": "Credits"
+  },
+  "serviceWorkerUpdatedRefresh": {
+    "title": "Refresh Application",
+    "notice": "The application was updated - do you want to refresh to use the latest version?"
+  }
+}
