@@ -1,7 +1,7 @@
 import resolveEnergyRequirement, { EnergyRequirementResult } from './resolveEnergyRequirement'
 
 /** Energy requirement of all Defense Programs */
-export const DEFENSE_PROGRAM_ENERGY_REQUIREMENT = 4
+const DEFENSE_PROGRAM_ENERGY_REQUIREMENT = 4
 
 /**
  * Energy for contributing to a Defense Program, no Solar Panel is built for it.

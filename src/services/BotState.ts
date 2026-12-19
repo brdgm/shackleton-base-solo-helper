@@ -13,7 +13,7 @@ import StructureType from './enum/StructureType'
 import getBaseCapacity from '@/util/getBaseCapacity'
 
 /** Last space of the Development track */
-export const MAX_DEVELOPMENT = 7
+const MAX_DEVELOPMENT = 7
 /** Last space of the Reputation track */
 export const MAX_REPUTATION = 15
 /** Last space of the Sky Watch track */
@@ -21,7 +21,7 @@ export const MAX_SKY_WATCH_POSITION = 12
 /** The last step on a goal track claims the goal */
 export const GOAL_STEPS = 3
 /** Space of the Energy marker at the start of the game (2 players) */
-export const INITIAL_ENERGY_LEVEL = 4
+const INITIAL_ENERGY_LEVEL = 4
 
 /**
  * AstroBot's state: everything on its base and the Solo board, VP, Reputation and Corporation specific values.
