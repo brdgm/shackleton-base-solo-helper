@@ -7,10 +7,87 @@
     "feedback": "Discussion and Feedback:"
   },
   "setup": {
-    "title": "Setup"
+    "title": "Setup",
+    "difficultyLevel": {
+      "title": "Difficulty Level",
+      "side": "All solo Corporation cards on their {side} side"
+    },
+    "corporations": {
+      "title": "Corporations",
+      "select": "Select the 3 Corporations in play. AstroBot refers to them by the letters A, B and C.",
+      "random": "Random",
+      "firstGames": "Recommended for your first games:",
+      "game": "Game {game}"
+    }
   },
   "setupBot": {
-    "title": "Setup AstroBot"
+    "title": "Setup AstroBot",
+    "instructions": {
+      "twoPlayerSetup": "Choose a player color for yourself and one for AstroBot, then follow the setup for a <b>2-player game</b>, with the changes below. This includes the Command Action overlay board for 2 players, the Energy marker on space 4 and the 2 neutral Domes, each with a Solar Panel.",
+      "corporationBoards": "Place the Corporation boards next to the main board in this order, from top to bottom:",
+      "playerStart": "Draw only one Agency Leader tile, for yourself. Place your first Dome with a Solar Panel and activate a Corporation token as usual.",
+      "botComponents": "Place the structures (5 Domes, 3 Workshops, 3 Laboratories, 1 Headquarters) and the 3 Goal markers of AstroBot's color next to the main board.",
+      "startingDome": "Place <b>AstroBot's starting Dome</b> in a sector from the inner circle, next to the Corporation token of <b>{corporation}</b>. Place a Solar Panel in this sector.",
+      "bothSectorsAvailable": "If both sectors next to that token are available, choose the first one starting at the triangle and following the arrow.",
+      "bothSectorsOccupied": "If both sectors are already occupied, use the Corporation token of <b>{corporation}</b> instead."
+    },
+    "managedByApp": {
+      "title": "Managed by the App",
+      "notRequired": "You do not need the following components:",
+      "soloComponents": "Solo Action cards, solo Corporation cards, Solo board and Development marker",
+      "shuttleTiles": "Shuttle tiles and Turn Order markers",
+      "playerBoard": "AstroBot's player board, VP marker and Reputation marker",
+      "skyWatchMarker": "AstroBot's Sky Watch marker"
+    }
+  },
+  "roundStart": {
+    "title": "Round {round}: Shuttle Phase",
+    "chooseShuttle": "Choose a Shuttle tile. The other one is used to fill up the Lunar Gateway, AstroBot has a hidden tile."
+  },
+  "roundShuttle": {
+    "playerShuttle": "<b>You</b> take these astronauts and resources from the supply:",
+    "lunarGateway": "Place these astronauts on the <b>Lunar Gateway</b>, up to a maximum of 4 of each type there:",
+    "botShuttle": "<b>AstroBot's</b> Shuttle tile. The app keeps track of these astronauts, take them from the supply when AstroBot deploys them:",
+    "startPlayer": {
+      "player": "<b>You</b> go first in this round.",
+      "bot": "<b>AstroBot</b> goes first in this round."
+    }
+  },
+  "craterIndicator": {
+    "title": "Triangle: {triangle}, arrow: {arrow}",
+    "triangle": {
+      "left": "upper left",
+      "center": "bottom",
+      "right": "upper right"
+    },
+    "arrow": {
+      "clockwise": "clockwise",
+      "counterclockwise": "counterclockwise"
+    }
+  },
+  "corporation": {
+    "artemis-tours": "Artemis Tours",
+    "evergreen-farms": "Evergreen Farms",
+    "moon-mining": "Moon Mining",
+    "selenium-research": "Selenium Research",
+    "sky-watch": "Sky Watch",
+    "space-robotics": "Space Robotics",
+    "to-mars": "To Mars"
+  },
+  "difficultyLevel": {
+    "1": "Easy",
+    "2": "Hard"
+  },
+  "astronautType": {
+    "engineer": "Engineer",
+    "technician": "Technician",
+    "scientist": "Scientist"
+  },
+  "resource": {
+    "titanium": "Titanium",
+    "rare-earth": "Rare Earth",
+    "credits": "Credits",
+    "activate-corporation-token": "Activate a Corporation token"
   },
   "notfound": {
     "title": "Not Found"
@@ -22,7 +99,9 @@
     "cancel": "Cancel",
     "backToHome": "Back to Home",
     "back": "Back",
-    "close": "Close"
+    "close": "Close",
+    "startGame": "Start Game",
+    "next": "Next"
   },
   "footer": {
     "credits": "Credits"

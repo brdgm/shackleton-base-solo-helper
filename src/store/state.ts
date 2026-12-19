@@ -4,13 +4,18 @@ import Player from '@/services/enum/Player'
 import AstronautCount from '@/services/AstronautCount'
 import GoalProgress from '@/services/GoalProgress'
 import StructureCount from '@/services/StructureCount'
+import Corporation from '@/services/enum/Corporation'
+import DifficultyLevel from '@/services/enum/DifficultyLevel'
 
 export const useStateStore = defineStore(`${name}.state`, {
   state: () => {
     return {
       language: 'en',
       baseFontSize: 1,
-      setup: {},
+      setup: {
+        difficultyLevel: DifficultyLevel.EASY,
+        corporations: [Corporation.ARTEMIS_TOURS, Corporation.MOON_MINING, Corporation.SELENIUM_RESEARCH]
+      },
       rounds: []
     } as State
   },
@@ -21,6 +26,16 @@ export const useStateStore = defineStore(`${name}.state`, {
     storeRound(round : Round) : void {
       this.rounds = this.rounds.filter(item => item.round < round.round)
       this.rounds.push(round)
+    },
+    /**
+     * Store the Shuttle tile chosen by the player, turns and later rounds are removed.
+     */
+    storeShuttlePlayer(round : number, shuttlePlayer : number) : void {
+      const roundData = this.rounds.find(item => item.round == round)
+      if (!roundData) {
+        throw new Error(`Round ${round} not found.`)
+      }
+      this.storeRound({ ...roundData, shuttlePlayer, turns: [] })
     },
     storeRoundTurn(turn : Turn) : void {
       const round = this.rounds.find(item => item.round == turn.round)
@@ -41,11 +56,24 @@ export interface State {
   rounds: Round[]
 }
 export interface Setup {
+  /** Side of all solo Corporation cards */
+  difficultyLevel: DifficultyLevel
+  /** Corporations in play in the order A, B, C */
+  corporations: Corporation[]
+  /** Solo Action card drawn for AstroBot's starting Dome */
+  initialCard?: number
   debugMode?: boolean
 }
 
 export interface Round {
   round: number
+  /** Number of AstroBot's Shuttle tile */
+  shuttleBot: number
+  /** Numbers of the Shuttle tiles the player can choose from */
+  shuttleOptions: number[]
+  /** Number of the Shuttle tile chosen by the player */
+  shuttlePlayer?: number
+  initialBotPersistence: BotPersistence
   turns: Turn[]
 }
 export interface Turn {

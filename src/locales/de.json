@@ -7,10 +7,87 @@
     "feedback": "Diskussion und Feedback:"
   },
   "setup": {
-    "title": "Vorbereitung"
+    "title": "Vorbereitung",
+    "difficultyLevel": {
+      "title": "Schwierigkeitsgrad",
+      "side": "Alle Solo-Konzernkarten auf der Seite „{side}“"
+    },
+    "corporations": {
+      "title": "Konzerne",
+      "select": "Wähle die 3 Konzerne in der Partie aus. AstroBot bezeichnet sie mit den Buchstaben A, B und C.",
+      "random": "Zufällig",
+      "firstGames": "Empfohlen für deine ersten Partien:",
+      "game": "{game}. Partie"
+    }
   },
   "setupBot": {
-    "title": "Vorbereitung für AstroBot"
+    "title": "Vorbereitung für AstroBot",
+    "instructions": {
+      "twoPlayerSetup": "Wähle je eine Farbe für dich und für AstroBot. Folge anschließend der Vorbereitung für eine <b>Partie zu zweit</b>, mit den unten genannten Änderungen. Dazu gehören die Auflage für die Kommandoaktionen zu zweit, der Energiezähler auf Feld 4 und die 2 neutralen Kuppeln mit je 1 Solaranlage.",
+      "corporationBoards": "Lege die Konzerntableaus in dieser Reihenfolge von oben nach unten neben den Spielplan:",
+      "playerStart": "Ziehe nur 1 Führungskraft für dich. Platziere deine 1. Kuppel mit 1 Solaranlage und aktiviere 1 Konzernplättchen wie üblich.",
+      "botComponents": "Lege die Gebäude (5 Kuppeln, 3 Werkstätten, 3 Labore, 1 Hauptquartier) und die 3 Zielsteine in AstroBots Farbe neben den Spielplan.",
+      "startingDome": "Platziere <b>AstroBots 1. Kuppel</b> in einen inneren Sektor neben das Konzernplättchen von <b>{corporation}</b>. Lege 1 Solaranlage in diesen Sektor.",
+      "bothSectorsAvailable": "Sind beide Sektoren neben diesem Plättchen verfügbar, nimm den ersten, beginnend beim Dreieck in Pfeilrichtung.",
+      "bothSectorsOccupied": "Sind beide Sektoren bereits besetzt, nimm stattdessen das Konzernplättchen von <b>{corporation}</b>."
+    },
+    "managedByApp": {
+      "title": "Von der App verwaltet",
+      "notRequired": "Du benötigst folgendes Material nicht:",
+      "soloComponents": "Solo-Aktionskarten, Solo-Konzernkarten, Solotableau und Entwicklungszähler",
+      "shuttleTiles": "Shuttles und Reihenfolgesteine",
+      "playerBoard": "AstroBots Basistableau, SP-Zähler und Ansehenszähler",
+      "skyWatchMarker": "AstroBots „Sky Watch“-Zähler"
+    }
+  },
+  "roundStart": {
+    "title": "Runde {round}: Shuttlephase",
+    "chooseShuttle": "Wähle ein Shuttle aus. Mit dem anderen wird das Lunar Gateway gefüllt, AstroBot hat ein verdecktes Shuttle."
+  },
+  "roundShuttle": {
+    "playerShuttle": "<b>Du</b> nimmst dir diese Arbeitskräfte und Ressourcen aus dem Vorrat:",
+    "lunarGateway": "Stelle diese Arbeitskräfte auf das <b>Lunar Gateway</b>, bis dort maximal 4 jeder Art stehen:",
+    "botShuttle": "<b>AstroBots</b> Shuttle. Die App verwaltet diese Arbeitskräfte, nimm sie aus dem Vorrat, sobald AstroBot sie einsetzt:",
+    "startPlayer": {
+      "player": "<b>Du</b> beginnst diese Runde.",
+      "bot": "<b>AstroBot</b> beginnt diese Runde."
+    }
+  },
+  "craterIndicator": {
+    "title": "Dreieck: {triangle}, Pfeil: {arrow}",
+    "triangle": {
+      "left": "oben links",
+      "center": "unten",
+      "right": "oben rechts"
+    },
+    "arrow": {
+      "clockwise": "im Uhrzeigersinn",
+      "counterclockwise": "gegen den Uhrzeigersinn"
+    }
+  },
+  "corporation": {
+    "artemis-tours": "Artemis Tours",
+    "evergreen-farms": "Evergreen Farms",
+    "moon-mining": "Moon Mining",
+    "selenium-research": "Selenium Research",
+    "sky-watch": "Sky Watch",
+    "space-robotics": "Space Robotics",
+    "to-mars": "To Mars"
+  },
+  "difficultyLevel": {
+    "1": "Einfach",
+    "2": "Schwer"
+  },
+  "astronautType": {
+    "engineer": "Operator",
+    "technician": "Surveyor",
+    "scientist": "Consultant"
+  },
+  "resource": {
+    "titanium": "Titan",
+    "rare-earth": "Seltene Erden",
+    "credits": "Credits",
+    "activate-corporation-token": "Aktiviere 1 Konzernplättchen"
   },
   "notfound": {
     "title": "Nicht Gefunden"
@@ -22,7 +99,9 @@
     "cancel": "Abbrechen",
     "backToHome": "Zurück zum Anfang",
     "back": "Zurück",
-    "close": "Schließen"
+    "close": "Schließen",
+    "startGame": "Spiel starten",
+    "next": "Weiter"
   },
   "footer": {
     "credits": "Credits"

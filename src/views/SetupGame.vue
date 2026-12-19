@@ -1,7 +1,8 @@
 <template>
   <h1>{{t('setup.title')}}</h1>
 
-  <!-- TODO: select Corporations and difficulty level -->
+  <DifficultyLevel/>
+  <CorporationsSetup/>
 
   <button type="button" class="btn btn-primary btn-lg mt-4" @click="setupBot()">
     {{t('setupBot.title')}}
@@ -14,13 +15,19 @@
 import { defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { sample } from 'lodash'
 import { useStateStore } from '@/store/state'
 import FooterButtons from '@/components/structure/FooterButtons.vue'
+import DifficultyLevel from '@/components/setup/DifficultyLevel.vue'
+import CorporationsSetup from '@/components/setup/CorporationsSetup.vue'
+import Cards from '@/services/Cards'
 
 export default defineComponent({
   name: 'SetupGame',
   components: {
-    FooterButtons
+    FooterButtons,
+    DifficultyLevel,
+    CorporationsSetup
   },
   setup() {
     const { t } = useI18n()
@@ -31,6 +38,7 @@ export default defineComponent({
   methods: {
     setupBot() : void {
       this.state.resetGame()
+      this.state.setup.initialCard = sample(Cards.getAll())?.id
       void this.router.push('/setupBot')
     }
   }

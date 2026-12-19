@@ -4,6 +4,9 @@ import { name, version, appDeployName } from '@/../package.json'
 import AppHome from '@/views/AppHome.vue'
 import NotFound from '@/views/NotFound.vue'
 import SetupGame from '@/views/SetupGame.vue'
+import SetupBot from '@/views/SetupBot.vue'
+import RoundStart from '@/views/RoundStart.vue'
+import RoundShuttle from '@/views/RoundShuttle.vue'
 
 const LOCALSTORAGE_KEY = `${name}.route`
 
@@ -17,6 +20,21 @@ const routes: Array<RouteRecordRaw> = [
     path: '/setupGame',
     name: 'SetupGame',
     component: SetupGame
+  },
+  {
+    path: '/setupBot',
+    name: 'SetupBot',
+    component: SetupBot
+  },
+  {
+    path: '/round/:round/start',
+    name: 'RoundStart',
+    component: RoundStart
+  },
+  {
+    path: '/round/:round/shuttle',
+    name: 'RoundShuttle',
+    component: RoundShuttle
   },
   {
     path: '/:pathMatch(.*)*',
