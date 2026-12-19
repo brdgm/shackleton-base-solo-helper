@@ -39,6 +39,7 @@ import AstronautIcons from '@/components/structure/AstronautIcons.vue'
 import ShuttleTileDisplay from '@/components/structure/ShuttleTileDisplay.vue'
 import ShuttleTile from '@/services/ShuttleTile'
 import ShuttleTiles from '@/services/ShuttleTiles'
+import RouteCalculator from '@/services/RouteCalculator'
 import Player from '@/services/enum/Player'
 import getStartPlayer from '@/util/getStartPlayer'
 import findMandatory from '@brdgm/brdgm-commons/src/util/array/findMandatory'
@@ -79,7 +80,7 @@ export default defineComponent({
   },
   methods: {
     next() : void {
-      void this.router.push(`/round/${this.round}/turn/1/${this.startPlayer}`)
+      void this.router.push(new RouteCalculator({round:this.round}).getNextRouteTo(this.state))
     }
   }
 })

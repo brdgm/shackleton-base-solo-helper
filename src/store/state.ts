@@ -80,6 +80,16 @@ export interface Turn {
   round: number
   turn: number
   player: Player
+  /** Decisions for the steps of AstroBot's turn, in order */
+  botActionDecisions?: BotActionDecision[]
+  /** State at the end of AstroBot's turn, not set as long as the turn is not finished */
+  botPersistence?: BotPersistence
+}
+/**
+ * Decision of the player for one step of AstroBot's turn.
+ */
+export interface BotActionDecision {
+  executed: boolean
 }
 
 export interface BotPersistence {

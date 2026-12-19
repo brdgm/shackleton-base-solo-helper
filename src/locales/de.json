@@ -53,6 +53,44 @@
       "bot": "<b>AstroBot</b> beginnt diese Runde."
     }
   },
+  "roundTurnPlayer": {
+    "title": "Dein Zug",
+    "execute": "Führe deinen Zug aus."
+  },
+  "roundTurnBot": {
+    "title": "AstroBot",
+    "activeCorporation": "Aktiver Konzern:"
+  },
+  "roundEnd": {
+    "title": "Runde {round}: Wartungsphase",
+    "execute": "Führe die Wartungsphase durch."
+  },
+  "gameEnd": {
+    "title": "Ende der Partie"
+  },
+  "sideBar": {
+    "round": "Runde {round}/3",
+    "turn": "Zug {turn}/6",
+    "currentTurn": "AstroBots Zug:",
+    "nextTurn": "AstroBots nächster Zug:",
+    "victoryPoints": "AstroBots Siegpunkte",
+    "reputation": "AstroBots Ansehen",
+    "development": "AstroBots Position auf der Entwicklungsleiste",
+    "structure": "Erreichtes Gebäude auf der Entwicklungsleiste",
+    "skyWatch": "AstroBots Position auf der „Sky Watch“-Leiste",
+    "goals": "AstroBots Projektleisten",
+    "goalSteps": "{steps}/{total}",
+    "astronauts": "AstroBots verfügbare Arbeitskräfte",
+    "playedCards": "In dieser Runde gespielte Solo-Aktionskarten"
+  },
+  "botBase": {
+    "title": "AstroBots Basis",
+    "structures": "{built} von {total} gebaut",
+    "astronauts": "Arbeitskräfte",
+    "freeSpaces": "{count} freies Feld | {count} freie Felder",
+    "projects": "Projekte",
+    "victoryPoints": "{vp} SP"
+  },
   "craterIndicator": {
     "title": "Dreieck: {triangle}, Pfeil: {arrow}",
     "triangle": {
@@ -63,6 +101,22 @@
     "arrow": {
       "clockwise": "im Uhrzeigersinn",
       "counterclockwise": "gegen den Uhrzeigersinn"
+    }
+  },
+  "rules": {
+    "action": {
+      "exploit-crater": {
+        "title": "Nutze den Krater"
+      },
+      "build-structure": {
+        "title": "Baue 1 Gebäude"
+      },
+      "fund-project": {
+        "title": "Finanziere 1 Projekt"
+      },
+      "perform-3-corporation-actions": {
+        "title": "Führe bis zu 3 Konzernaktionen aus"
+      }
     }
   },
   "corporation": {
@@ -83,6 +137,12 @@
     "technician": "Surveyor",
     "scientist": "Consultant"
   },
+  "structureType": {
+    "dome": "Kuppel",
+    "workshop": "Werkstatt",
+    "laboratory": "Labor",
+    "headquarters": "Hauptquartier"
+  },
   "resource": {
     "titanium": "Titan",
     "rare-earth": "Seltene Erden",
@@ -101,7 +161,9 @@
     "back": "Zurück",
     "close": "Schließen",
     "startGame": "Spiel starten",
-    "next": "Weiter"
+    "next": "Weiter",
+    "endGame": "Spiel beenden",
+    "endGameConfirm": "Dieses Spiel wird beendet - bist du sicher?"
   },
   "footer": {
     "credits": "Credits"

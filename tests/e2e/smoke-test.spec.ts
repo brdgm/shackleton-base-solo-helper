@@ -1,4 +1,16 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, Page } from '@playwright/test'
+
+/**
+ * Play the current turn until the next one starts. AstroBot's actions are confirmed with the first button offered.
+ */
+async function playTurn(page : Page) : Promise<void> {
+  const turnUrl = /\/round\/\d+\/turn\/\d+\//.exec(page.url())?.[0] ?? ''
+  while (page.url().includes(turnUrl)) {
+    const { pathname, hash } = new URL(page.url())
+    await page.locator('#content-container .btn-lg').first().click()
+    await page.waitForURL(url => url.pathname != pathname || url.hash != hash)
+  }
+}
 
 test('smoke test', async ({ page }) => {
   await page.goto('/')
@@ -19,6 +31,13 @@ test('smoke test', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Round 1: Shuttle Phase')
   await page.locator('.shuttle-button').first().click()
   await expect(page.getByText('in this round')).toBeVisible()
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+
+  // first turn of both sides
+  await expect(page.locator('.sidebar')).toBeVisible()
+  await playTurn(page)
+  await playTurn(page)
+  await expect(page.locator('.sidebar')).toContainText('Turn 2/6')
 
   // abort game
   await page.getByRole('button', { name: 'Abort Game' }).click()

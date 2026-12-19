@@ -53,6 +53,44 @@
       "bot": "<b>AstroBot</b> goes first in this round."
     }
   },
+  "roundTurnPlayer": {
+    "title": "Your Turn",
+    "execute": "Execute your turn."
+  },
+  "roundTurnBot": {
+    "title": "AstroBot",
+    "activeCorporation": "Active Corporation:"
+  },
+  "roundEnd": {
+    "title": "Round {round}: Maintenance Phase",
+    "execute": "Execute the Maintenance phase."
+  },
+  "gameEnd": {
+    "title": "End of the Game"
+  },
+  "sideBar": {
+    "round": "Round {round}/3",
+    "turn": "Turn {turn}/6",
+    "currentTurn": "AstroBot's turn:",
+    "nextTurn": "AstroBot's next turn:",
+    "victoryPoints": "AstroBot's Victory Points",
+    "reputation": "AstroBot's Reputation",
+    "development": "AstroBot's position on the Development track",
+    "structure": "Structure reached on the Development track",
+    "skyWatch": "AstroBot's position on the Sky Watch track",
+    "goals": "AstroBot's goal tracks",
+    "goalSteps": "{steps}/{total}",
+    "astronauts": "AstroBot's available astronauts",
+    "playedCards": "Solo Action cards played this round"
+  },
+  "botBase": {
+    "title": "AstroBot's Base",
+    "structures": "{built} of {total} built",
+    "astronauts": "Astronauts",
+    "freeSpaces": "{count} free space | {count} free spaces",
+    "projects": "Projects",
+    "victoryPoints": "{vp} VP"
+  },
   "craterIndicator": {
     "title": "Triangle: {triangle}, arrow: {arrow}",
     "triangle": {
@@ -63,6 +101,22 @@
     "arrow": {
       "clockwise": "clockwise",
       "counterclockwise": "counterclockwise"
+    }
+  },
+  "rules": {
+    "action": {
+      "exploit-crater": {
+        "title": "Exploit the Crater"
+      },
+      "build-structure": {
+        "title": "Build a Structure"
+      },
+      "fund-project": {
+        "title": "Fund a Project"
+      },
+      "perform-3-corporation-actions": {
+        "title": "Perform up to 3 Corporation Actions"
+      }
     }
   },
   "corporation": {
@@ -83,6 +137,12 @@
     "technician": "Technician",
     "scientist": "Scientist"
   },
+  "structureType": {
+    "dome": "Dome",
+    "workshop": "Workshop",
+    "laboratory": "Laboratory",
+    "headquarters": "Headquarters"
+  },
   "resource": {
     "titanium": "Titanium",
     "rare-earth": "Rare Earth",
@@ -101,7 +161,9 @@
     "back": "Back",
     "close": "Close",
     "startGame": "Start Game",
-    "next": "Next"
+    "next": "Next",
+    "endGame": "End Game",
+    "endGameConfirm": "Ending this game - are you sure?"
   },
   "footer": {
     "credits": "Credits"
