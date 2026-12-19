@@ -1,4 +1,4 @@
-import { BotPersistence, Round, Turn } from '@/store/state'
+import { BotPersistence, MaintenanceInput, Round, Turn } from '@/store/state'
 import mockBotPersistence from './mockBotPersistence'
 
 export default function mockRound(params?: MockRoundParams) : Round {
@@ -8,7 +8,8 @@ export default function mockRound(params?: MockRoundParams) : Round {
     shuttleOptions: params?.shuttleOptions ?? [1, 5],
     shuttlePlayer: params?.shuttlePlayer ?? 1,
     initialBotPersistence: params?.initialBotPersistence ?? mockBotPersistence(),
-    turns: params?.turns ?? []
+    turns: params?.turns ?? [],
+    maintenance: params?.maintenance
   }
 }
 
@@ -19,4 +20,5 @@ export interface MockRoundParams {
   shuttlePlayer?: number
   initialBotPersistence?: BotPersistence
   turns?: Turn[]
+  maintenance?: MaintenanceInput
 }

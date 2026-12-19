@@ -64,10 +64,52 @@
   },
   "roundEnd": {
     "title": "Round {round}: Maintenance Phase",
-    "execute": "Execute the Maintenance phase."
+    "execute": "Execute the Maintenance phase in this order:",
+    "corporationMaintenance": "Corporation Maintenance",
+    "retrieveAstronauts": "Retrieve Astronauts from the Crater",
+    "income": "Collect Income",
+    "playerIncome": "Collect your income as usual.",
+    "botIncome": "AstroBot gains <b>{vp} VP</b> and <b>{reputation} Reputation</b> in this Maintenance phase.",
+    "maintenanceCosts": "Pay Maintenance Costs",
+    "payMaintenanceCosts": "Pay your maintenance costs. AstroBot does not pay any.",
+    "cleanup": "Astronaut Cleanup",
+    "removeAstronauts": "Remove all astronauts from the Command Action area."
+  },
+  "corporationMaintenance": {
+    "none": "Nothing to do for the Corporations in play.",
+    "artemis-tours": "Return all Tourists to the Artemis Tours board, including those of AstroBot. Score your own Tourists as usual.",
+    "moon-mining": "Remove all Cargo tokens from the Moon Mining board.",
+    "selenium-research": "Remove the remaining Experiment tiles of this round from the game. Place the tiles of the next round face down on the Selenium Research board and reveal 3 of them.",
+    "touristVP": "AstroBot returns <b>{count} Tourist</b>. How many VP is it worth? | AstroBot returns <b>{count} Tourists</b>. How many VP is each of them worth?",
+    "victoryPoints": "{vp} VP"
+  },
+  "retrieveAstronauts": {
+    "execute": "Assign the astronauts in the crater as usual. Place your astronauts in your base.",
+    "botAstronauts": "Return AstroBot's astronauts to the supply and enter how many it has gained:",
+    "botAstronautsMarsShip": "AstroBot sends its astronauts to the Mars ship if possible (see below). Return the others to the supply and enter how many it has gained:",
+    "marsShip": "<b>Mars ship:</b> Place each astronaut AstroBot gains on a free matching slot adjacent to one of its modules, if there is any. Take the slot with the <b>most VP</b>.",
+    "marsShipVP": "Total VP of these slots",
+    "farms": "<b>Farms</b> in the rows of all astronauts AstroBot has gained. If it has gained several astronauts from the same row, count the Farms there once for each of them:",
+    "baseFull": "AstroBot's base is full. Place in the <b>Lunar Gateway</b> instead:"
   },
   "gameEnd": {
     "title": "End of the Game"
+  },
+  "finalScoring": {
+    "title": "Final Scoring (VP)",
+    "player": "You",
+    "bot": "AstroBot",
+    "victoryPointTrack": "VP track",
+    "projects": "Projects",
+    "laboratories": "Laboratories",
+    "reputation": "Reputation",
+    "playerSkyWatch": "Total size of your destroyed structures, multiplied by the number below your Sky Watch marker.",
+    "botSkyWatch": "If the asteroid is not destroyed: enter the total size of AstroBot's structures in the area of the impact. AstroBot loses {vp} VP for each size point.",
+    "botSkyWatchSize": "Total size of AstroBot's destroyed structures",
+    "botSkyWatchPenalty": "× {penalty} = −{vp}",
+    "toMars": "For each completed section of the Mars ship: 10 VP for the biggest total module size, 6 VP for the second.",
+    "total": "Total",
+    "tie": "<b>Tie:</b> The one with the most Reputation wins. If this is tied as well, you share the victory."
   },
   "sideBar": {
     "round": "Round {round}/3",

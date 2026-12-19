@@ -83,6 +83,19 @@ describe('util/NavigationState', () => {
     }
   })
 
+  it('game end includes the Maintenance phase of the last round', () => {
+    const state = mockState({rounds:[mockRound({round:3, turns:[{...turn1, round:3, turn:12}],
+      maintenance:{astronauts:mockAstronautCount(0, 0, 1), farms:[1, 1, 0]}})]})
+
+    const roundEnd = new NavigationState(mockRouteLocation({name:'RoundEnd', params:{round:'3'}}), state)
+    expect(roundEnd.botState.victoryPoints).to.eq(3)
+
+    const gameEnd = new NavigationState(mockRouteLocation({name:'GameEnd'}), state)
+    expect(gameEnd.botState.victoryPoints).to.eq(6)
+    expect(gameEnd.botState.reputation).to.eq(1)
+    expect(gameEnd.botState.astronautsBase).to.eql(mockAstronautCount(0, 0, 1))
+  })
+
   it('no hints after the last turn of the game', () => {
     const initialBotPersistence = mockBotPersistence({cardDeck: {pile:[], played:[1, 2, 3, 4, 5, 6, 7]}})
     const state = mockState({rounds:[2, 3].map(round => mockRound({round, initialBotPersistence}))})

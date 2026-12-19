@@ -193,6 +193,15 @@ export default class BotState {
   }
 
   /**
+   * Place several astronauts in AstroBot's base. There must be enough room for all of them.
+   */
+  public placeAstronautsInBase(astronauts : Readonly<AstronautCount>) : void {
+    for (const astronaut of getAllEnumValues(AstronautType)) {
+      this._state.value.astronautsBase[astronaut] += astronauts[astronaut]
+    }
+  }
+
+  /**
    * @returns Number of structures of this type built, incl. the new one
    */
   public buildStructure(structure : StructureType) : number {

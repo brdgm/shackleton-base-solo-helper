@@ -17,7 +17,7 @@
 import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NotPossibleButton from './NotPossibleButton.vue'
-import NumberSelect from './NumberSelect.vue'
+import NumberSelect from '@/components/structure/NumberSelect.vue'
 import { BotActionDecision } from '@/store/state'
 import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'

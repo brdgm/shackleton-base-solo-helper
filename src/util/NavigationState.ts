@@ -9,11 +9,13 @@ import { MAX_ROUND, TURNS_PER_ROUND } from '@/services/RouteCalculator'
 import Corporation from '@/services/enum/Corporation'
 import DifficultyLevel from '@/services/enum/DifficultyLevel'
 import Player from '@/services/enum/Player'
+import applyMaintenance from './applyMaintenance'
 
 /**
  * Navigation state of the current view, derived from the route parameters and the persisted state.
  * In AstroBot's turn the next solo Action card is drawn and resolved with the decisions made on the previous screens
  * of this turn, so each screen shows the state before its own decision.
+ * The end of the game includes the Maintenance phase of the last round.
  */
 export default class NavigationState {
 
@@ -60,6 +62,9 @@ export default class NavigationState {
     else {
       this.botActionDecisions = []
       this.botState = BotState.fromPersistence(this.botStateBeforeTurn)
+      if (isGameEnd && roundData?.maintenance) {
+        applyMaintenance(this.botState, roundData.maintenance, true)
+      }
     }
   }
 

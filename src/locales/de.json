@@ -64,10 +64,52 @@
   },
   "roundEnd": {
     "title": "Runde {round}: Wartungsphase",
-    "execute": "Führe die Wartungsphase durch."
+    "execute": "Führe die Wartungsphase in dieser Reihenfolge durch:",
+    "corporationMaintenance": "Konzernwartung",
+    "retrieveAstronauts": "Arbeitskräfte vom Kraterrand nehmen",
+    "income": "Einkommen erhalten",
+    "playerIncome": "Nimm dir wie üblich dein Einkommen.",
+    "botIncome": "AstroBot erhält in dieser Wartungsphase <b>{vp} SP</b> und <b>{reputation} Ansehen</b>.",
+    "maintenanceCosts": "Wartungskosten bezahlen",
+    "payMaintenanceCosts": "Bezahle deine Wartungskosten. AstroBot bezahlt keine.",
+    "cleanup": "Arbeitskräfte entfernen",
+    "removeAstronauts": "Entferne alle Arbeitskräfte vom Bereich der Kommandoaktionen."
+  },
+  "corporationMaintenance": {
+    "none": "Für die Konzerne dieser Partie ist nichts zu tun.",
+    "artemis-tours": "Stelle alle Touristen zurück auf das „Artemis Tours“-Tableau, auch die von AstroBot. Werte deine eigenen Touristen wie üblich.",
+    "moon-mining": "Entferne alle Frachtmarker vom „Moon Mining“-Tableau.",
+    "selenium-research": "Wirf alle Experimente dieser Runde ab. Lege die Experimente der nächsten Runde verdeckt auf das „Selenium Research“-Tableau und decke 3 davon auf.",
+    "touristVP": "AstroBot stellt <b>{count} Touristen</b> zurück. Wie viele SP ist er wert? | AstroBot stellt <b>{count} Touristen</b> zurück. Wie viele SP ist jeder von ihnen wert?",
+    "victoryPoints": "{vp} SP"
+  },
+  "retrieveAstronauts": {
+    "execute": "Verteile die Arbeitskräfte am Kraterrand wie üblich. Stelle deine Arbeitskräfte in deine Basis.",
+    "botAstronauts": "Lege AstroBots Arbeitskräfte in den Vorrat zurück und gib ein, wie viele er erhalten hat:",
+    "botAstronautsMarsShip": "AstroBot schickt seine Arbeitskräfte zum Raumschiff, falls möglich (siehe unten). Lege die übrigen in den Vorrat zurück und gib ein, wie viele er erhalten hat:",
+    "marsShip": "<b>Raumschiff:</b> Stelle jede Arbeitskraft, die AstroBot erhält, auf ein freies, farblich passendes Feld, das an eines seiner Module angrenzt, falls vorhanden. Nimm das Feld mit den <b>meisten SP</b>.",
+    "marsShipVP": "Summe der SP dieser Felder",
+    "farms": "<b>Gewächshäuser</b> in den Reihen aller Arbeitskräfte, die AstroBot erhalten hat. Hat er mehrere Arbeitskräfte aus derselben Reihe erhalten, zähle die Gewächshäuser dort für jede von ihnen:",
+    "baseFull": "AstroBots Basis ist voll. Stelle stattdessen in das <b>Lunar Gateway</b>:"
   },
   "gameEnd": {
     "title": "Ende der Partie"
+  },
+  "finalScoring": {
+    "title": "Endwertung (SP)",
+    "player": "Du",
+    "bot": "AstroBot",
+    "victoryPointTrack": "SP-Leiste",
+    "projects": "Projekte",
+    "laboratories": "Labore",
+    "reputation": "Ansehen",
+    "playerSkyWatch": "Gesamtgröße deiner zerstörten Gebäude, multipliziert mit der Zahl unter deinem „Sky Watch“-Zähler.",
+    "botSkyWatch": "Wurde der Asteroid nicht zerstört: Gib die Gesamtgröße von AstroBots Gebäuden in den betroffenen Sektoren ein. AstroBot verliert {vp} SP je Größeneinheit.",
+    "botSkyWatchSize": "Gesamtgröße von AstroBots zerstörten Gebäuden",
+    "botSkyWatchPenalty": "× {penalty} = −{vp}",
+    "toMars": "Für jeden vollständigen Abschnitt des Raumschiffs: 10 SP für die höchste Gesamtgröße an Modulen, 6 SP für die zweithöchste.",
+    "total": "Summe",
+    "tie": "<b>Gleichstand:</b> Es gewinnt, wer das höhere Ansehen hat. Ist auch das gleich, teilt ihr euch den Sieg."
   },
   "sideBar": {
     "round": "Runde {round}/3",

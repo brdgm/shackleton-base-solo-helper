@@ -1,7 +1,7 @@
 <template>
   <div class="number-select">
     <label :for="inputId">
-      <AppIcon type="resource" :name="icon" class="icon"/> {{label}}
+      <AppIcon :type="iconType" :name="icon" class="icon"/> {{label}}
     </label>
     <select :id="inputId" class="form-select" v-model="value">
       <option v-for="option in options" :key="option" :value="option">{{option}}</option>
@@ -12,7 +12,7 @@
 <script lang="ts">
 import { defineComponent, useId } from 'vue'
 import { range } from 'lodash'
-import AppIcon from '@/components/structure/AppIcon.vue'
+import AppIcon from './AppIcon.vue'
 
 /**
  * Select for a small number.
@@ -37,7 +37,10 @@ export default defineComponent({
       type: String,
       required: true
     },
-    /** Resource icon */
+    iconType: {
+      type: String,
+      default: 'resource'
+    },
     icon: {
       type: String,
       default: 'energy'

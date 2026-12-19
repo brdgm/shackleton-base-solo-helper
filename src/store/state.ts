@@ -38,7 +38,7 @@ export const useStateStore = defineStore(`${name}.state`, {
       if (!roundData) {
         throw new Error(`Round ${round} not found.`)
       }
-      this.storeRound({ ...roundData, shuttlePlayer, turns: [] })
+      this.storeRound({ ...roundData, shuttlePlayer, turns: [], maintenance: undefined })
     },
     storeRoundTurn(turn : Turn) : void {
       const round = this.rounds.find(item => item.round == turn.round)
@@ -47,6 +47,18 @@ export const useStateStore = defineStore(`${name}.state`, {
       }
       round.turns = round.turns.filter(item => item.turn < turn.turn)
       round.turns.push(turn)
+      // based on the state after the last turn
+      round.maintenance = undefined
+    },
+    /**
+     * Store the inputs of the Maintenance phase, later rounds are removed.
+     */
+    storeMaintenance(round : number, maintenance : MaintenanceInput) : void {
+      const roundData = this.rounds.find(item => item.round == round)
+      if (!roundData) {
+        throw new Error(`Round ${round} not found.`)
+      }
+      this.storeRound({ ...roundData, maintenance })
     }
   },
   persist: true
@@ -78,6 +90,8 @@ export interface Round {
   shuttlePlayer?: number
   initialBotPersistence: BotPersistence
   turns: Turn[]
+  /** Set when the Maintenance phase is finished */
+  maintenance?: MaintenanceInput
 }
 export interface Turn {
   round: number
@@ -112,6 +126,20 @@ export interface BotActionDecision {
   structure?: StructureType
   /** Evergreen Farms: size of the Farm placed, only if AstroBot gains VP for it */
   farmSize?: number
+}
+
+/**
+ * Inputs of the player for AstroBot in the Maintenance phase.
+ */
+export interface MaintenanceInput {
+  /** Artemis Tours: VP per Tourist, only if AstroBot has Tourists */
+  touristVP?: number
+  /** Astronauts retrieved from the crater, without those sent to the Mars ship */
+  astronauts: AstronautCount
+  /** Evergreen Farms: number of Farms of size 1, 2 and 3 in the rows of the astronauts retrieved */
+  farms?: number[]
+  /** To Mars: VP of the astronauts sent to the Mars ship */
+  marsShipVP?: number
 }
 
 export interface BotPersistence {
