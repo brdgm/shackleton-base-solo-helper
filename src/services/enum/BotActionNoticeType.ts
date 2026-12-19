@@ -17,6 +17,13 @@ enum BotActionNoticeType {
   /** Bonus of the 5th Dome: VP */
   DOME_VICTORY_POINTS = 'dome-victory-points',
   /** No room for another astronaut in AstroBot's base */
-  BASE_FULL = 'base-full'
+  BASE_FULL = 'base-full',
+  /** No room in AstroBot's base, the astronaut taken has to be returned to the Lunar Gateway */
+  ASTRONAUT_RETURNED = 'astronaut-returned',
+  /** Not enough Energy for a project of the Corporation */
+  PROJECT_NOT_POSSIBLE = 'project-not-possible',
+  /** A new Solar Panel has to be placed on the center hex */
+  SOLAR_PANEL_CENTER = 'solar-panel-center',
+  CORPORATION_ACTION_NOT_POSSIBLE = 'corporation-action-not-possible'
 }
 export default BotActionNoticeType

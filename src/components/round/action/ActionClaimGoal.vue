@@ -6,7 +6,7 @@
     </template>
     <template #values>
       <span>{{goal}}</span>
-      <span>{{step.victoryPoints}} <AppIcon type="resource" name="victory-points" class="value-icon"/></span>
+      <VictoryPoints v-if="step.victoryPoints" :value="step.victoryPoints"/>
     </template>
     <template #instruction>
       <p v-html="t('rules.action.claim-goal.execute', {goal, corporation:t(`corporation.${corporation}`)})"></p>
@@ -20,6 +20,7 @@ import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ActionBox from '../ActionBox.vue'
 import AppIcon from '@/components/structure/AppIcon.vue'
+import VictoryPoints from '@/components/structure/VictoryPoints.vue'
 import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
 import Corporation from '@/services/enum/Corporation'
@@ -28,7 +29,8 @@ export default defineComponent({
   name: 'ActionClaimGoal',
   components: {
     ActionBox,
-    AppIcon
+    AppIcon,
+    VictoryPoints
   },
   setup() {
     const { t } = useI18n()

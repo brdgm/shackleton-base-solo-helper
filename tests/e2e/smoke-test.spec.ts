@@ -7,7 +7,7 @@ async function playTurn(page : Page) : Promise<void> {
   const turnUrl = /\/round\/\d+\/turn\/\d+\//.exec(page.url())?.[0] ?? ''
   while (page.url().includes(turnUrl)) {
     const { pathname, hash } = new URL(page.url())
-    await page.locator('#content-container .btn-lg').first().click()
+    await page.locator('#content-container .btn-lg:enabled').first().click()
     await page.waitForURL(url => url.pathname != pathname || url.hash != hash)
   }
 }

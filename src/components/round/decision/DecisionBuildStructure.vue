@@ -8,7 +8,7 @@
       <label class="form-check-label" :for="`solarPanel-${source}`">{{t(`decisionBuildStructure.solarPanel.${source}`)}}</label>
     </div>
   </fieldset>
-  <EnergyLevelInput v-if="isEnergyLevelRequired" v-model="energyLevel" class="mb-3"/>
+  <NumberSelect v-if="isEnergyLevelRequired" :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel" class="mb-3"/>
   <output v-if="!isPossible" class="alert alert-danger d-block">
     <span v-html="t(`decisionBuildStructure.${isSolarPanelPossible ? 'notEnoughEnergy' : 'noSolarPanel'}`)"></span>
   </output>
@@ -17,7 +17,7 @@
     {{t('botActionDecision.executed')}}
   </button>
   <NotPossibleButton :label="t('botActionDecision.notPossible')" @click="$emit('decide', {executed:false})"/>
-  <NotPossibleButton :label="t('botActionDecision.noSlot')" @click="$emit('decide', {executed:false, noSlot:true})"/>
+  <NotPossibleButton :label="t('botActionDecision.noSlot')" @click="$emit('decide', {executed:false, noneAvailable:true})"/>
 </template>
 
 <script lang="ts">
@@ -25,46 +25,46 @@ import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import getAllEnumValues from '@brdgm/brdgm-commons/src/util/enum/getAllEnumValues'
 import AppIcon from '@/components/structure/AppIcon.vue'
-import EnergyLevelInput from './EnergyLevelInput.vue'
 import NotPossibleButton from './NotPossibleButton.vue'
+import NumberSelect from './NumberSelect.vue'
 import { BotActionDecision } from '@/store/state'
+import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
-import BotState from '@/services/BotState'
 import SolarPanelSource from '@/services/enum/SolarPanelSource'
 import StructureType from '@/services/enum/StructureType'
 import getEnergyConsumption from '@/util/getEnergyConsumption'
 import getSolarPanelEnergy from '@/util/getSolarPanelEnergy'
-import { MAX_ENERGY_LEVEL_SOLAR_PANEL } from '@/util/increaseEnergy'
+import { MAX_ENERGY_LEVEL, MAX_ENERGY_LEVEL_SOLAR_PANEL } from '@/util/increaseEnergy'
 import resolveStructureEnergy from '@/util/resolveStructureEnergy'
 
 export default defineComponent({
   name: 'DecisionBuildStructure',
   components: {
     AppIcon,
-    EnergyLevelInput,
-    NotPossibleButton
+    NotPossibleButton,
+    NumberSelect
   },
   emits: {
     decide: (_decision: BotActionDecision) => true
   },
   setup() {
     const { t } = useI18n()
-    return { t, solarPanelSources: getAllEnumValues(SolarPanelSource) }
+    return { t, solarPanelSources: getAllEnumValues(SolarPanelSource), maxEnergyLevel: MAX_ENERGY_LEVEL }
   },
   props: {
     step: {
       type: Object as PropType<BotActionStep>,
       required: true
     },
-    botState: {
-      type: Object as PropType<BotState>,
+    context: {
+      type: BotActionContext,
       required: true
     }
   },
   data() {
     return {
       solarPanel: SolarPanelSource.NONE,
-      energyLevel: this.botState.energyLevel
+      energyLevel: this.context.botState.energyLevel
     }
   },
   computed: {

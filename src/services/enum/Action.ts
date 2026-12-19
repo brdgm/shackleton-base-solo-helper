@@ -13,6 +13,7 @@ enum Action {
   CORPORATION_ACTION = 'corporation-action',
   GAIN_ASTRONAUT = 'gain-astronaut',
   SEND_ASTRONAUT_TO_MARS = 'send-astronaut-to-mars',
+  BUILD_MARS_SOLAR_PANEL = 'build-mars-solar-panel',
   /** Nothing to carry out, only notices left */
   FINISH_TURN = 'finish-turn'
 }

@@ -22,7 +22,7 @@ export default function* buildStructure(context : BotActionContext, astronaut : 
   const { botState } = context
   for (const structure of getBuildableStructures(botState.development, botState.structuresBuilt)) {
     const decision = yield context.createStep({ action: Action.BUILD_STRUCTURE, astronaut, structure })
-    if (decision.noSlot) {
+    if (decision.noneAvailable) {
       break
     }
     if (decision.executed && payEnergy(context, structure, decision)) {

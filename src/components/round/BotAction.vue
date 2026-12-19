@@ -12,8 +12,10 @@ import ActionCorporationAction from './action/ActionCorporationAction.vue'
 import ActionExploitCrater from './action/ActionExploitCrater.vue'
 import ActionFundProject from './action/ActionFundProject.vue'
 import ActionGainAstronaut from './action/ActionGainAstronaut.vue'
+import ActionMarsShip from './action/ActionMarsShip.vue'
 import ActionPerform3CorporationActions from './action/ActionPerform3CorporationActions.vue'
 import ActionPlaceCorporationToken from './action/ActionPlaceCorporationToken.vue'
+import ActionTakeProject from './action/ActionTakeProject.vue'
 import ActionVisitLunarGateway from './action/ActionVisitLunarGateway.vue'
 
 /**
@@ -28,9 +30,12 @@ export default defineComponent({
     ActionExploitCrater,
     ActionFundProject,
     ActionGainAstronaut,
+    ActionSendAstronautToMars: ActionMarsShip,
+    ActionBuildMarsSolarPanel: ActionMarsShip,
     // the number in the name is not converted from kebab-case
     'action-perform-3-corporation-actions': ActionPerform3CorporationActions,
     ActionPlaceCorporationToken,
+    ActionTakeProject,
     ActionVisitLunarGateway
   },
   props: {

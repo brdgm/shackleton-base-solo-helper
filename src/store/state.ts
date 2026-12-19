@@ -8,6 +8,7 @@ import AstronautType from '@/services/enum/AstronautType'
 import Corporation from '@/services/enum/Corporation'
 import DifficultyLevel from '@/services/enum/DifficultyLevel'
 import SolarPanelSource from '@/services/enum/SolarPanelSource'
+import StructureType from '@/services/enum/StructureType'
 
 export const useStateStore = defineStore(`${name}.state`, {
   state: () => {
@@ -92,13 +93,25 @@ export interface Turn {
  */
 export interface BotActionDecision {
   executed: boolean
-  /** No slot available for the action in the Command action area */
-  noSlot?: boolean
+  /** Slots, tokens etc. required for the action are used up, so no alternative is tried */
+  noneAvailable?: boolean
   solarPanel?: SolarPanelSource
   /** Energy level before the action, only if it is needed */
   energyLevel?: number
+  energyRequirement?: number
+  energyConsumption?: number
+  /** Energy produced by the next Solar Panel, only if it is needed */
+  solarPanelEnergy?: number
   /** Astronaut gained */
   astronaut?: AstronautType
+  /** VP entered by the player */
+  victoryPoints?: number
+  /** Reputation entered by the player */
+  reputation?: number
+  /** To Mars: structure sent */
+  structure?: StructureType
+  /** Evergreen Farms: size of the Farm placed, only if AstroBot gains VP for it */
+  farmSize?: number
 }
 
 export interface BotPersistence {

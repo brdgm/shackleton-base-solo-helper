@@ -87,7 +87,9 @@ export default defineComponent({
   font: inherit;
   cursor: pointer;
   @media (max-width: 600px) {
-    min-width: 12rem;
+    // fits next to the sidebar
+    min-width: 10rem;
+    max-width: calc(100vw - 175px);
     padding: 1.5rem 1rem 1rem 1rem;
   }
   &::after {

@@ -23,7 +23,11 @@ const NOTICE_ICONS : Record<BotActionNoticeType, [string, string]> = {
   [BotActionNoticeType.DOME_CORPORATION_ACTION]: ['structure', 'dome'],
   [BotActionNoticeType.DOME_FUND_PROJECT]: ['structure', 'dome'],
   [BotActionNoticeType.DOME_VICTORY_POINTS]: ['structure', 'dome'],
-  [BotActionNoticeType.BASE_FULL]: ['action', 'gain-astronaut']
+  [BotActionNoticeType.BASE_FULL]: ['action', 'gain-astronaut'],
+  [BotActionNoticeType.ASTRONAUT_RETURNED]: ['action', 'gain-astronaut'],
+  [BotActionNoticeType.PROJECT_NOT_POSSIBLE]: ['action', 'fund-project'],
+  [BotActionNoticeType.SOLAR_PANEL_CENTER]: ['resource', 'solar-panel'],
+  [BotActionNoticeType.CORPORATION_ACTION_NOT_POSSIBLE]: ['action', 'corporation-action']
 }
 
 /**
@@ -47,12 +51,14 @@ export default defineComponent({
   computed: {
     items() : NoticeItem[] {
       return this.notices.map(notice => {
-        const { type, structure, goalLevel, energyLevel, victoryPoints, reputation } = notice
+        const { type, corporation, structure, astronaut, goalLevel, energyLevel, victoryPoints, reputation } = notice
         const [iconType, icon] = NOTICE_ICONS[type]
         return {
           iconType,
           icon,
           text: this.t(`botActionNotice.${type}`, {
+            corporation: corporation ? this.t(`corporation.${corporation}`) : '',
+            astronaut: astronaut ? this.t(`astronautType.${astronaut}`) : '',
             structure: structure ? this.t(`structureType.${structure}`) : '',
             goal: goalLevel ? this.t(`goalLevel.${goalLevel}`) : '',
             energyLevel,

@@ -4,6 +4,11 @@
       <AppIcon type="action" name="fund-project" class="icon"/>
       <AppIcon type="corporation" :name="corporation" class="icon"/>
     </template>
+    <template #instruction>
+      <p v-if="step.astronaut" v-html="t('rules.action.fund-project.place')"></p>
+      <p v-html="t('rules.action.fund-project.check', {corporation:t(`corporation.${corporation}`)})"></p>
+      <p v-html="t('rules.action.fund-project.notEnoughEnergy')"></p>
+    </template>
   </ActionBox>
 </template>
 

@@ -20,6 +20,7 @@ import AstronautType from '@/services/enum/AstronautType'
 
 export default defineComponent({
   name: 'DecisionGainAstronaut',
+  inheritAttrs: false,
   components: {
     AppIcon,
     NotPossibleButton

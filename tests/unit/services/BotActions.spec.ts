@@ -3,6 +3,7 @@ import Action from '@/services/enum/Action'
 import ArrowDirection from '@/services/enum/ArrowDirection'
 import AstronautType from '@/services/enum/AstronautType'
 import BotActionNoticeType from '@/services/enum/BotActionNoticeType'
+import Corporation from '@/services/enum/Corporation'
 import CorporationSlot from '@/services/enum/CorporationSlot'
 import GoalLevel from '@/services/enum/GoalLevel'
 import SolarPanelSource from '@/services/enum/SolarPanelSource'
@@ -167,7 +168,7 @@ describe('services/BotActions', () => {
   })
 
   it('no slot or no structure left to build', () => {
-    expect(mockBotActions({card:5, previousCard:1, botState:{development:6}}, [{executed:false, noSlot:true}]).currentStep?.action)
+    expect(mockBotActions({card:5, previousCard:1, botState:{development:6}}, [{executed:false, noneAvailable:true}]).currentStep?.action)
         .to.eq(Action.VISIT_LUNAR_GATEWAY)
     expect(mockBotActions({card:5, previousCard:1, botState:{structuresBuilt:mockStructureCount(5, 0, 0, 0)}}).currentStep?.action)
         .to.eq(Action.VISIT_LUNAR_GATEWAY)
@@ -179,10 +180,11 @@ describe('services/BotActions', () => {
     const step2 = mockBotActions(params, [executed])
     expect(step2.currentStep?.action).to.eq(Action.CORPORATION_ACTION)
     expect(step2.currentStep?.slot).to.eq(B)
+    expect(step2.currentStep?.fallbackReputation).to.be.undefined
     expect(step2.currentStep?.notices).to.eql([{type:BotActionNoticeType.DOME_CORPORATION_ACTION}])
 
     // no Reputation if not possible
-    const step3 = mockBotActions(params, [executed, notPossible])
+    const step3 = mockBotActions(params, [executed, {executed:false, noneAvailable:true}])
     expect(step3.currentStep?.action).to.eq(Action.PLACE_CORPORATION_TOKEN)
     expect(step3.botState.reputation).to.eq(0)
   })
@@ -205,7 +207,7 @@ describe('services/BotActions', () => {
   })
 
   it('perform 3 Corporation actions', () => {
-    const params = {card:1, previousCard:2}
+    const params = {card:1, previousCard:2, corporations:[Corporation.ARTEMIS_TOURS, Corporation.SELENIUM_RESEARCH, Corporation.EVERGREEN_FARMS]}
 
     const step1 = mockBotActions(params)
     expect(step1.currentStep).to.eql({action:Action.PERFORM_3_CORPORATION_ACTIONS, astronaut:SCIENTIST})

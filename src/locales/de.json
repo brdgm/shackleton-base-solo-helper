@@ -90,7 +90,8 @@
     "astronauts": "Arbeitskräfte",
     "freeSpaces": "{count} freies Feld | {count} freie Felder",
     "projects": "Projekte",
-    "victoryPoints": "{vp} SP"
+    "victoryPoints": "{vp} SP",
+    "marsShip": "{count} auf dem Raumschiff"
   },
   "craterIndicator": {
     "title": "Dreieck: {triangle}, Pfeil: {arrow}",
@@ -110,7 +111,11 @@
     "alreadyClaimed": "Schon von mir erfüllt",
     "craterFull": "Krater ist voll",
     "noSlot": "Kein Feld frei",
-    "noneAvailable": "Keine verfügbar"
+    "noneAvailable": "Keine verfügbar",
+    "energyLevel": "Aktueller Stand des Energiezählers",
+    "noneLeft": "Keine übrig",
+    "noTourist": "Kein Tourist übrig",
+    "factoryNotAvailable": "Fabrik nicht verfügbar"
   },
   "botActionNotice": {
     "development-structure": "AstroBot ist auf der Entwicklungsleiste vorgerückt und kann jetzt bauen: <b>{structure}</b>.",
@@ -121,7 +126,11 @@
     "dome-fund-project": "Bonus für die 4. Kuppel: AstroBot <b>finanziert 1 Projekt</b>.",
     "dome-victory-points": "Bonus für die 5. Kuppel: AstroBot erhält <b>{victoryPoints} SP</b>.",
     "base-full": "AstroBots Basis ist voll, er erhält <b>keine Arbeitskraft</b>.",
-    "reputation": "AstroBot erhält {reputation} Ansehen."
+    "reputation": "AstroBot erhält {reputation} Ansehen.",
+    "project-not-possible": "Es gibt <b>nicht genug Energie</b> für ein Projekt von <b>{corporation}</b>.",
+    "solar-panel-center": "Lege die nächste Solaranlage im Uhrzeigersinn auf den <b>zentralen Sektor</b>.",
+    "corporation-action-not-possible": "Die Konzernaktion von <b>{corporation}</b> ist <b>nicht möglich</b>.",
+    "astronaut-returned": "AstroBots Basis ist voll, stelle die Arbeitskraft ({astronaut}) zurück in das <b>Lunar Gateway</b>."
   },
   "decisionBuildStructure": {
     "solarPanel": {
@@ -136,8 +145,39 @@
   "decisionGainAstronaut": {
     "whichAstronaut": "Welche Arbeitskraft hat AstroBot erhalten?"
   },
-  "energyLevelInput": {
-    "label": "Aktueller Stand des Energiezählers"
+  "decisionFundProject": {
+    "lowestSlot": "Gib die Werte des untersten sichtbaren Feldes am rechten Rand des Konzerntableaus von <b>{corporation}</b> ein:",
+    "energyRequirement": "Energievoraussetzung (weiß)",
+    "energyConsumption": "Energieverbrauch (rot)",
+    "solarPanel": {
+      "0": "Keine Solaranlage übrig",
+      "1": "1 Energie",
+      "2": "2 Energie",
+      "title": "AstroBot braucht eine <b>neue Solaranlage</b>. Wie viel Energie produziert die nächste?"
+    },
+    "noProjectOrSlot": "Kein Projekt oder Feld verfügbar",
+    "noProject": "Kein Projekt verfügbar"
+  },
+  "decisionTakeProject": {
+    "victoryPoints": "Wie viele SP bringt dieses Projekt?"
+  },
+  "decisionMoonMining": {
+    "slotOccupied": "Feld ist besetzt",
+    "noCargoToken": "Kein Frachtmarker übrig"
+  },
+  "decisionEvergreenFarms": {
+    "whichSize": "Welches Gewächshaus hast du für AstroBot gebaut?",
+    "size": "Größe {size}"
+  },
+  "decisionSkyWatch": {
+    "notEnoughEnergy": "Es gibt <b>nicht genug Energie</b>, um zu einem Verteidigungsprogramm beizutragen.",
+    "slotCovered": "Feld belegt",
+    "topmostSlotCovered": "Oberstes Feld belegt (1 Energie)",
+    "additionalSteps": "Nicht möglich: 3 zusätzliche Felder",
+    "notPossible": "Nicht möglich"
+  },
+  "decisionToMars": {
+    "whichStructure": "Welches Gebäude hat AstroBot zum Raumschiff geschickt?"
   },
   "rules": {
     "action": {
@@ -169,7 +209,10 @@
         "notPossible": "Wähle „Nicht möglich“, falls das Gebäude in keiner Reihe gebaut werden kann. AstroBot versucht es dann mit dem nächstkleineren Gebäude."
       },
       "fund-project": {
-        "title": "Finanziere 1 Projekt"
+        "title": "Finanziere 1 Projekt",
+        "place": "Stelle AstroBots Arbeitskraft auf das nächste freie Feld.",
+        "check": "Überprüfe die Energie für ein Projekt von <b>{corporation}</b>: Die App wendet AstroBots Rabatt an, kauft Energie und baut 1 Solaranlage, falls nötig.",
+        "notEnoughEnergy": "Gibt es nicht genug Energie, versucht es AstroBot mit dem nächsten Konzern."
       },
       "perform-3-corporation-actions": {
         "title": "Führe bis zu 3 Konzernaktionen aus",
@@ -205,6 +248,70 @@
         "tie": "Durch „/“ getrennte Arten sind gleichauf: Nimm die, von der es <b>am wenigsten</b> im Lunar Gateway gibt. Bei erneutem Gleichstand nimm die linke.",
         "notCounted": "Eine Arbeitskraft, die AstroBot in diesem Zug gerade in das Lunar Gateway gestellt hat, zählt nicht und kann nicht genommen werden.",
         "putAway": "Lege die Arbeitskraft in den Vorrat zurück, die App verwaltet die Arbeitskräfte in AstroBots Basis."
+      },
+      "take-project": {
+        "title": "Nimm das Projekt",
+        "take": "Nimm das ausliegende Projekt von <b>{corporation}</b> mit den <b>meisten SP</b>. Bei einem Gleichstand nimm das <b>{side}</b>.",
+        "side": {
+          "clockwise": "linke",
+          "counterclockwise": "rechte"
+        },
+        "putAway": "Lege das Projekt zur Seite, AstroBot ignoriert alle Effekte.",
+        "reveal": "Decke 1 neues Projekt dieses Konzerns auf."
+      },
+      "send-astronaut-to-mars": {
+        "title": "Weise die Arbeitskraft dem Raumschiff zu",
+        "place": "Stelle die Arbeitskraft auf ein freies, farblich passendes Feld des Raumschiffs, das an eines von AstroBots Modulen angrenzt. Nimm das Feld mit den <b>meisten SP</b>.",
+        "enter": "Gib die SP des Feldes ein.",
+        "notPossible": "Gibt es kein solches Feld, behält AstroBot die Arbeitskraft in seiner Basis. Lege sie in den Vorrat zurück."
+      },
+      "build-mars-solar-panel": {
+        "title": "Baue 1 rote Solaranlage",
+        "place": "Lege 1 rote Solaranlage auf das <b>am weitesten links liegende freie Feld für Solaranlagen</b> des Raumschiffs.",
+        "enter": "Gib die SP und das Ansehen dieses Feldes ein.",
+        "notPossible": "Wurden bereits alle roten Solaranlagen gebaut, wähle „Keine übrig“."
+      }
+    },
+    "corporation": {
+      "artemis-tours": {
+        "take": "Nimm den nächsten Touristen vom „Artemis Tours“-Tableau und stelle ihn neben das Tableau. Er zählt als Tourist von AstroBot.",
+        "victoryPoints": "Die SP steigen mit jedem Touristen, den AstroBot in dieser Runde nimmt."
+      },
+      "selenium-research": {
+        "discard": "Wirf das <b>{position}</b> Experiment ab.",
+        "position": {
+          "left": "linke",
+          "center": "mittlere",
+          "right": "rechte"
+        },
+        "refill": "Fülle das Feld anschließend auf. AstroBot ignoriert die Belohnung auf dem Experiment."
+      },
+      "moon-mining": {
+        "place": "Lege 1 Frachtmarker auf das markierte Feld des Shuttles.",
+        "occupied": "Liegt dort bereits ein Frachtmarker, wähle „Feld ist besetzt“. Die App zeigt dann das nächste Feld an.",
+        "noBenefits": "AstroBot bezahlt keine Ressourcen und ignoriert die Belohnungen des Feldes."
+      },
+      "space-robotics": {
+        "take": "Nimm die Fabrik vom markierten Feld und lege sie zur Seite. AstroBot ignoriert ihre Effekte.",
+        "notAvailable": "Wurde die Fabrik bereits genommen, wähle „Fabrik nicht verfügbar“. Die App zeigt dann die nächste an."
+      },
+      "evergreen-farms": {
+        "row": "Beginne beim Dreieck und gehe in Pfeilrichtung vor: Nimm die erste Reihe, in der AstroBot die <b>höchste Gesamtgröße an Gebäuden</b> hat.",
+        "sector": "Baue 1 Gewächshaus der <b>Größe {size}</b> in dem Sektor, der dem Dreieck am nächsten ist, in dem AstroBot ein Gebäude hat und in den das Gewächshaus passt. AstroBot erhält kein Metall.",
+        "otherSize": "Ist diese Größe nicht möglich, versuche die Größen in dieser Reihenfolge: {sizes}."
+      },
+      "sky-watch": {
+        "contribute": "Trage zum <b>1. Verteidigungsprogramm</b> bei. | Trage zum ersten der <b>linken {programs} Verteidigungsprogramme</b> bei, das noch ein freies Feld hat.",
+        "slot": "Lege 1 Meilenstein auf das erste freie Feld, von unten nach oben.",
+        "energy": "AstroBot bezahlt keine Ressourcen, aber die Energievoraussetzung 4 gilt. Die App berücksichtigt AstroBots Rabatt und kauft Energie, falls nötig.",
+        "notPossible": "Kann AstroBot nicht beitragen, rückt er 3 zusätzliche Felder auf der „Sky Watch“-Leiste vor."
+      },
+      "to-mars": {
+        "send": "Schicke 1 von AstroBots Gebäuden vom Krater zum Raumschiff, aber nie das Hauptquartier:",
+        "complete": "Nimm ein Gebäude, das <b>einen Abschnitt vervollständigt</b>.",
+        "biggest": "Gibt es keines, nimm das <b>größte Gebäude</b>.",
+        "tie": "Gibt es mehrere, beginne mit der Reihe des Dreiecks und gehe in Pfeilrichtung vor.",
+        "place": "Lege es nach den üblichen Regeln auf den ersten Abschnitt von links, in den es passt. AstroBot braucht kein Mars-Ticket und erhält keine Ressourcen."
       }
     }
   },
@@ -243,7 +350,8 @@
     "credits": "Credits",
     "activate-corporation-token": "Aktiviere 1 Konzernplättchen",
     "solar-panel": "Solaranlage",
-    "reputation": "Ansehen"
+    "reputation": "Ansehen",
+    "victory-points": "Siegpunkte"
   },
   "notfound": {
     "title": "Nicht Gefunden"

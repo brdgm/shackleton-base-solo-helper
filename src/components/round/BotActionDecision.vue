@@ -3,8 +3,7 @@
     <button v-if="step.confirmOnly" type="button" class="btn btn-primary btn-lg" @click="decide({executed:true})">
       {{t('action.next')}}
     </button>
-    <DecisionBuildStructure v-else-if="isBuildStructure" :step="step" :botState="context.botState" @decide="decide"/>
-    <DecisionGainAstronaut v-else-if="isGainAstronaut" :step="step" @decide="decide"/>
+    <component v-else-if="decisionComponent" :is="decisionComponent" :step="step" :context="context" @decide="decide"/>
     <template v-else>
       <button type="button" class="btn btn-success btn-lg me-2 mb-2" @click="decide({executed:true})">
         {{t('botActionDecision.executed')}}
@@ -18,18 +17,41 @@
 import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DecisionBuildStructure from './decision/DecisionBuildStructure.vue'
+import DecisionEvergreenFarms from './decision/DecisionEvergreenFarms.vue'
+import DecisionFundProject from './decision/DecisionFundProject.vue'
 import DecisionGainAstronaut from './decision/DecisionGainAstronaut.vue'
+import DecisionMarsShip from './decision/DecisionMarsShip.vue'
+import DecisionMoonMining from './decision/DecisionMoonMining.vue'
+import DecisionSkyWatch from './decision/DecisionSkyWatch.vue'
+import DecisionTakeProject from './decision/DecisionTakeProject.vue'
+import DecisionToMars from './decision/DecisionToMars.vue'
 import NotPossibleButton from './decision/NotPossibleButton.vue'
 import { BotActionDecision } from '@/store/state'
 import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
 import Action from '@/services/enum/Action'
+import Corporation from '@/services/enum/Corporation'
 
+/** Actions and Corporation actions that need more than executed / not possible */
+const DECISION_COMPONENTS : Partial<Record<Action|Corporation, string>> = {
+  [Action.BUILD_STRUCTURE]: 'DecisionBuildStructure',
+  [Action.FUND_PROJECT]: 'DecisionFundProject',
+  [Action.TAKE_PROJECT]: 'DecisionTakeProject',
+  [Action.GAIN_ASTRONAUT]: 'DecisionGainAstronaut',
+  [Action.SEND_ASTRONAUT_TO_MARS]: 'DecisionMarsShip',
+  [Action.BUILD_MARS_SOLAR_PANEL]: 'DecisionMarsShip',
+  [Corporation.EVERGREEN_FARMS]: 'DecisionEvergreenFarms',
+  [Corporation.MOON_MINING]: 'DecisionMoonMining',
+  [Corporation.SKY_WATCH]: 'DecisionSkyWatch',
+  [Corporation.TO_MARS]: 'DecisionToMars'
+}
 /** Reason why an action is not possible, if there is only one */
-const NOT_POSSIBLE_REASONS : Partial<Record<Action, string>> = {
+const NOT_POSSIBLE_REASONS : Partial<Record<Action|Corporation, string>> = {
   [Action.CLAIM_GOAL]: 'alreadyClaimed',
   [Action.EXPLOIT_CRATER]: 'craterFull',
-  [Action.PERFORM_3_CORPORATION_ACTIONS]: 'noSlot'
+  [Action.PERFORM_3_CORPORATION_ACTIONS]: 'noSlot',
+  [Corporation.ARTEMIS_TOURS]: 'noTourist',
+  [Corporation.SPACE_ROBOTICS]: 'factoryNotAvailable'
 }
 
 /**
@@ -39,7 +61,14 @@ export default defineComponent({
   name: 'BotActionDecision',
   components: {
     DecisionBuildStructure,
+    DecisionEvergreenFarms,
+    DecisionFundProject,
     DecisionGainAstronaut,
+    DecisionMarsShip,
+    DecisionMoonMining,
+    DecisionSkyWatch,
+    DecisionTakeProject,
+    DecisionToMars,
     NotPossibleButton
   },
   emits: {
@@ -60,14 +89,15 @@ export default defineComponent({
     }
   },
   computed: {
-    isBuildStructure() : boolean {
-      return this.step.action == Action.BUILD_STRUCTURE
+    actionOrCorporation() : Action|Corporation {
+      const { action, slot } = this.step
+      return action == Action.CORPORATION_ACTION && slot ? this.context.getCorporation(slot) : action
     },
-    isGainAstronaut() : boolean {
-      return this.step.action == Action.GAIN_ASTRONAUT
+    decisionComponent() : string|undefined {
+      return DECISION_COMPONENTS[this.actionOrCorporation]
     },
     notPossibleLabel() : string {
-      return this.t(`botActionDecision.${NOT_POSSIBLE_REASONS[this.step.action] ?? 'notPossible'}`)
+      return this.t(`botActionDecision.${NOT_POSSIBLE_REASONS[this.actionOrCorporation] ?? 'notPossible'}`)
     }
   },
   methods: {

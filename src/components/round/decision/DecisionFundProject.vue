@@ -1,0 +1,102 @@
+<template>
+  <p v-html="t('decisionFundProject.lowestSlot', {corporation:t(`corporation.${corporation}`)})"></p>
+  <NumberSelect :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel" class="mb-2"/>
+  <NumberSelect :label="t('decisionFundProject.energyRequirement')" :min="1" :max="10" v-model="energyRequirement" class="mb-2"/>
+  <NumberSelect :label="t('decisionFundProject.energyConsumption')" :max="5" v-model="energyConsumption" class="mb-3"/>
+  <fieldset v-if="isSolarPanelRequired" class="mb-3">
+    <legend class="fs-6"><span v-html="t('decisionFundProject.solarPanel.title')"></span></legend>
+    <div class="form-check" v-for="energy in [1, 2, 0]" :key="energy">
+      <input class="form-check-input" type="radio" name="solarPanelEnergy" :id="`solarPanelEnergy-${energy}`" :value="energy" v-model="solarPanelEnergy">
+      <label class="form-check-label" :for="`solarPanelEnergy-${energy}`">{{t(`decisionFundProject.solarPanel.${energy}`)}}</label>
+    </div>
+  </fieldset>
+
+  <button type="button" class="btn btn-primary btn-lg me-2 mb-2" :disabled="!isComplete" @click="next()">
+    {{t('action.next')}}
+  </button>
+  <NotPossibleButton :label="t(`decisionFundProject.${step.astronaut ? 'noProjectOrSlot' : 'noProject'}`)" @click="$emit('decide', {executed:false})"/>
+</template>
+
+<script lang="ts">
+import { defineComponent, PropType } from 'vue'
+import { useI18n } from 'vue-i18n'
+import NotPossibleButton from './NotPossibleButton.vue'
+import NumberSelect from './NumberSelect.vue'
+import { BotActionDecision } from '@/store/state'
+import BotActionContext from '@/services/BotActionContext'
+import BotActionStep from '@/services/BotActionStep'
+import Corporation from '@/services/enum/Corporation'
+import { MAX_ENERGY_LEVEL } from '@/util/increaseEnergy'
+import resolveEnergyRequirement from '@/util/resolveEnergyRequirement'
+
+const MAX_SOLAR_PANEL_ENERGY = 2
+
+export default defineComponent({
+  name: 'DecisionFundProject',
+  components: {
+    NotPossibleButton,
+    NumberSelect
+  },
+  emits: {
+    decide: (_decision: BotActionDecision) => true
+  },
+  setup() {
+    const { t } = useI18n()
+    return { t, maxEnergyLevel: MAX_ENERGY_LEVEL }
+  },
+  props: {
+    step: {
+      type: Object as PropType<BotActionStep>,
+      required: true
+    },
+    context: {
+      type: BotActionContext,
+      required: true
+    }
+  },
+  data() {
+    return {
+      energyLevel: this.context.botState.energyLevel as number|undefined,
+      energyRequirement: undefined as number|undefined,
+      energyConsumption: undefined as number|undefined,
+      /** 0: no Solar Panel left */
+      solarPanelEnergy: undefined as number|undefined
+    }
+  },
+  computed: {
+    corporation() : Corporation {
+      return this.context.getCorporation(this.step.slot ?? this.context.activeSlot)
+    },
+    hasEnergyValues() : boolean {
+      return this.energyLevel != undefined && this.energyRequirement != undefined && this.energyConsumption != undefined
+    },
+    /** The project can only be funded with a new Solar Panel */
+    isSolarPanelRequired() : boolean {
+      return this.hasEnergyValues && !this.isPossible() && this.isPossible(MAX_SOLAR_PANEL_ENERGY)
+    },
+    isComplete() : boolean {
+      return this.hasEnergyValues && (!this.isSolarPanelRequired || this.solarPanelEnergy != undefined)
+    }
+  },
+  methods: {
+    isPossible(solarPanelEnergy? : number) : boolean {
+      return resolveEnergyRequirement({
+        energyLevel: this.energyLevel ?? 0,
+        requirement: this.energyRequirement ?? 0,
+        consumption: this.energyConsumption ?? 0,
+        discount: this.step.energyDiscount ?? 0,
+        solarPanelEnergy
+      }) != undefined
+    },
+    next() : void {
+      this.$emit('decide', {
+        executed: true,
+        energyLevel: this.energyLevel,
+        energyRequirement: this.energyRequirement,
+        energyConsumption: this.energyConsumption,
+        solarPanelEnergy: this.isSolarPanelRequired ? this.solarPanelEnergy : undefined
+      })
+    }
+  }
+})
+</script>

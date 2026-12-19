@@ -8,7 +8,10 @@
               <AppIcon type="structure" :name="item.structure" class="structure"/>
               {{t(`structureType.${item.structure}`)}}
             </th>
-            <td v-html="t('botBase.structures', {built:item.built, total:item.total})"></td>
+            <td>
+              <span v-html="t('botBase.structures', {built:item.built, total:item.total})"></span>
+              <div v-if="item.marsModules" class="small">{{t('botBase.marsShip', {count:item.marsModules})}}</div>
+            </td>
           </tr>
           <tr>
             <th scope="row">{{t('botBase.astronauts')}}</th>
@@ -62,9 +65,9 @@ export default defineComponent({
     }
   },
   computed: {
-    structures() : { structure: StructureType, built: number, total: number }[] {
+    structures() : { structure: StructureType, built: number, total: number, marsModules: number }[] {
       return DEVELOPMENT_STRUCTURES.toReversed().map(({ structure, total }) =>
-        ({ structure, built: this.botState.structuresBuilt[structure], total }))
+        ({ structure, built: this.botState.structuresBuilt[structure], total, marsModules: this.botState.marsModules[structure] }))
     },
     projects() : string {
       const { projects } = this.botState

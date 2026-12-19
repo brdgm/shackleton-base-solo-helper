@@ -1,4 +1,6 @@
+import AstronautType from './enum/AstronautType'
 import BotActionNoticeType from './enum/BotActionNoticeType'
+import Corporation from './enum/Corporation'
 import GoalLevel from './enum/GoalLevel'
 import StructureType from './enum/StructureType'
 
@@ -7,7 +9,9 @@ import StructureType from './enum/StructureType'
  */
 export default interface BotActionNotice {
   type: BotActionNoticeType
+  corporation?: Corporation
   structure?: StructureType
+  astronaut?: AstronautType
   goalLevel?: GoalLevel
   energyLevel?: number
   victoryPoints?: number
