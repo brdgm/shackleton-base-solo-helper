@@ -131,8 +131,18 @@ export default defineComponent({
       max-width: 7rem;
       object-fit: contain;
     }
-    .astronaut {
+    .astronaut, :deep(.astronaut) {
       height: 4rem;
+    }
+    @media (max-width: 600px) {
+      gap: 0.35rem;
+      :deep(.icon) {
+        height: 3.25rem;
+        max-width: 4.5rem;
+      }
+      .astronaut, :deep(.astronaut) {
+        height: 3rem;
+      }
     }
     :deep(.separator) {
       font-size: 1.75rem;

@@ -59,7 +59,8 @@
   },
   "roundTurnBot": {
     "title": "AstroBot",
-    "activeCorporation": "Active Corporation:"
+    "activeCorporation": "Active Corporation:",
+    "finished": "AstroBot's turn is finished."
   },
   "roundEnd": {
     "title": "Round {round}: Maintenance Phase",
@@ -103,19 +104,107 @@
       "counterclockwise": "counterclockwise"
     }
   },
+  "botActionDecision": {
+    "executed": "Executed",
+    "notPossible": "Not Possible",
+    "alreadyClaimed": "Already claimed by me",
+    "craterFull": "Crater is full",
+    "noSlot": "No slot available",
+    "noneAvailable": "None available"
+  },
+  "botActionNotice": {
+    "development-structure": "AstroBot has advanced on the Development track and can now build: <b>{structure}</b>.",
+    "development-goal": "AstroBot has advanced on the Development track and now claims the <b>{goal}</b>.",
+    "development-reputation": "AstroBot is at the end of the Development track.",
+    "energy-level": "Move the Energy marker to <b>{energyLevel}</b>.",
+    "dome-corporation-action": "Bonus for the 3rd Dome: AstroBot performs a <b>Corporation action</b>.",
+    "dome-fund-project": "Bonus for the 4th Dome: AstroBot <b>funds a project</b>.",
+    "dome-victory-points": "Bonus for the 5th Dome: AstroBot gains <b>{victoryPoints} VP</b>.",
+    "base-full": "AstroBot's base is full, it does <b>not gain an astronaut</b>.",
+    "reputation": "AstroBot gains {reputation} Reputation."
+  },
+  "decisionBuildStructure": {
+    "solarPanel": {
+      "none": "Sector was already powered",
+      "center": "Taken from the center hex",
+      "new-energy-1": "Newly built: 1 Energy",
+      "new-energy-2": "Newly built: 2 Energy"
+    },
+    "notEnoughEnergy": "There is <b>not enough Energy</b> to build this structure.",
+    "noSolarPanel": "<b>No Solar Panel can be built</b> while the Energy marker is on one of the last 2 spaces."
+  },
+  "decisionGainAstronaut": {
+    "whichAstronaut": "Which astronaut did AstroBot gain?"
+  },
+  "energyLevelInput": {
+    "label": "Current Energy level"
+  },
   "rules": {
     "action": {
       "exploit-crater": {
-        "title": "Exploit the Crater"
+        "title": "Exploit the Crater",
+        "place": "Place AstroBot's astronaut on a free crater slot. Start at the triangle and follow the arrow:",
+        "slotGain": "Take the first free slot where AstroBot <b>would gain the astronaut</b> if the round ended now.",
+        "slotFree": "If there is none, take the <b>first free slot</b>.",
+        "noResources": "AstroBot does not gain any resources.",
+        "credits": "<b>You gain Credits</b> equal to the value of the slot for each sector in this row where you have a structure, but AstroBot has none."
       },
       "build-structure": {
-        "title": "Build a Structure"
+        "title": "Build a Structure",
+        "place": "Place AstroBot's astronaut on the leftmost available slot and build: <b>{structure}</b>.",
+        "row": {
+          "title": "Row",
+          "gain": "Start at the triangle and follow the arrow: take the first row where the structure can be built and AstroBot <b>would gain an astronaut</b> if the round ended now. Include the new structure in the total size.",
+          "start": "If there is none, take the row of the <b>triangle</b>.",
+          "next": "If the structure cannot be built there, take the next rows following the arrow."
+        },
+        "sector": {
+          "title": "Sector",
+          "closest": "Always take the sector <b>closest to the astronaut</b> in this row. In a row without an astronaut, start with the outer sector the arrow points to.",
+          "powered": "Take a <b>powered sector</b> with room for the structure.",
+          "center": "If there is none, take a sector without power and move a <b>Solar Panel from the center hex</b> there.",
+          "newSolarPanel": "If there is no Solar Panel on the center hex, <b>build a new one</b>: take the next Solar Panel in clockwise order. It produces the Energy shown next to its space."
+        },
+        "resources": "AstroBot does not spend any resources or Credits.",
+        "notPossible": "Choose “Not Possible” if the structure cannot be built in any row. AstroBot then tries the next smaller structure."
       },
       "fund-project": {
         "title": "Fund a Project"
       },
       "perform-3-corporation-actions": {
-        "title": "Perform up to 3 Corporation Actions"
+        "title": "Perform up to 3 Corporation Actions",
+        "place": "Place AstroBot's astronaut on the leftmost available slot.",
+        "next": "The Corporation actions follow on the next screens."
+      },
+      "claim-goal": {
+        "title": "Claim a Goal",
+        "execute": "Place one of AstroBot's Goal markers on the <b>{goal}</b> of <b>{corporation}</b>.",
+        "alreadyClaimed": "If you have already claimed this goal, AstroBot claims another one."
+      },
+      "place-corporation-token": {
+        "title": "Place a Corporation Token",
+        "place": "Take the next Corporation token from the board of <b>{corporation}</b> and place it on a free slot of the sector where AstroBot has just built its structure.",
+        "slot": "If there are several free slots, start at the triangle and follow the arrow around this sector.",
+        "notPossible": "No token is placed if:",
+        "alreadyPlaced": "there is already a token of this Corporation at the sector",
+        "noSlot": "there is no free slot at the sector",
+        "noToken": "there is no token left on the Corporation board"
+      },
+      "corporation-action": {
+        "title": "Corporation Action: {corporation}"
+      },
+      "visit-lunar-gateway": {
+        "title": "Visit the Lunar Gateway",
+        "place": "Place AstroBot's astronaut in the Lunar Gateway.",
+        "next": "AstroBot gains an astronaut and performs a Corporation action on the next screens."
+      },
+      "gain-astronaut": {
+        "title": "Gain an Astronaut",
+        "take": "Take the <b>first type available</b> in the Lunar Gateway, from left to right.",
+        "takeWithTie": "Take the <b>first type available</b> in the Lunar Gateway, from left to right. Types separated by “/” are tied: take the one with the <b>fewest astronauts</b> in the Lunar Gateway.",
+        "tie": "Types separated by “/” are tied: take the one with the <b>fewest astronauts</b> in the Lunar Gateway. If still tied, take the left one.",
+        "notCounted": "An astronaut AstroBot has just placed in the Lunar Gateway in this turn does not count and cannot be taken.",
+        "putAway": "Return the astronaut to the supply, the app manages the astronauts in AstroBot's base."
       }
     }
   },
@@ -143,11 +232,18 @@
     "laboratory": "Laboratory",
     "headquarters": "Headquarters"
   },
+  "goalLevel": {
+    "lowest": "lowest goal",
+    "medium": "medium goal",
+    "top": "top goal"
+  },
   "resource": {
     "titanium": "Titanium",
     "rare-earth": "Rare Earth",
     "credits": "Credits",
-    "activate-corporation-token": "Activate a Corporation token"
+    "activate-corporation-token": "Activate a Corporation token",
+    "solar-panel": "Solar Panel",
+    "reputation": "Reputation"
   },
   "notfound": {
     "title": "Not Found"

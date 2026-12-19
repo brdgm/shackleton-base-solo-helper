@@ -12,6 +12,8 @@ enum Action {
   TAKE_PROJECT = 'take-project',
   CORPORATION_ACTION = 'corporation-action',
   GAIN_ASTRONAUT = 'gain-astronaut',
-  SEND_ASTRONAUT_TO_MARS = 'send-astronaut-to-mars'
+  SEND_ASTRONAUT_TO_MARS = 'send-astronaut-to-mars',
+  /** Nothing to carry out, only notices left */
+  FINISH_TURN = 'finish-turn'
 }
 export default Action

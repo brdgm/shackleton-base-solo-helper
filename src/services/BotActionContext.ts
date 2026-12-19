@@ -1,13 +1,17 @@
 import { BotStatePersistence } from '@/store/state'
+import BotActionNotice from './BotActionNotice'
+import BotActionStep from './BotActionStep'
 import BotState from './BotState'
 import Card from './Card'
 import ArrowDirection from './enum/ArrowDirection'
+import BotActionNoticeType from './enum/BotActionNoticeType'
 import Corporation from './enum/Corporation'
 import CorporationSlot from './enum/CorporationSlot'
 import DifficultyLevel from './enum/DifficultyLevel'
 import TrianglePosition from './enum/TrianglePosition'
 import getActiveCorporationSlot from '@/util/getActiveCorporationSlot'
 import getCorporation from '@/util/getCorporation'
+import { EnergyResult } from '@/util/increaseEnergy'
 
 export interface BotActionParams {
   round: number
@@ -38,6 +42,8 @@ export default class BotActionContext {
   /** AstroBot's state, updated with all actions resolved */
   readonly botState : BotState
 
+  private notices : BotActionNotice[] = []
+
   constructor(params : BotActionParams) {
     this.round = params.round
     this.card = params.card
@@ -51,6 +57,38 @@ export default class BotActionContext {
 
   public getCorporation(slot : CorporationSlot) : Corporation {
     return getCorporation(this.corporations, slot)
+  }
+
+  public addNotice(notice : BotActionNotice) : void {
+    this.notices.push(notice)
+  }
+
+  /** There are notices the player has not seen yet */
+  public get hasNotices() : boolean {
+    return this.notices.length > 0
+  }
+
+  /**
+   * Create the next step for the player. It shows all notices since the previous step.
+   */
+  public createStep(step : BotActionStep) : BotActionStep {
+    const { notices } = this
+    this.notices = []
+    return notices.length > 0 ? { ...step, notices } : step
+  }
+
+  /**
+   * Apply a new Energy level: AstroBot gains the Reputation, the player has to move the marker if it has changed.
+   * @param energyLevelBefore Energy level entered by the player
+   * @param result New Energy level and Reputation gained
+   */
+  public applyEnergyResult(energyLevelBefore : number, result : EnergyResult) : void {
+    const { energyLevel, reputation } = result
+    this.botState.setEnergyLevel(energyLevel)
+    this.botState.gainReputation(reputation)
+    if (energyLevel != energyLevelBefore || reputation > 0) {
+      this.addNotice({ type: BotActionNoticeType.ENERGY_LEVEL, energyLevel, reputation })
+    }
   }
 
 }

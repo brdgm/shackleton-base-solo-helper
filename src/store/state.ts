@@ -4,8 +4,10 @@ import Player from '@/services/enum/Player'
 import AstronautCount from '@/services/AstronautCount'
 import GoalProgress from '@/services/GoalProgress'
 import StructureCount from '@/services/StructureCount'
+import AstronautType from '@/services/enum/AstronautType'
 import Corporation from '@/services/enum/Corporation'
 import DifficultyLevel from '@/services/enum/DifficultyLevel'
+import SolarPanelSource from '@/services/enum/SolarPanelSource'
 
 export const useStateStore = defineStore(`${name}.state`, {
   state: () => {
@@ -90,6 +92,13 @@ export interface Turn {
  */
 export interface BotActionDecision {
   executed: boolean
+  /** No slot available for the action in the Command action area */
+  noSlot?: boolean
+  solarPanel?: SolarPanelSource
+  /** Energy level before the action, only if it is needed */
+  energyLevel?: number
+  /** Astronaut gained */
+  astronaut?: AstronautType
 }
 
 export interface BotPersistence {

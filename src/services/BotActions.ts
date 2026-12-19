@@ -1,12 +1,8 @@
-import findMandatory from '@brdgm/brdgm-commons/src/util/array/findMandatory'
 import { BotActionDecision } from '@/store/state'
 import BotActionContext, { BotActionParams } from './BotActionContext'
 import BotActionStep from './BotActionStep'
 import BotState from './BotState'
-import CardSymbol from './enum/CardSymbol'
-
-/** Yields each step the player has to carry out, and continues with the player's decision */
-export type BotActionGenerator<T = void> = Generator<BotActionStep, T, BotActionDecision>
+import resolveTurn from './action/resolveTurn'
 
 /**
  * Resolves one of AstroBot's turns. It is replayed from the state before the turn with all decisions made so far,
@@ -52,20 +48,4 @@ export default class BotActions {
     return this.currentStep == undefined
   }
 
-}
-
-function* resolveTurn(context : BotActionContext) : BotActionGenerator {
-  const { card, activeSlot, botState } = context
-
-  if (card.symbol == CardSymbol.DEVELOPMENT) {
-    botState.advanceDevelopment()
-  }
-  else {
-    botState.advanceGoal(activeSlot, card.letters)
-  }
-
-  // topmost row with an astronaut still available
-  const { action, astronaut } = findMandatory(card.actions, item => botState.astronautsAvailable[item.astronaut] > 0)
-  botState.deployAstronaut(astronaut)
-  yield { action, astronaut }
 }
