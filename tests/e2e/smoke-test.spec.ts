@@ -1,4 +1,5 @@
 import { expect, Page } from '@playwright/test'
+import openWithState from './helper/openWithState'
 import test from './helper/testWithoutTracking'
 
 /**
@@ -30,8 +31,14 @@ test('smoke test', async ({ page }) => {
 
   // Shuttle phase: choose a tile
   await expect(page.locator('h1')).toHaveText('Round 1: Shuttle Phase')
+  await expect(page.getByRole('link', { name: 'Back', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Abort Game' })).toBeVisible()
   await page.locator('.shuttle-button').first().click()
   await expect(page.getByText('in this round')).toBeVisible()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
+  await expect(page.locator('h1')).toHaveText('Round 1: Shuttle Phase')
+  await expect(page.getByRole('link', { name: 'Back', exact: true })).toHaveCount(0)
+  await page.locator('.shuttle-button').first().click()
   await page.getByRole('button', { name: 'Next', exact: true }).click()
 
   // first turn of both sides
@@ -46,4 +53,15 @@ test('smoke test', async ({ page }) => {
 
   // app home
   await expect(page.locator('h1')).toHaveText('Shackleton Base Solo Helper')
+})
+
+test('later round starts allow navigating back', async ({ page }) => {
+  await openWithState(page, {
+    route: '/round/2/start',
+    round: 2,
+    corporations: ['artemis-tours', 'moon-mining', 'selenium-research'],
+    cardDeck: { pile: [2, 3, 4], played: [1] }
+  })
+  await expect(page.getByRole('link', { name: 'Back', exact: true })).toHaveAttribute('href', /#\/round\/1\/end$/)
+  await expect(page.getByRole('button', { name: 'Abort Game' })).toBeVisible()
 })

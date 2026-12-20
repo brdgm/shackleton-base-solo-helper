@@ -41,8 +41,8 @@ export default defineComponent({
       return findMandatory(this.state.rounds, item => item.round == this.round).shuttleOptions
           .map(number => ShuttleTiles.get(this.round, number))
     },
-    backButtonRouteTo() : string {
-      return this.round > 1 ? `/round/${this.round - 1}/end` : '/setupBot'
+    backButtonRouteTo() : string|undefined {
+      return this.round > 1 ? `/round/${this.round - 1}/end` : undefined
     }
   },
   methods: {
