@@ -1,4 +1,5 @@
-import { test, expect, Page } from '@playwright/test'
+import { expect, Page } from '@playwright/test'
+import test from './helper/testWithoutTracking'
 
 /**
  * Play the current turn until the next one starts. AstroBot's actions are confirmed with the first button offered.

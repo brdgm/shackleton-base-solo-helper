@@ -1,5 +1,6 @@
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
 import openWithState from './helper/openWithState'
+import test from './helper/testWithoutTracking'
 
 test('undo a decision of AstroBot', async ({ page }) => {
   // AstroBot draws card 7: exploit the crater

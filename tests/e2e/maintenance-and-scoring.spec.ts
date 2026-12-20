@@ -1,5 +1,6 @@
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
 import openWithState from './helper/openWithState'
+import test from './helper/testWithoutTracking'
 
 test('maintenance and scoring', async ({ page }) => {
   // end of the last round: base with room for 8 astronauts (2 Domes, Workshop, Laboratory of engineers, extra space)
