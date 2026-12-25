@@ -111,7 +111,7 @@ export default defineComponent({
     border-color: #b91711;
   }
   &.yellow {
-    background-color: #fdeeb5;
+    background-color: #ffe694;
     border-color: #e0a800;
   }
   &.grey {
