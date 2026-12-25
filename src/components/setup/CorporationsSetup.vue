@@ -72,17 +72,19 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 0.5rem;
+  // same height for all rows, the logos have different aspect ratios
+  min-height: 2.6rem;
+  margin-bottom: 0.25rem;
   .letter {
+    flex-shrink: 0;
     width: 1.25rem;
     font-size: 1.25em;
     font-weight: bold;
     text-align: center;
   }
   .logo {
+    flex-shrink: 0;
     width: 5rem;
-    height: 2.5rem;
-    object-fit: contain;
   }
   .form-select {
     max-width: 16rem;

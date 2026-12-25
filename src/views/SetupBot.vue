@@ -127,17 +127,19 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 0.35rem;
+  // same height for all rows, the logos have different aspect ratios
+  min-height: 2.6rem;
+  margin-top: 0.25rem;
   .letter {
+    flex-shrink: 0;
     width: 1.25rem;
     font-size: 1.25em;
     font-weight: bold;
     text-align: center;
   }
   .logo {
+    flex-shrink: 0;
     width: 5rem;
-    height: 2.25rem;
-    object-fit: contain;
   }
   .side {
     display: inline-flex;
