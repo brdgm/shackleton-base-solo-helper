@@ -10,7 +10,7 @@
     </template>
     <template #instruction>
       <p v-html="t('rules.action.claim-goal.execute', {goal, corporation:t(`corporation.${corporation}`)})"></p>
-      <p v-if="!step.confirmOnly" v-html="t('rules.action.claim-goal.alreadyClaimed')"></p>
+      <p v-if="!step.confirmOnly" v-html="t('rules.action.claim-goal.alreadyClaimed', {button:t('botActionDecision.alreadyClaimed')})"></p>
     </template>
   </ActionBox>
 </template>

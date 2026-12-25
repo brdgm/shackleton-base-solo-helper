@@ -263,7 +263,7 @@
       "claim-goal": {
         "title": "Claim a Goal",
         "execute": "Place one of AstroBot's Goal markers on the <b>{goal}</b> of <b>{corporation}</b>.",
-        "alreadyClaimed": "If you have already claimed this goal, AstroBot claims another one."
+        "alreadyClaimed": "If you have already claimed this goal, do not place the marker. Select <b>{button}</b> instead, and the app shows which other goal AstroBot claims."
       },
       "place-corporation-token": {
         "title": "Place a Corporation Token",

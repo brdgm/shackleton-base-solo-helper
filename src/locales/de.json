@@ -263,7 +263,7 @@
       "claim-goal": {
         "title": "Erfülle 1 Ziel",
         "execute": "Lege 1 von AstroBots Zielsteinen auf dieses Ziel von <b>{corporation}</b>: <b>{goal}</b>.",
-        "alreadyClaimed": "Hast du dieses Ziel bereits erfüllt, erfüllt AstroBot ein anderes."
+        "alreadyClaimed": "Hast du dieses Ziel bereits erfüllt, lege den Zielstein nicht darauf. Wähle stattdessen <b>{button}</b>, und die App zeigt, welches andere Ziel AstroBot erfüllt."
       },
       "place-corporation-token": {
         "title": "Lege 1 Konzernplättchen",
