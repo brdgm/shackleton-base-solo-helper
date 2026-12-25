@@ -65,3 +65,19 @@ test('later round starts allow navigating back', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Back', exact: true })).toHaveAttribute('href', /#\/round\/1\/end$/)
   await expect(page.getByRole('button', { name: 'Abort Game' })).toBeVisible()
 })
+
+for (const route of ['/round/1/start', '/round/1/shuttle', '/round/1/turn/3/bot']) {
+  test(`abort game without error: ${route}`, async ({ page }) => {
+    await openWithState(page, {
+      route,
+      round: 1,
+      corporations: ['artemis-tours', 'moon-mining', 'selenium-research'],
+      cardDeck: { pile: [2, 3, 4, 5, 6, 7], played: [1] }
+    })
+    await page.getByRole('button', { name: 'Abort Game' }).click()
+    await page.locator('#endGameModal').getByRole('button', { name: 'Abort Game' }).click()
+
+    await expect(page.locator('h1')).toHaveText('Shackleton Base Solo Helper')
+    await expect(page.locator('#errorMessage')).toBeHidden()
+  })
+}

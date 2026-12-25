@@ -32,9 +32,10 @@ export default defineComponent({
     },
   },
   methods: {
-    endGame() {
+    async endGame() : Promise<void> {
+      // leave the current view first, it cannot be displayed anymore without the game state
+      await this.router.push('/')
       this.state.resetGame()
-      void this.router.push('/')
     }
   }})
 </script>
