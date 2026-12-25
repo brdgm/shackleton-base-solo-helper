@@ -212,9 +212,8 @@ interface SideBarGoal {
     white-space: nowrap;
   }
   .goal-letter {
-    width: 1.3rem;
-    height: 1.3rem;
-    font-size: 0.8rem;
+    width: 1rem;
+    font-size: 1rem;
   }
   .logo {
     width: 3.75rem;
@@ -231,19 +230,15 @@ interface SideBarGoal {
 .played-cards {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem;
+  gap: 0.2rem 0.6rem;
   margin-top: 0.5rem;
 }
 .played-card {
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
-  padding: 0.1rem 0.25rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: bold;
-  background-color: #fff;
-  border: 1px solid #999;
-  border-radius: 0.25rem;
   .symbol {
     height: 1rem;
   }

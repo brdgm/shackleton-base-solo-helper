@@ -7,7 +7,7 @@ import { defineComponent, PropType } from 'vue'
 import CorporationSlot from '@/services/enum/CorporationSlot'
 
 /**
- * Letter of a Corporation in play, as printed on the solo Action cards.
+ * Letter of a Corporation in play. Plain text, as a box around it looks like a button.
  */
 export default defineComponent({
   name: 'CorporationLetter',
@@ -16,7 +16,7 @@ export default defineComponent({
       type: String as PropType<CorporationSlot>,
       required: true
     },
-    /** Red background */
+    /** Red letter of the solo Action card */
     red: {
       type: Boolean,
       default: false
@@ -27,21 +27,14 @@ export default defineComponent({
 
 <style lang="scss" scoped>
 .letter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  display: inline-block;
   flex-shrink: 0;
+  width: 1.25rem;
+  font-size: 1.25em;
   font-weight: bold;
-  color: #000;
-  background-color: #fff;
-  border: 1px solid #777;
-  border-radius: 0.35rem;
+  text-align: center;
   &.red {
-    color: #fff;
-    background-color: #8b0a05;
-    border-color: #8b0a05;
+    color: #c00d06;
   }
 }
 </style>

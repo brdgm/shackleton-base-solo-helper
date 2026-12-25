@@ -6,7 +6,7 @@
     <li>
       <span v-html="t('setupBot.instructions.corporationBoards')"></span>
       <div v-for="{slot, corporation, side} in corporations" :key="slot" class="corporation">
-        <span class="letter">{{slot.toUpperCase()}}</span>
+        <CorporationLetter :letter="slot"/>
         <AppIcon type="corporation" :name="corporation" class="logo"/>
         {{t(`corporation.${corporation}`)}}
         <span class="side">
@@ -60,6 +60,7 @@ import { useRouter } from 'vue-router'
 import { useStateStore } from '@/store/state'
 import FooterButtons from '@/components/structure/FooterButtons.vue'
 import AppIcon from '@/components/structure/AppIcon.vue'
+import CorporationLetter from '@/components/structure/CorporationLetter.vue'
 import CraterIndicator from '@/components/structure/CraterIndicator.vue'
 import BotState from '@/services/BotState'
 import CardDeck from '@/services/CardDeck'
@@ -78,6 +79,7 @@ export default defineComponent({
   components: {
     FooterButtons,
     AppIcon,
+    CorporationLetter,
     CraterIndicator
   },
   setup() {
@@ -130,13 +132,6 @@ export default defineComponent({
   // same height for all rows, the logos have different aspect ratios
   min-height: 2.6rem;
   margin-top: 0.25rem;
-  .letter {
-    flex-shrink: 0;
-    width: 1.25rem;
-    font-size: 1.25em;
-    font-weight: bold;
-    text-align: center;
-  }
   .logo {
     flex-shrink: 0;
     width: 5rem;
