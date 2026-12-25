@@ -41,7 +41,7 @@
   },
   "roundStart": {
     "title": "Runde {round}: Shuttlephase",
-    "chooseShuttle": "Wähle ein Shuttle aus. Mit dem anderen wird das Lunar Gateway gefüllt, AstroBot hat ein verdecktes Shuttle."
+    "chooseShuttle": "Wähle ein Shuttle aus. Mit dem anderen wird das Lunar Gateway gefüllt."
   },
   "roundShuttle": {
     "playerShuttle": "<b>Du</b> nimmst dir diese Arbeitskräfte und Ressourcen aus dem Vorrat:",
@@ -364,6 +364,9 @@
     "sky-watch": "Sky Watch",
     "space-robotics": "Space Robotics",
     "to-mars": "To Mars"
+  },
+  "player": {
+    "bot": "AstroBot"
   },
   "corporationCardSide": {
     "easy": "Einfach",

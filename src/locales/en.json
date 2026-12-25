@@ -41,7 +41,7 @@
   },
   "roundStart": {
     "title": "Round {round}: Shuttle Phase",
-    "chooseShuttle": "Choose a Shuttle tile. The other one is used to fill up the Lunar Gateway, AstroBot has a hidden tile."
+    "chooseShuttle": "Choose a Shuttle tile. The other one is used to fill up the Lunar Gateway."
   },
   "roundShuttle": {
     "playerShuttle": "<b>You</b> take these astronauts and resources from the supply:",
@@ -364,6 +364,9 @@
     "sky-watch": "Sky Watch",
     "space-robotics": "Space Robotics",
     "to-mars": "To Mars"
+  },
+  "player": {
+    "bot": "AstroBot"
   },
   "corporationCardSide": {
     "easy": "Easy",

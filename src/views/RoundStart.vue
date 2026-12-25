@@ -6,6 +6,7 @@
   <button v-for="shuttleTile in shuttleTiles" :key="shuttleTile.id" type="button" class="shuttle-button" @click="choose(shuttleTile)">
     <ShuttleTileDisplay :shuttleTile="shuttleTile"/>
   </button>
+  <ShuttleTileDisplay class="bot-tile"/>
 
   <FooterButtons :backButtonRouteTo="backButtonRouteTo" endGameButtonType="abortGame"/>
 </template>
@@ -55,6 +56,9 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+.bot-tile {
+  margin-top: 1rem;
+}
 .shuttle-button {
   display: block;
   margin-top: 1rem;
