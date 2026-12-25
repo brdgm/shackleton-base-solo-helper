@@ -6,7 +6,7 @@
       <AppIcon type="structure" :name="structure" class="icon"/> {{t(`structureType.${structure}`)}}
     </button>
   </div>
-  <NotPossibleButton :label="t('botActionDecision.notPossible')" :reputation="step.fallbackReputation" @click="$emit('decide', {executed:false})"/>
+  <NotPossibleButton :label="t('botActionDecision.notPossible')" :unlikely="true" :reputation="step.fallbackReputation" @click="$emit('decide', {executed:false})"/>
 </template>
 
 <script lang="ts">

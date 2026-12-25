@@ -12,7 +12,7 @@
   <button v-else type="button" class="btn btn-success btn-lg me-2 mb-2" @click="$emit('decide', {executed:true})">
     {{t('botActionDecision.executed')}}
   </button>
-  <NotPossibleButton :label="t('botActionDecision.notPossible')" :reputation="step.fallbackReputation" @click="$emit('decide', {executed:false})"/>
+  <NotPossibleButton :label="t('botActionDecision.notPossible')" :unlikely="true" :reputation="step.fallbackReputation" @click="$emit('decide', {executed:false})"/>
 </template>
 
 <script lang="ts">

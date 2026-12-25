@@ -11,10 +11,10 @@
     </div>
   </fieldset>
 
-  <button type="button" class="btn btn-primary btn-lg me-2 mb-2" :disabled="!isComplete" @click="next()">
+  <button type="button" class="btn btn-success btn-lg me-2 mb-2" :disabled="!isComplete" @click="next()">
     {{t('action.next')}}
   </button>
-  <NotPossibleButton :label="t(`decisionFundProject.${step.astronaut ? 'noProjectOrSlot' : 'noProject'}`)" @click="$emit('decide', {executed:false})"/>
+  <NotPossibleButton :label="t(`decisionFundProject.${step.astronaut ? 'noProjectOrSlot' : 'noProject'}`)" :unlikely="true" @click="$emit('decide', {executed:false})"/>
 </template>
 
 <script lang="ts">

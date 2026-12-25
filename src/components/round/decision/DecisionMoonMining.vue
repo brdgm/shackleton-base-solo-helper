@@ -3,7 +3,7 @@
     {{t('botActionDecision.executed')}}
   </button>
   <NotPossibleButton :label="t('decisionMoonMining.slotOccupied')" @click="$emit('decide', {executed:false})"/>
-  <NotPossibleButton :label="t('decisionMoonMining.noCargoToken')" :reputation="step.fallbackReputation"
+  <NotPossibleButton :label="t('decisionMoonMining.noCargoToken')" :unlikely="true" :reputation="step.fallbackReputation"
       @click="$emit('decide', {executed:false, noneAvailable:true})"/>
 </template>
 

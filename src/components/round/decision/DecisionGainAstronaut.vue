@@ -6,7 +6,7 @@
       <AppIcon type="astronaut" :name="astronaut" class="icon"/> {{t(`astronautType.${astronaut}`)}}
     </button>
   </div>
-  <NotPossibleButton :label="t('botActionDecision.noneAvailable')" @click="$emit('decide', {executed:false})"/>
+  <NotPossibleButton :label="t('botActionDecision.noneAvailable')" :unlikely="true" @click="$emit('decide', {executed:false})"/>
 </template>
 
 <script lang="ts">

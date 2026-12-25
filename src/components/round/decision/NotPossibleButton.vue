@@ -1,5 +1,5 @@
 <template>
-  <button type="button" class="btn btn-danger btn-lg me-2 mb-2" @click="$emit('click')">
+  <button type="button" class="btn btn-lg me-2 mb-2" :class="unlikely ? 'btn-outline-danger' : 'btn-danger'" @click="$emit('click')">
     {{label}}
     <span v-if="reputation" class="reputation">
       +{{reputation}} <AppIcon type="resource" name="reputation" class="icon"/>
@@ -34,6 +34,11 @@ export default defineComponent({
     reputation: {
       type: Number,
       required: false
+    },
+    /** Edge case that hardly ever happens: outlined button */
+    unlikely: {
+      type: Boolean,
+      default: false
     }
   }
 })

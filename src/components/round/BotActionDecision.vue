@@ -8,7 +8,7 @@
       <button type="button" class="btn btn-success btn-lg me-2 mb-2" @click="decide({executed:true})">
         {{t('botActionDecision.executed')}}
       </button>
-      <NotPossibleButton :label="notPossibleLabel" :reputation="step.fallbackReputation" @click="decide({executed:false})"/>
+      <NotPossibleButton :label="notPossibleLabel" :unlikely="isNotPossibleUnlikely" :reputation="step.fallbackReputation" @click="decide({executed:false})"/>
     </template>
   </div>
 </template>
@@ -53,6 +53,13 @@ const NOT_POSSIBLE_REASONS : Partial<Record<Action|Corporation, string>> = {
   [Corporation.ARTEMIS_TOURS]: 'noTourist',
   [Corporation.SPACE_ROBOTICS]: 'factoryNotAvailable'
 }
+/** Actions that are hardly ever not possible, as enough slots or components are available */
+const UNLIKELY_NOT_POSSIBLE = new Set<Action|Corporation>([
+  Action.EXPLOIT_CRATER,
+  Action.PERFORM_3_CORPORATION_ACTIONS,
+  Corporation.ARTEMIS_TOURS,
+  Corporation.SELENIUM_RESEARCH
+])
 
 /**
  * Buttons and inputs for the player's decision in a step of AstroBot's turn.
@@ -98,6 +105,9 @@ export default defineComponent({
     },
     notPossibleLabel() : string {
       return this.t(`botActionDecision.${NOT_POSSIBLE_REASONS[this.actionOrCorporation] ?? 'notPossible'}`)
+    },
+    isNotPossibleUnlikely() : boolean {
+      return UNLIKELY_NOT_POSSIBLE.has(this.actionOrCorporation)
     }
   },
   methods: {

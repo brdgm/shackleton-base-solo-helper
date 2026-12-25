@@ -17,7 +17,7 @@
     {{t('botActionDecision.executed')}}
   </button>
   <NotPossibleButton :label="t('botActionDecision.notPossible')" @click="$emit('decide', {executed:false})"/>
-  <NotPossibleButton :label="t('botActionDecision.noSlot')" @click="$emit('decide', {executed:false, noneAvailable:true})"/>
+  <NotPossibleButton :label="t('botActionDecision.noSlot')" :unlikely="true" @click="$emit('decide', {executed:false, noneAvailable:true})"/>
 </template>
 
 <script lang="ts">
