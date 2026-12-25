@@ -16,8 +16,9 @@ export const useStateStore = defineStore(`${name}.state`, {
       language: 'en',
       baseFontSize: 1,
       setup: {
-        difficultyLevel: DifficultyLevel.EASY,
-        corporations: [Corporation.ARTEMIS_TOURS, Corporation.MOON_MINING, Corporation.SELENIUM_RESEARCH]
+        difficultyLevel: DifficultyLevel.LEVEL_1,
+        corporations: [Corporation.ARTEMIS_TOURS, Corporation.MOON_MINING, Corporation.SELENIUM_RESEARCH],
+        hardCorporations: []
       },
       rounds: []
     } as State
@@ -71,10 +72,11 @@ export interface State {
   rounds: Round[]
 }
 export interface Setup {
-  /** Side of all solo Corporation cards */
   difficultyLevel: DifficultyLevel
   /** Corporations in play in the order A, B, C */
   corporations: Corporation[]
+  /** Corporations with their solo Corporation card on the hard side, drawn according to the difficulty level */
+  hardCorporations: Corporation[]
   /** Solo Action card drawn for AstroBot's starting Dome */
   initialCard?: number
   debugMode?: boolean

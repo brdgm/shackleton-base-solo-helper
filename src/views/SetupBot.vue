@@ -5,10 +5,14 @@
     <li v-html="t('setupBot.instructions.twoPlayerSetup')"></li>
     <li>
       <span v-html="t('setupBot.instructions.corporationBoards')"></span>
-      <div v-for="(slot, index) in slots" :key="slot" class="corporation">
-        <CorporationLetter :letter="slot"/>
-        <AppIcon type="corporation" :name="state.setup.corporations[index]" class="logo"/>
-        {{t(`corporation.${state.setup.corporations[index]}`)}}
+      <div v-for="{slot, corporation, side} in corporations" :key="slot" class="corporation">
+        <span class="letter">{{slot.toUpperCase()}}</span>
+        <AppIcon type="corporation" :name="corporation" class="logo"/>
+        {{t(`corporation.${corporation}`)}}
+        <span class="side">
+          <AppIcon type="corporation-card-side" :name="side" class="side-icon"/>
+          {{t(`corporationCardSide.${side}`)}}
+        </span>
       </div>
     </li>
     <li v-html="t('setupBot.instructions.playerStart')"></li>
@@ -56,15 +60,16 @@ import { useRouter } from 'vue-router'
 import { useStateStore } from '@/store/state'
 import FooterButtons from '@/components/structure/FooterButtons.vue'
 import AppIcon from '@/components/structure/AppIcon.vue'
-import CorporationLetter from '@/components/structure/CorporationLetter.vue'
 import CraterIndicator from '@/components/structure/CraterIndicator.vue'
 import BotState from '@/services/BotState'
 import CardDeck from '@/services/CardDeck'
 import Cards from '@/services/Cards'
 import Corporation from '@/services/enum/Corporation'
+import CorporationCardSide from '@/services/enum/CorporationCardSide'
 import CorporationSlot from '@/services/enum/CorporationSlot'
 import createRound from '@/util/createRound'
 import getCorporation from '@/util/getCorporation'
+import getCorporationCardSide from '@/util/getCorporationCardSide'
 import findMandatory from '@brdgm/brdgm-commons/src/util/array/findMandatory'
 import getAllEnumValues from '@brdgm/brdgm-commons/src/util/enum/getAllEnumValues'
 
@@ -73,7 +78,6 @@ export default defineComponent({
   components: {
     FooterButtons,
     AppIcon,
-    CorporationLetter,
     CraterIndicator
   },
   setup() {
@@ -82,9 +86,16 @@ export default defineComponent({
     const router = useRouter()
     // always set when leaving the previous setup screen
     const initialCard = Cards.get(state.setup.initialCard ?? 1)
-    return { t, state, router, initialCard, slots: getAllEnumValues(CorporationSlot) }
+    return { t, state, router, initialCard }
   },
   computed: {
+    corporations() : { slot: CorporationSlot, corporation: Corporation, side: CorporationCardSide }[] {
+      const { corporations, hardCorporations } = this.state.setup
+      return getAllEnumValues(CorporationSlot).map(slot => {
+        const corporation = getCorporation(corporations, slot)
+        return { slot, corporation, side: getCorporationCardSide(hardCorporations, corporation) }
+      })
+    },
     redCorporation() : Corporation {
       return getCorporation(this.state.setup.corporations, this.initialCard.nextRedLetter)
     },
@@ -117,10 +128,25 @@ export default defineComponent({
   align-items: center;
   gap: 0.75rem;
   margin-top: 0.35rem;
+  .letter {
+    width: 1.25rem;
+    font-size: 1.25em;
+    font-weight: bold;
+    text-align: center;
+  }
   .logo {
     width: 5rem;
     height: 2.25rem;
     object-fit: contain;
+  }
+  .side {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875em;
+  }
+  .side-icon {
+    height: 1.25rem;
   }
 }
 .starting-dome {

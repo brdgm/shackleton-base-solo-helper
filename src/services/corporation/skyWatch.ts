@@ -1,6 +1,5 @@
 import BotActionContext from '../BotActionContext'
 import BotActionGenerator from '../BotActionGenerator'
-import CorporationCards from '../CorporationCards'
 import Action from '../enum/Action'
 import Corporation from '../enum/Corporation'
 import CorporationActionResult from '../enum/CorporationActionResult'
@@ -18,7 +17,7 @@ const ADDITIONAL_STEPS = 3
  */
 export default function* skyWatch(context : BotActionContext, slot : CorporationSlot, fallbackReputation? : number) : BotActionGenerator<CorporationActionResult> {
   const { botState } = context
-  const { developmentLevels = [] } = CorporationCards.get(Corporation.SKY_WATCH, context.difficultyLevel)
+  const { developmentLevels = [] } = context.getCorporationCard(Corporation.SKY_WATCH)
   const stepsMoved = botState.progressSkyWatch(getDevelopmentLevel(developmentLevels, botState.development))
   const { victoryPoints, reputation, defensePrograms } = getSkyWatchReward(botState.skyWatchPosition)
   const energyDiscount = getEnergyDiscount(botState.development)

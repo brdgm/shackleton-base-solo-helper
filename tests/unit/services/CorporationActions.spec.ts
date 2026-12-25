@@ -3,7 +3,6 @@ import Action from '@/services/enum/Action'
 import AstronautType from '@/services/enum/AstronautType'
 import BotActionNoticeType from '@/services/enum/BotActionNoticeType'
 import Corporation from '@/services/enum/Corporation'
-import DifficultyLevel from '@/services/enum/DifficultyLevel'
 import StructureType from '@/services/enum/StructureType'
 import BotActions from '@/services/BotActions'
 import { BotActionDecision, BotStatePersistence } from '@/store/state'
@@ -12,7 +11,6 @@ import mockBotActions, { MockBotActionsParams } from '../helper/mockBotActions'
 import mockStructureCount from '../helper/mockStructureCount'
 
 const { ARTEMIS_TOURS, EVERGREEN_FARMS, MOON_MINING, SELENIUM_RESEARCH, SKY_WATCH, SPACE_ROBOTICS, TO_MARS } = Corporation
-const { EASY, HARD } = DifficultyLevel
 const { DOME, LABORATORY } = StructureType
 const executed = {executed:true}
 const notPossible = {executed:false}
@@ -29,16 +27,21 @@ function corporationAction(corporation : Corporation, decisions : BotActionDecis
 
 describe('services/CorporationActions', () => {
   it('Artemis Tours', () => {
-    const testCases : [DifficultyLevel, number, number][] = [[EASY, 0, 1], [EASY, 5, 6], [HARD, 0, 2], [HARD, 5, 7]]
-    for (const [difficultyLevel, tourists, victoryPoints] of testCases) {
-      const params = {difficultyLevel, botState:{tourists}}
-      const message = `${difficultyLevel}/${tourists}`
+    const testCases : [Corporation[], number, number][] = [[[], 0, 1], [[], 5, 6], [[ARTEMIS_TOURS], 0, 2], [[ARTEMIS_TOURS], 5, 7]]
+    for (const [hardCorporations, tourists, victoryPoints] of testCases) {
+      const params = {hardCorporations, botState:{tourists}}
+      const message = `${hardCorporations}/${tourists}`
       expect(corporationAction(ARTEMIS_TOURS, [], params).currentStep?.victoryPoints, message).to.eq(victoryPoints)
       const { finished, botState } = corporationAction(ARTEMIS_TOURS, [executed], params)
       expect(finished, message).to.be.true
       expect(botState.victoryPoints, message).to.eq(victoryPoints)
       expect(botState.tourists, message).to.eq(tourists + 1)
     }
+  })
+
+  it('easy side if only other Corporations are on their hard side', () => {
+    const { currentStep } = corporationAction(ARTEMIS_TOURS, [], {hardCorporations:[MOON_MINING, SELENIUM_RESEARCH]})
+    expect(currentStep?.victoryPoints).to.eq(1)
   })
 
   it('Artemis Tours not possible', () => {
@@ -53,9 +56,10 @@ describe('services/CorporationActions', () => {
   })
 
   it('Selenium Research', () => {
-    const testCases : [DifficultyLevel, number, number][] = [[EASY, 1, 1], [EASY, 2, 3], [EASY, 3, 6], [HARD, 1, 2], [HARD, 2, 5], [HARD, 3, 8]]
-    for (const [difficultyLevel, round, victoryPoints] of testCases) {
-      expect(corporationAction(SELENIUM_RESEARCH, [executed], {difficultyLevel, round}).botState.victoryPoints, `${difficultyLevel}/${round}`)
+    const hard = [SELENIUM_RESEARCH]
+    const testCases : [Corporation[], number, number][] = [[[], 1, 1], [[], 2, 3], [[], 3, 6], [hard, 1, 2], [hard, 2, 5], [hard, 3, 8]]
+    for (const [hardCorporations, round, victoryPoints] of testCases) {
+      expect(corporationAction(SELENIUM_RESEARCH, [executed], {hardCorporations, round}).botState.victoryPoints, `${hardCorporations}/${round}`)
           .to.eq(victoryPoints)
     }
     expect(corporationAction(SELENIUM_RESEARCH, [notPossible]).botState.reputation).to.eq(2)
@@ -78,7 +82,7 @@ describe('services/CorporationActions', () => {
   })
 
   it('Moon Mining hard', () => {
-    const { currentStep } = corporationAction(MOON_MINING, [], {difficultyLevel:HARD, botState:{development:2, cargoSlots:['top-4']}})
+    const { currentStep } = corporationAction(MOON_MINING, [], {hardCorporations:[MOON_MINING], botState:{development:2, cargoSlots:['top-4']}})
     expect(currentStep?.cargoSlot).to.eq('bottom-4')
     expect(currentStep?.victoryPoints).to.eq(6)
   })
@@ -104,7 +108,7 @@ describe('services/CorporationActions', () => {
     const result = corporationAction(SPACE_ROBOTICS, [notPossible, notPossible, executed], params)
     expect(result.botState.factories).to.eql(['2-1', '2-2', '2-3', '3-1'])
     expect(result.botState.victoryPoints).to.eq(6)
-    expect(corporationAction(SPACE_ROBOTICS, [executed], {difficultyLevel:HARD, botState:{development:4}}).botState.victoryPoints).to.eq(8)
+    expect(corporationAction(SPACE_ROBOTICS, [executed], {hardCorporations:[SPACE_ROBOTICS], botState:{development:4}}).botState.victoryPoints).to.eq(8)
   })
 
   it('Space Robotics not possible', () => {
@@ -127,7 +131,7 @@ describe('services/CorporationActions', () => {
     expect(corporationAction(EVERGREEN_FARMS, [], easy).currentStep?.victoryPoints).to.be.undefined
     expect(corporationAction(EVERGREEN_FARMS, [executed], easy).botState.victoryPoints).to.eq(0)
 
-    const hard = {difficultyLevel:HARD, botState:{development:4}}
+    const hard = {hardCorporations:[EVERGREEN_FARMS], botState:{development:4}}
     expect(corporationAction(EVERGREEN_FARMS, [], hard).currentStep?.victoryPoints).to.eq(3)
     expect(corporationAction(EVERGREEN_FARMS, [{executed:true, farmSize:2}], hard).botState.victoryPoints).to.eq(2)
     expect(corporationAction(EVERGREEN_FARMS, [notPossible], hard).botState.reputation).to.eq(2)
@@ -176,7 +180,7 @@ describe('services/CorporationActions', () => {
   })
 
   it('To Mars bonuses', () => {
-    const params = {difficultyLevel:HARD, botState:{development:4}}
+    const params = {hardCorporations:[TO_MARS], botState:{development:4}}
     const sent = {executed:true, structure:DOME}
 
     const step2 = corporationAction(TO_MARS, [sent], params)

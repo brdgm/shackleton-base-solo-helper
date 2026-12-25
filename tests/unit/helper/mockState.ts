@@ -7,8 +7,9 @@ export default function mockState(params?: MockStateParams) : State {
     language: 'en',
     baseFontSize: 1,
     setup: {
-      difficultyLevel: params?.difficultyLevel ?? DifficultyLevel.EASY,
+      difficultyLevel: params?.difficultyLevel ?? DifficultyLevel.LEVEL_1,
       corporations: params?.corporations ?? [Corporation.ARTEMIS_TOURS, Corporation.MOON_MINING, Corporation.SELENIUM_RESEARCH],
+      hardCorporations: params?.hardCorporations ?? [],
       initialCard: 1
     },
     rounds: params?.rounds ?? []
@@ -18,5 +19,6 @@ export default function mockState(params?: MockStateParams) : State {
 export interface MockStateParams {
   difficultyLevel?: DifficultyLevel
   corporations?: Corporation[]
+  hardCorporations?: Corporation[]
   rounds?: Round[]
 }

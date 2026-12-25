@@ -21,6 +21,7 @@ import FooterButtons from '@/components/structure/FooterButtons.vue'
 import DifficultyLevel from '@/components/setup/DifficultyLevel.vue'
 import CorporationsSetup from '@/components/setup/CorporationsSetup.vue'
 import Cards from '@/services/Cards'
+import drawHardCorporations from '@/util/drawHardCorporations'
 
 export default defineComponent({
   name: 'SetupGame',
@@ -37,7 +38,9 @@ export default defineComponent({
   },
   methods: {
     setupBot() : void {
+      const { corporations, difficultyLevel } = this.state.setup
       this.state.resetGame()
+      this.state.setup.hardCorporations = drawHardCorporations(corporations, difficultyLevel)
       this.state.setup.initialCard = sample(Cards.getAll())?.id
       void this.router.push('/setupBot')
     }

@@ -1,5 +1,5 @@
 import Corporation from './enum/Corporation'
-import DifficultyLevel from './enum/DifficultyLevel'
+import CorporationCardSide from './enum/CorporationCardSide'
 
 /**
  * One side of a solo Corporation card.
@@ -7,7 +7,7 @@ import DifficultyLevel from './enum/DifficultyLevel'
  */
 export default interface CorporationCard {
   corporation: Corporation
-  difficultyLevel: DifficultyLevel
+  side: CorporationCardSide
   /** Minimum position on the Development track for each level, in ascending order */
   developmentLevels?: number[]
   /** VP gained per level */

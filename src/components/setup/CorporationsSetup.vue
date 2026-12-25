@@ -3,7 +3,7 @@
   <p v-html="t('setup.corporations.select')"></p>
 
   <div v-for="(slot, index) in slots" :key="slot" class="corporation">
-    <label :for="`corporation-${slot}`"><CorporationLetter :letter="slot"/></label>
+    <label :for="`corporation-${slot}`" class="letter">{{slot.toUpperCase()}}</label>
     <AppIcon type="corporation" :name="state.setup.corporations[index]" class="logo"/>
     <select :id="`corporation-${slot}`" class="form-select" :value="state.setup.corporations[index]" @change="select(index, $event)">
       <option v-for="corporation in corporations" :key="corporation" :value="corporation">{{t(`corporation.${corporation}`)}}</option>
@@ -27,7 +27,6 @@ import { defineComponent } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useStateStore } from '@/store/state'
 import AppIcon from '@/components/structure/AppIcon.vue'
-import CorporationLetter from '@/components/structure/CorporationLetter.vue'
 import Corporation from '@/services/enum/Corporation'
 import CorporationSlot from '@/services/enum/CorporationSlot'
 import getAllEnumValues from '@brdgm/brdgm-commons/src/util/enum/getAllEnumValues'
@@ -47,8 +46,7 @@ const FIRST_GAMES = [
 export default defineComponent({
   name: 'CorporationsSetup',
   components: {
-    AppIcon,
-    CorporationLetter
+    AppIcon
   },
   setup() {
     const { t } = useI18n()
@@ -75,6 +73,12 @@ export default defineComponent({
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
+  .letter {
+    width: 1.25rem;
+    font-size: 1.25em;
+    font-weight: bold;
+    text-align: center;
+  }
   .logo {
     width: 5rem;
     height: 2.5rem;

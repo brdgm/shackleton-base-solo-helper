@@ -1,6 +1,5 @@
 import BotActionContext from '../BotActionContext'
 import BotActionGenerator from '../BotActionGenerator'
-import CorporationCards from '../CorporationCards'
 import Action from '../enum/Action'
 import Corporation from '../enum/Corporation'
 import CorporationActionResult from '../enum/CorporationActionResult'
@@ -13,7 +12,7 @@ import getFactoryOrder from '@/util/getFactoryOrder'
  */
 export default function* spaceRobotics(context : BotActionContext, slot : CorporationSlot, fallbackReputation? : number) : BotActionGenerator<CorporationActionResult> {
   const { botState } = context
-  const { vp = [], developmentLevels = [] } = CorporationCards.get(Corporation.SPACE_ROBOTICS, context.difficultyLevel)
+  const { vp = [], developmentLevels = [] } = context.getCorporationCard(Corporation.SPACE_ROBOTICS)
   const row = getDevelopmentLevel(developmentLevels, botState.development)
   const factories = getFactoryOrder(row, context.triangle).filter(factory => !botState.factories.includes(factory.id))
   for (const [index, factory] of factories.entries()) {

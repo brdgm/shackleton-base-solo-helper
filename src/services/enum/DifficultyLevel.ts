@@ -1,8 +1,10 @@
 /**
- * Difficulty level: side of the solo Corporation cards, applied to all 3 Corporations in play
+ * Difficulty level: number of solo Corporation cards on their hard side, see getDifficultyLevelSettings
  */
 enum DifficultyLevel {
-  EASY = 1,
-  HARD = 2
+  LEVEL_1 = 1,
+  LEVEL_2 = 2,
+  LEVEL_3 = 3,
+  LEVEL_4 = 4
 }
 export default DifficultyLevel

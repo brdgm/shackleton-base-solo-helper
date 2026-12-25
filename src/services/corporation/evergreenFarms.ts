@@ -1,6 +1,5 @@
 import BotActionContext from '../BotActionContext'
 import BotActionGenerator from '../BotActionGenerator'
-import CorporationCards from '../CorporationCards'
 import Action from '../enum/Action'
 import Corporation from '../enum/Corporation'
 import CorporationActionResult from '../enum/CorporationActionResult'
@@ -13,7 +12,7 @@ import getFarmSizes from '@/util/getFarmSizes'
  */
 export default function* evergreenFarms(context : BotActionContext, slot : CorporationSlot, fallbackReputation? : number) : BotActionGenerator<CorporationActionResult> {
   const { botState } = context
-  const { vp, developmentLevels = [] } = CorporationCards.get(Corporation.EVERGREEN_FARMS, context.difficultyLevel)
+  const { vp, developmentLevels = [] } = context.getCorporationCard(Corporation.EVERGREEN_FARMS)
   const farmSizes = getFarmSizes(getDevelopmentLevel(developmentLevels, botState.development))
   const { executed, farmSize } = yield context.createStep({
     action: Action.CORPORATION_ACTION,

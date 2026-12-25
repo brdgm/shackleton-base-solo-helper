@@ -3,14 +3,13 @@
   "home": {
     "title": "Mondbasis Shackleton Solo Helper",
     "play1": "Spiele gegen AstroBot, den Solo-Gegner.",
-    "play2": "Diese Applikation verwaltet die Solo-Aktionskarten, die Solo-Konzernkarten, das Solotableau, die Shuttles und AstroBots Basis und führt dich durch das Spiel und das Solo-Regelwerk. Die 7 Konzerne des Grundspiels und beide Schwierigkeitsgrade werden unterstützt.",
+    "play2": "Diese Applikation verwaltet die Solo-Aktionskarten, die Solo-Konzernkarten, das Solotableau, die Shuttles und AstroBots Basis und führt dich durch das Spiel und das Solo-Regelwerk. Die 7 Konzerne des Grundspiels und 4 Schwierigkeitsgrade werden unterstützt.",
     "feedback": "Diskussion und Feedback:"
   },
   "setup": {
     "title": "Vorbereitung",
     "difficultyLevel": {
-      "title": "Schwierigkeitsgrad",
-      "side": "Alle Solo-Konzernkarten auf der Seite „{side}“"
+      "title": "Schwierigkeitsgrad"
     },
     "corporations": {
       "title": "Konzerne",
@@ -366,9 +365,15 @@
     "space-robotics": "Space Robotics",
     "to-mars": "To Mars"
   },
+  "corporationCardSide": {
+    "easy": "Einfach",
+    "hard": "Schwer"
+  },
   "difficultyLevel": {
-    "1": "Einfach",
-    "2": "Schwer"
+    "1": "Stufe 1 - alle Solo-Konzernkarten auf der einfachen Seite",
+    "2": "Stufe 2 - 1 zufällige Solo-Konzernkarte auf der schweren Seite",
+    "3": "Stufe 3 - 2 zufällige Solo-Konzernkarten auf der schweren Seite",
+    "4": "Stufe 4 - alle Solo-Konzernkarten auf der schweren Seite"
   },
   "astronautType": {
     "engineer": "Operator",

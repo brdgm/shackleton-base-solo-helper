@@ -3,14 +3,16 @@ import BotActionNotice from './BotActionNotice'
 import BotActionStep from './BotActionStep'
 import BotState from './BotState'
 import Card from './Card'
+import CorporationCard from './CorporationCard'
+import CorporationCards from './CorporationCards'
 import ArrowDirection from './enum/ArrowDirection'
 import BotActionNoticeType from './enum/BotActionNoticeType'
 import Corporation from './enum/Corporation'
 import CorporationSlot from './enum/CorporationSlot'
-import DifficultyLevel from './enum/DifficultyLevel'
 import TrianglePosition from './enum/TrianglePosition'
 import getActiveCorporationSlot from '@/util/getActiveCorporationSlot'
 import getCorporation from '@/util/getCorporation'
+import getCorporationCardSide from '@/util/getCorporationCardSide'
 import { EnergyResult } from '@/util/increaseEnergy'
 
 export interface BotActionParams {
@@ -21,7 +23,8 @@ export interface BotActionParams {
   previousCard: Card
   /** Corporations in play in the order A, B, C */
   corporations: readonly Corporation[]
-  difficultyLevel: DifficultyLevel
+  /** Corporations with their solo Corporation card on the hard side */
+  hardCorporations: readonly Corporation[]
   /** AstroBot's state before the turn */
   botState: BotStatePersistence
 }
@@ -37,7 +40,7 @@ export default class BotActionContext {
   readonly triangle : TrianglePosition
   readonly arrow : ArrowDirection
   readonly corporations : readonly Corporation[]
-  readonly difficultyLevel : DifficultyLevel
+  readonly hardCorporations : readonly Corporation[]
   readonly activeSlot : CorporationSlot
   /** AstroBot's state, updated with all actions resolved */
   readonly botState : BotState
@@ -50,13 +53,18 @@ export default class BotActionContext {
     this.triangle = params.previousCard.triangle
     this.arrow = params.previousCard.arrow
     this.corporations = params.corporations
-    this.difficultyLevel = params.difficultyLevel
+    this.hardCorporations = params.hardCorporations
     this.activeSlot = getActiveCorporationSlot(params.card, params.previousCard)
     this.botState = BotState.fromPersistence(params.botState)
   }
 
   public getCorporation(slot : CorporationSlot) : Corporation {
     return getCorporation(this.corporations, slot)
+  }
+
+  /** Get solo Corporation card with the side used in this game */
+  public getCorporationCard(corporation : Corporation) : CorporationCard {
+    return CorporationCards.get(corporation, getCorporationCardSide(this.hardCorporations, corporation))
   }
 
   public addNotice(notice : BotActionNotice) : void {

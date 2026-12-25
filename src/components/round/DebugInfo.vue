@@ -7,7 +7,8 @@
       <b>action</b>: {{navigationState.action}},
       <b>player</b>: {{navigationState.player ?? '-'}},
       <b>difficultyLevel</b>: {{navigationState.difficultyLevel}},
-      <b>corporations</b>: {{navigationState.corporations}}<br/>
+      <b>corporations</b>: {{navigationState.corporations}},
+      <b>hardCorporations</b>: {{navigationState.hardCorporations}}<br/>
       <b>currentCard</b>: {{navigationState.cardDeck.currentCard ?? '-'}}<br/>
       <b>previousCard</b>: {{navigationState.cardDeck.previousCard ?? '-'}}<br/>
       <template v-if="navigationState.botActions">

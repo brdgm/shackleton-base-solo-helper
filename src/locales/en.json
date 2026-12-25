@@ -3,14 +3,13 @@
   "home": {
     "title": "Shackleton Base Solo Helper",
     "play1": "Play against AstroBot, the solo opponent.",
-    "play2": "This application manages the solo Action cards, the solo Corporation cards, the Solo board, the Shuttle tiles and AstroBot's base, and guides you through the game and solo ruleset. It supports the 7 Corporations of the base game and both difficulty levels.",
+    "play2": "This application manages the solo Action cards, the solo Corporation cards, the Solo board, the Shuttle tiles and AstroBot's base, and guides you through the game and solo ruleset. It supports the 7 Corporations of the base game and 4 difficulty levels.",
     "feedback": "Discussion and Feedback:"
   },
   "setup": {
     "title": "Setup",
     "difficultyLevel": {
-      "title": "Difficulty Level",
-      "side": "All solo Corporation cards on their {side} side"
+      "title": "Difficulty Level"
     },
     "corporations": {
       "title": "Corporations",
@@ -366,9 +365,15 @@
     "space-robotics": "Space Robotics",
     "to-mars": "To Mars"
   },
+  "corporationCardSide": {
+    "easy": "Easy",
+    "hard": "Hard"
+  },
   "difficultyLevel": {
-    "1": "Easy",
-    "2": "Hard"
+    "1": "Level 1 - all solo Corporation cards on their Easy side",
+    "2": "Level 2 - 1 random solo Corporation card on its Hard side",
+    "3": "Level 3 - 2 random solo Corporation cards on their Hard side",
+    "4": "Level 4 - all solo Corporation cards on their Hard side"
   },
   "astronautType": {
     "engineer": "Engineer",

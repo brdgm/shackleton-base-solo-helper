@@ -26,7 +26,7 @@ export default async function openWithState(page : Page, params : OpenWithStateP
   const state = {
     language: 'en',
     baseFontSize: 1,
-    setup: { difficultyLevel: 1, corporations: params.corporations, initialCard: 1 },
+    setup: { difficultyLevel: 1, corporations: params.corporations, hardCorporations: [], initialCard: 1 },
     rounds: [{
       round: params.round,
       shuttleBot: 1,

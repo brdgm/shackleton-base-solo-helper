@@ -26,6 +26,8 @@ export default class NavigationState {
   /** Player of the current turn (only on turn routes) */
   readonly player? : Player
   readonly corporations : readonly Corporation[]
+  /** Corporations with their solo Corporation card on the hard side */
+  readonly hardCorporations : readonly Corporation[]
   readonly difficultyLevel : DifficultyLevel
   readonly cardDeck : CardDeck
   /** AstroBot's state, in its turn as of the current step */
@@ -44,6 +46,7 @@ export default class NavigationState {
     this.action = getIntRouteParam(route, 'action')
     this.player = getPlayer(route)
     this.corporations = state.setup.corporations
+    this.hardCorporations = state.setup.hardCorporations
     this.difficultyLevel = state.setup.difficultyLevel
 
     const roundData = state.rounds.find(item => item.round == this.round)
@@ -92,7 +95,7 @@ export default class NavigationState {
       card: currentCard,
       previousCard,
       corporations: this.corporations,
-      difficultyLevel: this.difficultyLevel,
+      hardCorporations: this.hardCorporations,
       botState: this.botStateBeforeTurn
     }, decisions)
   }

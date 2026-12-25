@@ -1,6 +1,5 @@
 import BotActionContext from '../BotActionContext'
 import BotActionGenerator from '../BotActionGenerator'
-import CorporationCards from '../CorporationCards'
 import gainAstronaut from '../action/gainAstronaut'
 import Action from '../enum/Action'
 import Corporation from '../enum/Corporation'
@@ -20,7 +19,7 @@ const LEVEL_ASTRONAUT = 3
  */
 export default function* toMars(context : BotActionContext, slot : CorporationSlot, fallbackReputation? : number) : BotActionGenerator<CorporationActionResult> {
   const { botState } = context
-  const { vp = [], developmentLevels = [] } = CorporationCards.get(Corporation.TO_MARS, context.difficultyLevel)
+  const { vp = [], developmentLevels = [] } = context.getCorporationCard(Corporation.TO_MARS)
   const victoryPoints = vp[0]
   const structures = MODULES.filter(item => botState.getStructuresInCrater(item) > 0)
   if (structures.length == 0) {

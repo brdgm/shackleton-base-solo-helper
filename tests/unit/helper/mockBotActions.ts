@@ -1,7 +1,6 @@
 import BotActions from '@/services/BotActions'
 import Cards from '@/services/Cards'
 import Corporation from '@/services/enum/Corporation'
-import DifficultyLevel from '@/services/enum/DifficultyLevel'
 import { BotActionDecision, BotStatePersistence } from '@/store/state'
 import mockAstronautCount from './mockAstronautCount'
 import mockBotState from './mockBotState'
@@ -15,7 +14,7 @@ export default function mockBotActions(params : MockBotActionsParams, decisions 
     card: Cards.get(params.card),
     previousCard: Cards.get(params.previousCard),
     corporations: params.corporations ?? [Corporation.ARTEMIS_TOURS, Corporation.MOON_MINING, Corporation.SELENIUM_RESEARCH],
-    difficultyLevel: params.difficultyLevel ?? DifficultyLevel.EASY,
+    hardCorporations: params.hardCorporations ?? [],
     botState: mockBotState({astronautsAvailable:mockAstronautCount(2, 2, 2), ...params.botState}).toPersistence()
   }, decisions)
 }
@@ -25,6 +24,6 @@ export interface MockBotActionsParams {
   card: number
   previousCard: number
   corporations?: Corporation[]
-  difficultyLevel?: DifficultyLevel
+  hardCorporations?: Corporation[]
   botState?: Partial<BotStatePersistence>
 }
