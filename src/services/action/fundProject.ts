@@ -32,7 +32,7 @@ export default function* fundProject(context : BotActionContext, astronaut? : As
       const { victoryPoints = 0 } = yield context.createStep({ action: Action.TAKE_PROJECT, slot })
       context.botState.addProject(victoryPoints)
       if (astronaut) {
-        yield* performCorporationAction(context, context.activeSlot, false)
+        yield* performCorporationAction(context, context.activeSlot)
       }
       return
     }

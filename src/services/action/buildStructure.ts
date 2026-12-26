@@ -6,6 +6,7 @@ import AstronautType from '../enum/AstronautType'
 import BotActionNoticeType from '../enum/BotActionNoticeType'
 import StructureType from '../enum/StructureType'
 import getBuildableStructures from '@/util/getBuildableStructures'
+import getSolarPanelEnergy from '@/util/getSolarPanelEnergy'
 import resolveStructureEnergy from '@/util/resolveStructureEnergy'
 import fundProject from './fundProject'
 import performCorporationAction from './performCorporationAction'
@@ -28,7 +29,7 @@ export default function* buildStructure(context : BotActionContext, astronaut : 
     if (decision.executed && payEnergy(context, structure, decision)) {
       const count = botState.buildStructure(structure)
       if (structure == StructureType.DOME) {
-        yield* resolveDomeBonus(context, count)
+        yield* resolveDomeBonus(context, count, getSolarPanelEnergy(decision.solarPanel) > 0)
       }
       yield context.createStep({ action: Action.PLACE_CORPORATION_TOKEN, slot: context.activeSlot, confirmOnly: true })
       return
@@ -54,12 +55,15 @@ function payEnergy(context : BotActionContext, structure : StructureType, decisi
 
 /**
  * Immediate bonus of the 3rd, 4th and 5th Dome.
+ * @param context Context
+ * @param count Number of Domes
+ * @param solarPanelBuilt A new Solar Panel was built for the Dome, only one is allowed per turn
  */
-function* resolveDomeBonus(context : BotActionContext, count : number) : BotActionGenerator {
+function* resolveDomeBonus(context : BotActionContext, count : number, solarPanelBuilt : boolean) : BotActionGenerator {
   switch (count) {
     case 3:
       context.addNotice({ type: BotActionNoticeType.DOME_CORPORATION_ACTION })
-      yield* performCorporationAction(context, context.activeSlot, false)
+      yield* performCorporationAction(context, context.activeSlot, { solarPanelAllowed: !solarPanelBuilt })
       break
     case 4:
       context.addNotice({ type: BotActionNoticeType.DOME_FUND_PROJECT })

@@ -202,17 +202,17 @@
     "lowestSlot": "Check the values of the lowest visible slot on the right side of the Corporation board of <b>{corporation}</b>, and adjust them if they have changed:",
     "energyRequirement": "Energy requirement (white)",
     "energyConsumption": "Energy consumption (red)",
-    "solarPanel": {
-      "0": "No Solar Panel left",
-      "1": "1 Energy",
-      "2": "2 Energy",
-      "title": "AstroBot needs a <b>new Solar Panel</b>. How much Energy does the next one produce?"
-    },
     "noProjectOrSlot": "No project or slot available",
     "noProject": "No project available"
   },
   "decisionTakeProject": {
     "victoryPoints": "How many VP is the discarded project worth?"
+  },
+  "solarPanelEnergy": {
+    "0": "No Solar Panel left",
+    "1": "1 Energy",
+    "2": "2 Energy",
+    "title": "AstroBot needs a <b>new Solar Panel</b>. How much Energy does the next one produce?"
   },
   "decisionMoonMining": {
     "slotOccupied": "Slot is occupied",
@@ -359,6 +359,7 @@
         "contribute": "Contribute to the <b>first Defense Program</b>. | Contribute to the leftmost of the <b>first {programs} Defense Programs</b> with a free slot.",
         "slot": "Place a Defense Program marker on the first free slot, from bottom to top.",
         "energy": "AstroBot does not pay any resources, but the Energy requirement of 4 applies. The app takes AstroBot's discount into account and buys Energy if necessary.",
+        "solarPanel": "If this is not enough, AstroBot builds a new Solar Panel, and the app asks how much Energy it produces.",
         "notPossible": "If AstroBot cannot contribute, it advances 3 additional steps on the Sky Watch track."
       },
       "to-mars": {

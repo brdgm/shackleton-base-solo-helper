@@ -5,13 +5,7 @@
     <NumberStepper :label="t('decisionFundProject.energyRequirement')" :min="1" :max="10" v-model="energyRequirement"/>
     <NumberStepper :label="t('decisionFundProject.energyConsumption')" :max="5" v-model="energyConsumption"/>
   </NumberStepperGroup>
-  <fieldset v-if="isSolarPanelRequired" class="mb-3">
-    <legend class="fs-6"><span v-html="t('decisionFundProject.solarPanel.title')"></span></legend>
-    <div class="form-check" v-for="energy in [1, 2, 0]" :key="energy">
-      <input class="form-check-input" type="radio" name="solarPanelEnergy" :id="`solarPanelEnergy-${energy}`" :value="energy" v-model="solarPanelEnergy">
-      <label class="form-check-label" :for="`solarPanelEnergy-${energy}`">{{t(`decisionFundProject.solarPanel.${energy}`)}}</label>
-    </div>
-  </fieldset>
+  <SolarPanelEnergy v-if="isSolarPanelRequired" v-model="solarPanelEnergy"/>
 
   <button type="button" class="btn btn-success btn-lg me-2 mb-2" :disabled="!isComplete" @click="next()">
     {{t('action.next')}}
@@ -23,6 +17,7 @@
 import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NotPossibleButton from './NotPossibleButton.vue'
+import SolarPanelEnergy from './SolarPanelEnergy.vue'
 import NumberStepper from '@/components/structure/NumberStepper.vue'
 import NumberStepperGroup from '@/components/structure/NumberStepperGroup.vue'
 import { BotActionDecision } from '@/store/state'
@@ -30,16 +25,15 @@ import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
 import Corporation from '@/services/enum/Corporation'
 import { MAX_ENERGY_LEVEL } from '@/util/increaseEnergy'
-import resolveEnergyRequirement from '@/util/resolveEnergyRequirement'
-
-const MAX_SOLAR_PANEL_ENERGY = 2
+import resolveEnergyRequirement, { MAX_SOLAR_PANEL_ENERGY } from '@/util/resolveEnergyRequirement'
 
 export default defineComponent({
   name: 'DecisionFundProject',
   components: {
     NotPossibleButton,
     NumberStepper,
-    NumberStepperGroup
+    NumberStepperGroup,
+    SolarPanelEnergy
   },
   emits: {
     decide: (_decision: BotActionDecision) => true

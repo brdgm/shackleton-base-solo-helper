@@ -202,17 +202,17 @@
     "lowestSlot": "Prüfe die Werte des untersten sichtbaren Feldes am rechten Rand des Konzerntableaus von <b>{corporation}</b> und passe sie an, falls sie sich geändert haben:",
     "energyRequirement": "Energievoraussetzung (weiß)",
     "energyConsumption": "Energieverbrauch (rot)",
-    "solarPanel": {
-      "0": "Keine Solaranlage übrig",
-      "1": "1 Energie",
-      "2": "2 Energie",
-      "title": "AstroBot braucht eine <b>neue Solaranlage</b>. Wie viel Energie produziert die nächste?"
-    },
     "noProjectOrSlot": "Kein Projekt oder Feld verfügbar",
     "noProject": "Kein Projekt verfügbar"
   },
   "decisionTakeProject": {
     "victoryPoints": "Wie viele SP bringt das abgeworfene Projekt?"
+  },
+  "solarPanelEnergy": {
+    "0": "Keine Solaranlage übrig",
+    "1": "1 Energie",
+    "2": "2 Energie",
+    "title": "AstroBot braucht eine <b>neue Solaranlage</b>. Wie viel Energie produziert die nächste?"
   },
   "decisionMoonMining": {
     "slotOccupied": "Feld ist besetzt",
@@ -359,6 +359,7 @@
         "contribute": "Trage zum <b>1. Verteidigungsprogramm</b> bei. | Trage zum ersten der <b>linken {programs} Verteidigungsprogramme</b> bei, das noch ein freies Feld hat.",
         "slot": "Lege 1 Meilenstein auf das erste freie Feld, von unten nach oben.",
         "energy": "AstroBot bezahlt keine Ressourcen, aber die Energievoraussetzung 4 gilt. Die App berücksichtigt AstroBots Rabatt und kauft Energie, falls nötig.",
+        "solarPanel": "Reicht das nicht aus, baut AstroBot eine neue Solaranlage, und die App fragt, wie viel Energie sie produziert.",
         "notPossible": "Kann AstroBot nicht beitragen, rückt er 3 zusätzliche Felder auf der „Sky Watch“-Leiste vor."
       },
       "to-mars": {

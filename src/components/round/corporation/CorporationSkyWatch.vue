@@ -14,6 +14,7 @@
       <p v-html="t('rules.corporation.sky-watch.contribute', {programs:defensePrograms}, defensePrograms)"></p>
       <p v-html="t('rules.corporation.sky-watch.slot')"></p>
       <p v-html="t('rules.corporation.sky-watch.energy')"></p>
+      <p v-if="step.solarPanelAllowed" v-html="t('rules.corporation.sky-watch.solarPanel')"></p>
       <p v-html="t('rules.corporation.sky-watch.notPossible')"></p>
     </template>
   </CorporationActionBox>

@@ -11,5 +11,5 @@ import performCorporationAction from './performCorporationAction'
 export default function* visitLunarGateway(context : BotActionContext, astronaut : AstronautType) : BotActionGenerator {
   yield context.createStep({ action: Action.VISIT_LUNAR_GATEWAY, astronaut, confirmOnly: true })
   yield* gainAstronaut(context)
-  yield* performCorporationAction(context, context.activeSlot, true)
+  yield* performCorporationAction(context, context.activeSlot, { hasFallback: true })
 }
