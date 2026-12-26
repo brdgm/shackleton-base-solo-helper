@@ -14,6 +14,7 @@
     "corporations": {
       "title": "Konzerne",
       "select": "Wähle die 3 Konzerne in der Partie aus. AstroBot bezeichnet sie mit den Buchstaben A, B und C.",
+      "corporation": "Konzern",
       "random": "Zufällig",
       "firstGames": "Empfohlen für deine ersten Partien:",
       "game": "{game}. Partie"

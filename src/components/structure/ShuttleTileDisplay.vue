@@ -79,11 +79,11 @@ export default defineComponent({
   &.face-down {
     // same height as the other tiles
     min-height: 5.6rem;
-    color: #6c757d;
+    color: #5a6268;
     background-color: #f1f1f1;
     border: 2px dashed #adb5bd;
     .number {
-      background-color: #adb5bd;
+      background-color: #6c757d;
     }
   }
 }

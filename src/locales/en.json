@@ -14,6 +14,7 @@
     "corporations": {
       "title": "Corporations",
       "select": "Select the 3 Corporations in play. AstroBot refers to them by the letters A, B and C.",
+      "corporation": "Corporation",
       "random": "Random",
       "firstGames": "Recommended for your first games:",
       "game": "Game {game}"

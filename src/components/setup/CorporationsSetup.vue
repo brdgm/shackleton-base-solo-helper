@@ -3,7 +3,10 @@
   <p v-html="t('setup.corporations.select')"></p>
 
   <div v-for="(slot, index) in slots" :key="slot" class="corporation">
-    <label :for="`corporation-${slot}`"><CorporationLetter :letter="slot"/></label>
+    <label :for="`corporation-${slot}`">
+      <span class="visually-hidden">{{t('setup.corporations.corporation')}}</span>
+      <CorporationLetter :letter="slot"/>
+    </label>
     <AppIcon type="corporation" :name="state.setup.corporations[index]" class="logo"/>
     <select :id="`corporation-${slot}`" class="form-select" :value="state.setup.corporations[index]" @change="select(index, $event)">
       <option v-for="corporation in corporations" :key="corporation" :value="corporation">{{t(`corporation.${corporation}`)}}</option>
