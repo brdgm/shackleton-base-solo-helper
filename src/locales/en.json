@@ -1,0 +1,443 @@
+{
+  "gameTitle": "Shackleton Base",
+  "home": {
+    "title": "Shackleton Base Solo Helper",
+    "play1": "Play against AstroBot, the solo opponent.",
+    "play2": "This application manages the solo Action cards, the solo Corporation cards, the Solo board, the Shuttle tiles and AstroBot's base, and guides you through the game and solo ruleset. It supports the 7 Corporations of the base game and 4 difficulty levels.",
+    "feedback": "Discussion and Feedback:"
+  },
+  "setup": {
+    "title": "Setup",
+    "difficultyLevel": {
+      "title": "Difficulty Level"
+    },
+    "corporations": {
+      "title": "Corporations",
+      "select": "Select the 3 Corporations in play. AstroBot refers to them by the letters A, B and C.",
+      "corporation": "Corporation",
+      "random": "Random",
+      "firstGames": "Recommended for your first games:",
+      "game": "Game {game}"
+    }
+  },
+  "setupBot": {
+    "title": "Setup AstroBot",
+    "instructions": {
+      "twoPlayerSetup": "Choose a player color for yourself and one for AstroBot, then follow the setup for a <b>2-player game</b>, with the changes below. This includes the Command Action overlay board for 2 players, the Energy marker on space 4 and the 2 neutral Domes, each with a Solar Panel.",
+      "corporationBoards": "Place the Corporation boards next to the main board in this order, from top to bottom:",
+      "playerStart": "Draw only one Agency Leader tile, for yourself. Place your first Dome with a Solar Panel and activate a Corporation token as usual.",
+      "botComponents": "Place the structures (5 Domes, 3 Workshops, 3 Laboratories, 1 Headquarters) and the 3 Goal markers of AstroBot's color next to the main board.",
+      "startingDome": "Place <b>AstroBot's starting Dome</b> in a sector from the inner circle, next to the Corporation token of <b>{corporation}</b>. Place a Solar Panel in this sector.",
+      "bothSectorsAvailable": "If both sectors next to that token are available, choose the first one starting at the triangle and following the arrow.",
+      "bothSectorsOccupied": "If both sectors are already occupied, use the Corporation token of <b>{corporation}</b> instead."
+    },
+    "managedByApp": {
+      "title": "Managed by the App",
+      "notRequired": "You do not need the following components:",
+      "soloComponents": "Solo Action cards, solo Corporation cards, Solo board and Development marker",
+      "shuttleTiles": "Shuttle tiles and Turn Order markers",
+      "playerBoard": "AstroBot's player board, VP marker and Reputation marker",
+      "skyWatchMarker": "AstroBot's Sky Watch marker"
+    }
+  },
+  "roundStart": {
+    "title": "Round {round}: Shuttle Phase",
+    "chooseShuttle": "Choose a Shuttle tile. The other one is used to fill up the Lunar Gateway."
+  },
+  "roundShuttle": {
+    "playerShuttle": "<b>You</b> take these astronauts and resources from the supply:",
+    "lunarGateway": "Place these astronauts on the <b>Lunar Gateway</b>, up to a maximum of 4 of each type there:",
+    "botShuttle": "<b>AstroBot's</b> Shuttle tile. The app keeps track of these astronauts, take them from the supply when AstroBot deploys them:",
+    "startPlayer": {
+      "player": "<b>You</b> go first in this round.",
+      "bot": "<b>AstroBot</b> goes first in this round."
+    }
+  },
+  "roundTurnPlayer": {
+    "title": "Your Turn",
+    "execute": "Execute your turn."
+  },
+  "roundTurnBot": {
+    "title": "AstroBot",
+    "activeCorporation": "Active Corporation:",
+    "finished": "AstroBot's turn is finished."
+  },
+  "roundEnd": {
+    "title": "Round {round}: Maintenance Phase",
+    "execute": "Execute the Maintenance phase in this order:",
+    "corporationMaintenance": "Corporation Maintenance",
+    "retrieveAstronauts": "Retrieve Astronauts from the Crater",
+    "income": "Collect Income",
+    "playerIncome": "Collect your income as usual.",
+    "botIncome": "AstroBot gains <b>{vp} VP</b> and <b>{reputation} Reputation</b> in this Maintenance phase.",
+    "maintenanceCosts": "Pay Maintenance Costs",
+    "payMaintenanceCosts": "Pay your maintenance costs. AstroBot does not pay any.",
+    "cleanup": "Astronaut Cleanup",
+    "removeAstronauts": "Remove all astronauts from the Command Action area."
+  },
+  "corporationMaintenance": {
+    "none": "Nothing to do for the Corporations in play.",
+    "artemis-tours": "Return all Tourists to the Artemis Tours board, including those of AstroBot. Score your own Tourists as usual.",
+    "moon-mining": "Remove all Cargo tokens from the Moon Mining board.",
+    "selenium-research": "Remove the remaining Experiment tiles of this round from the game. Place the tiles of the next round face down on the Selenium Research board and reveal 3 of them.",
+    "touristVP": "AstroBot returns <b>{count} Tourist</b>. How many VP is it worth? | AstroBot returns <b>{count} Tourists</b>. How many VP is each of them worth?",
+    "victoryPoints": "{vp} VP"
+  },
+  "retrieveAstronauts": {
+    "execute": "Assign the astronauts in the crater as usual. Place your astronauts in your base.",
+    "botAstronauts": "Return AstroBot's astronauts to the supply and enter how many it has gained:",
+    "botAstronautsMarsShip": "AstroBot sends its astronauts to the Mars ship if possible (see below). Return the others to the supply and enter how many it has gained:",
+    "marsShip": "<b>Mars ship:</b> Place each astronaut AstroBot gains on a free matching slot adjacent to one of its modules, if there is any. Take the slot with the <b>most VP</b>.",
+    "marsShipVP": "Total VP of these slots",
+    "farms": "<b>Farms</b> in the rows of all astronauts AstroBot has gained. If it has gained several astronauts from the same row, count the Farms there once for each of them:",
+    "baseFull": "AstroBot's base is full. Place in the <b>Lunar Gateway</b> instead:"
+  },
+  "gameEnd": {
+    "title": "End of the Game"
+  },
+  "finalScoring": {
+    "title": "Final Scoring (VP)",
+    "player": "You",
+    "bot": "AstroBot",
+    "victoryPointTrack": "VP track",
+    "projects": "Projects",
+    "laboratories": "Laboratories",
+    "reputation": "Reputation",
+    "playerSkyWatch": "Total size of your destroyed structures, multiplied by the number below your Sky Watch marker.",
+    "botSkyWatch": "If the asteroid is not destroyed: enter the total size of AstroBot's structures in the area of the impact. AstroBot loses {vp} VP for each size point.",
+    "botSkyWatchSize": "Total size of AstroBot's destroyed structures",
+    "botSkyWatchPenalty": "× {penalty} = −{vp}",
+    "toMars": "For each completed section of the Mars ship: 10 VP for the biggest total module size, 6 VP for the second.",
+    "total": "Total",
+    "tie": "<b>Tie:</b> The one with the most Reputation wins. If this is tied as well, you share the victory."
+  },
+  "sideBar": {
+    "round": "Round {round}/3",
+    "turn": "Turn {turn}/6",
+    "currentTurn": "AstroBot's turn:",
+    "nextTurn": "AstroBot's next turn:",
+    "victoryPoints": "AstroBot's Victory Points",
+    "reputation": "AstroBot's Reputation",
+    "development": "AstroBot's position on the Development track",
+    "structure": "Structure reached on the Development track",
+    "skyWatch": "AstroBot's position on the Sky Watch track",
+    "goals": "AstroBot's goal tracks",
+    "goalSteps": "{steps}/{total}",
+    "astronauts": "AstroBot's available astronauts"
+  },
+  "botBase": {
+    "title": "AstroBot's Base",
+    "structures": "{built} of {total} built",
+    "astronauts": "Astronauts",
+    "freeSpaces": "{count} free space | {count} free spaces",
+    "projects": "Projects",
+    "victoryPoints": "{vp} VP",
+    "marsShip": "{count} on the Mars ship"
+  },
+  "playedCards": {
+    "title": "Solo Action cards this round",
+    "start": "Start"
+  },
+  "cardSymbol": {
+    "development": "Development marker",
+    "goal": "Goal marker"
+  },
+  "numberStepper": {
+    "decrease": "Decrease {label}",
+    "increase": "Increase {label}"
+  },
+  "craterIndicator": {
+    "title": "Triangle: {triangle}, arrow: {arrow}",
+    "triangle": {
+      "left": "upper left",
+      "center": "bottom",
+      "right": "upper right"
+    },
+    "arrow": {
+      "clockwise": "clockwise",
+      "counterclockwise": "counterclockwise"
+    }
+  },
+  "botActionDecision": {
+    "executed": "Executed",
+    "notPossible": "Not Possible",
+    "alreadyClaimed": "Already claimed by me",
+    "craterFull": "Crater is full",
+    "noSlot": "No slot available",
+    "noneAvailable": "None available",
+    "energyLevel": "Current Energy level",
+    "noneLeft": "None left",
+    "noTourist": "No Tourist left",
+    "factoryNotAvailable": "Factory not available"
+  },
+  "botActionNotice": {
+    "development-structure": "AstroBot has advanced on the Development track and can now build: <b>{structure}</b>.",
+    "development-goal": "AstroBot has advanced on the Development track and now claims the <b>{goal}</b>.",
+    "development-reputation": "AstroBot is at the end of the Development track.",
+    "energy-level": "Move the Energy marker to <b>{energyLevel}</b>.",
+    "dome-corporation-action": "Bonus for the 3rd Dome: AstroBot performs a <b>Corporation action</b>.",
+    "dome-fund-project": "Bonus for the 4th Dome: AstroBot <b>funds a project</b>.",
+    "dome-victory-points": "Bonus for the 5th Dome: AstroBot gains <b>{victoryPoints} VP</b>.",
+    "base-full": "AstroBot's base is full, it does <b>not gain an astronaut</b>.",
+    "reputation": "AstroBot gains {reputation} Reputation.",
+    "project-not-possible": "There is <b>not enough Energy</b> for a project of <b>{corporation}</b>.",
+    "solar-panel-center": "Place the next Solar Panel in clockwise order on the <b>center hex</b>.",
+    "corporation-action-not-possible": "The Corporation action of <b>{corporation}</b> is <b>not possible</b>.",
+    "astronaut-returned": "AstroBot's base is full, place 1 {astronaut} from the supply in the <b>Lunar Gateway</b>."
+  },
+  "decisionBuildStructure": {
+    "solarPanel": {
+      "none": "Sector was already powered",
+      "center": "Taken from the center hex",
+      "new-energy-1": "Newly built: 1 Energy",
+      "new-energy-2": "Newly built: 2 Energy"
+    },
+    "notEnoughEnergy": "There is <b>not enough Energy</b> to build this structure.",
+    "noSolarPanel": "<b>No Solar Panel can be built</b> while the Energy marker is on one of the last 2 spaces."
+  },
+  "decisionGainAstronaut": {
+    "whichAstronaut": "Which astronaut did AstroBot gain?"
+  },
+  "decisionFundProject": {
+    "lowestSlot": "Check the values of the lowest visible slot on the right side of the Corporation board of <b>{corporation}</b>, and adjust them if they have changed:",
+    "energyRequirement": "Energy requirement (white)",
+    "energyConsumption": "Energy consumption (red)",
+    "solarPanel": {
+      "0": "No Solar Panel left",
+      "1": "1 Energy",
+      "2": "2 Energy",
+      "title": "AstroBot needs a <b>new Solar Panel</b>. How much Energy does the next one produce?"
+    },
+    "noProjectOrSlot": "No project or slot available",
+    "noProject": "No project available"
+  },
+  "decisionTakeProject": {
+    "victoryPoints": "How many VP is the discarded project worth?"
+  },
+  "decisionMoonMining": {
+    "slotOccupied": "Slot is occupied",
+    "noCargoToken": "No Cargo token left"
+  },
+  "decisionEvergreenFarms": {
+    "whichSize": "Which Farm did you place for AstroBot?",
+    "size": "Size {size}"
+  },
+  "decisionSkyWatch": {
+    "notEnoughEnergy": "There is <b>not enough Energy</b> to contribute to a Defense Program.",
+    "slotCovered": "Slot covered",
+    "topmostSlotCovered": "Topmost slot covered (1 Energy)",
+    "additionalSteps": "Not possible: 3 additional steps",
+    "notPossible": "Not Possible"
+  },
+  "decisionToMars": {
+    "whichStructure": "Which structure did AstroBot send to the Mars ship?"
+  },
+  "rules": {
+    "action": {
+      "exploit-crater": {
+        "title": "Exploit the Crater",
+        "place": "Place AstroBot's astronaut on a free crater slot. Start at the triangle and follow the arrow:",
+        "slotGain": "Take the first free slot where AstroBot <b>would gain the astronaut</b> if the round ended now.",
+        "slotFree": "If there is none, take the <b>first free slot</b>.",
+        "noResources": "AstroBot does not gain any resources.",
+        "credits": "<b>You gain Credits</b> equal to the value of the slot for each sector in this row where you have a structure, but AstroBot has none."
+      },
+      "build-structure": {
+        "title": "Build a Structure",
+        "place": "Place AstroBot's astronaut on the leftmost available slot and build: <b>{structure}</b>.",
+        "row": {
+          "title": "Row",
+          "gain": "Start at the triangle and follow the arrow: take the first row where the structure can be built and AstroBot <b>would gain an astronaut</b> if the round ended now. Include the new structure in the total size.",
+          "start": "If there is none, take the row of the <b>triangle</b>.",
+          "next": "If the structure cannot be built there, take the next rows following the arrow."
+        },
+        "sector": {
+          "title": "Sector",
+          "closest": "Always take the sector <b>closest to the astronaut</b> in this row. In a row without an astronaut, start with the outer sector the arrow points to.",
+          "powered": "Take a <b>powered sector</b> with room for the structure.",
+          "center": "If there is none, take a sector without power and move a <b>Solar Panel from the center hex</b> there.",
+          "newSolarPanel": "If there is no Solar Panel on the center hex, <b>build a new one</b>: take the next Solar Panel in clockwise order. It produces the Energy shown next to its space."
+        },
+        "resources": "AstroBot does not spend any resources or Credits.",
+        "notPossible": "Choose “Not Possible” if the structure cannot be built in any row. AstroBot then tries the next smaller structure."
+      },
+      "fund-project": {
+        "title": "Fund a Project",
+        "place": "Place AstroBot's astronaut on the leftmost available slot.",
+        "check": "Check the Energy for a project of <b>{corporation}</b>: the app applies AstroBot's discount, buys Energy and builds a Solar Panel if necessary.",
+        "notEnoughEnergy": "If there is not enough Energy, AstroBot tries the next Corporation."
+      },
+      "perform-3-corporation-actions": {
+        "title": "Perform up to 3 Corporation Actions",
+        "place": "Place AstroBot's astronaut on the leftmost available slot.",
+        "next": "The Corporation actions follow on the next screens."
+      },
+      "claim-goal": {
+        "title": "Claim a Goal",
+        "execute": "Place one of AstroBot's Goal markers on the <b>{goal}</b> of <b>{corporation}</b>.",
+        "alreadyClaimed": "If you have already claimed this goal, do not place the marker. Select <b>{button}</b> instead, and the app shows which other goal AstroBot claims."
+      },
+      "place-corporation-token": {
+        "title": "Place a Corporation Token",
+        "place": "Take the next Corporation token from the board of <b>{corporation}</b> and place it on a free slot of the sector where AstroBot has just built its structure.",
+        "slot": "If there are several free slots, start at the triangle and follow the arrow around this sector.",
+        "notPossible": "No token is placed if:",
+        "alreadyPlaced": "there is already a token of this Corporation at the sector",
+        "noSlot": "there is no free slot at the sector",
+        "noToken": "there is no token left on the Corporation board"
+      },
+      "corporation-action": {
+        "title": "Corporation Action: {corporation}"
+      },
+      "visit-lunar-gateway": {
+        "title": "Visit the Lunar Gateway",
+        "place": "Place AstroBot's astronaut in the Lunar Gateway.",
+        "next": "AstroBot gains an astronaut and performs a Corporation action on the next screens."
+      },
+      "gain-astronaut": {
+        "title": "Gain an Astronaut",
+        "take": "AstroBot gains the <b>first type available</b> in the Lunar Gateway, from left to right.",
+        "takeWithTie": "AstroBot gains the <b>first type available</b> in the Lunar Gateway, from left to right. Types separated by “/” are tied: it gains the one with the <b>fewest astronauts</b> in the Lunar Gateway.",
+        "tie": "Types separated by “/” are tied: AstroBot gains the one with the <b>fewest astronauts</b> in the Lunar Gateway. If still tied, it gains the left one.",
+        "notCounted": "An astronaut AstroBot has just placed in the Lunar Gateway in this turn does not count and cannot be gained.",
+        "putAway": "Return this astronaut to the supply.",
+        "keepForMarsShip": "Keep this astronaut at hand for the next screen.",
+        "managedByApp": "The app manages the astronauts in AstroBot's base."
+      },
+      "take-project": {
+        "title": "AstroBot's Project",
+        "take": "AstroBot takes the visible project of <b>{corporation}</b> with the <b>most VP</b>, in case of a tie the <b>{side}</b> one.",
+        "side": {
+          "clockwise": "left",
+          "counterclockwise": "right"
+        },
+        "discard": "Check its VP, then discard it and reveal a new project.",
+        "noEffects": "AstroBot ignores all effects of the project, the app only needs its VP."
+      },
+      "send-astronaut-to-mars": {
+        "title": "Send the Astronaut to the Mars Ship",
+        "place": "Place the astronaut on a free matching slot of the Mars ship adjacent to one of AstroBot's modules. Take the slot with the <b>most VP</b>.",
+        "enter": "Enter the VP of the slot.",
+        "notPossible": "If there is no such slot, AstroBot keeps the astronaut in its base. Return it to the supply."
+      },
+      "build-mars-solar-panel": {
+        "title": "Build a Solar Panel on the Mars Ship",
+        "place": "Place a Solar Panel on the <b>leftmost free Solar Panel space</b> of the Mars ship.",
+        "enter": "Enter the VP and Reputation of this space.",
+        "notPossible": "If all Solar Panels of the Mars ship have been built, choose “None left”."
+      }
+    },
+    "corporation": {
+      "artemis-tours": {
+        "take": "Take the next Tourist from the Artemis Tours board and place it next to the board. It counts as AstroBot's Tourist.",
+        "victoryPoints": "The VP increase with each Tourist AstroBot takes in this round."
+      },
+      "selenium-research": {
+        "discard": "Discard the <b>{position}</b> Experiment tile.",
+        "position": {
+          "left": "left",
+          "center": "middle",
+          "right": "right"
+        },
+        "refill": "Then refill the slot. AstroBot ignores the reward on the tile."
+      },
+      "moon-mining": {
+        "place": "Place a Cargo token on the highlighted Shuttle slot.",
+        "occupied": "If there is already a Cargo token, choose “Slot is occupied” and the app shows the next slot.",
+        "noBenefits": "AstroBot does not pay any resources and ignores the benefits of the slot."
+      },
+      "space-robotics": {
+        "discard": "Discard the Factory from the highlighted slot. AstroBot ignores its effects.",
+        "notAvailable": "If the Factory has already been taken, choose “Factory not available” and the app shows the next one."
+      },
+      "evergreen-farms": {
+        "row": "Start at the triangle and follow the arrow: take the first row where AstroBot has the <b>highest total structure size</b>.",
+        "sector": "Place a Farm of <b>size {size}</b> in the sector closest to the triangle where AstroBot has a structure and the Farm fits. AstroBot does not mine the resource.",
+        "otherSize": "If this size is not possible, try the sizes in this order: {sizes}."
+      },
+      "sky-watch": {
+        "contribute": "Contribute to the <b>first Defense Program</b>. | Contribute to the leftmost of the <b>first {programs} Defense Programs</b> with a free slot.",
+        "slot": "Place a Defense Program marker on the first free slot, from bottom to top.",
+        "energy": "AstroBot does not pay any resources, but the Energy requirement of 4 applies. The app takes AstroBot's discount into account and buys Energy if necessary.",
+        "notPossible": "If AstroBot cannot contribute, it advances 3 additional steps on the Sky Watch track."
+      },
+      "to-mars": {
+        "send": "Send one of AstroBot's structures from the crater to the Mars ship, but never the Headquarters:",
+        "complete": "Take a structure that <b>completes a section</b>.",
+        "biggest": "If there is none, take the <b>biggest structure</b>.",
+        "tie": "If there are several, start with the row of the triangle and follow the arrow.",
+        "place": "Place it by the usual rules: in the first section from the left where it fits. AstroBot does not need a Mars ticket and does not gain any resources."
+      }
+    }
+  },
+  "corporation": {
+    "artemis-tours": "Artemis Tours",
+    "evergreen-farms": "Evergreen Farms",
+    "moon-mining": "Moon Mining",
+    "selenium-research": "Selenium Research",
+    "sky-watch": "Sky Watch",
+    "space-robotics": "Space Robotics",
+    "to-mars": "To Mars"
+  },
+  "player": {
+    "bot": "AstroBot"
+  },
+  "corporationCardSide": {
+    "easy": "Easy",
+    "hard": "Hard"
+  },
+  "difficultyLevel": {
+    "1": "Level 1 - all solo Corporation cards on their Easy side",
+    "2": "Level 2 - 1 random solo Corporation card on its Hard side",
+    "3": "Level 3 - 2 random solo Corporation cards on their Hard side",
+    "4": "Level 4 - all solo Corporation cards on their Hard side"
+  },
+  "astronautType": {
+    "engineer": "Engineer",
+    "technician": "Technician",
+    "scientist": "Scientist"
+  },
+  "structureType": {
+    "dome": "Dome",
+    "workshop": "Workshop",
+    "laboratory": "Laboratory",
+    "headquarters": "Headquarters"
+  },
+  "goalLevel": {
+    "lowest": "lowest goal",
+    "medium": "medium goal",
+    "top": "top goal"
+  },
+  "resource": {
+    "titanium": "Titanium",
+    "rare-earth": "Rare Earth",
+    "credits": "Credits",
+    "activate-corporation-token": "Activate a Corporation token",
+    "solar-panel": "Solar Panel",
+    "reputation": "Reputation",
+    "victory-points": "Victory Points"
+  },
+  "notfound": {
+    "title": "Not Found"
+  },
+  "action": {
+    "playGame": "Play Game",
+    "abortGame": "Abort Game",
+    "abortGameConfirm": "Aborting the running game - are you sure?",
+    "cancel": "Cancel",
+    "backToHome": "Back to Home",
+    "back": "Back",
+    "close": "Close",
+    "startGame": "Start Game",
+    "next": "Next",
+    "endGame": "End Game",
+    "endGameConfirm": "Ending this game - are you sure?"
+  },
+  "footer": {
+    "credits": "Credits"
+  },
+  "serviceWorkerUpdatedRefresh": {
+    "title": "Refresh Application",
+    "notice": "The application was updated - do you want to refresh to use the latest version?"
+  }
+}
