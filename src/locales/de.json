@@ -86,7 +86,7 @@
   "retrieveAstronauts": {
     "execute": "Verteile die Arbeitskräfte am Kraterrand wie üblich. Stelle deine Arbeitskräfte in deine Basis.",
     "botAstronauts": "Lege AstroBots Arbeitskräfte in den Vorrat zurück und gib ein, wie viele er erhalten hat:",
-    "botAstronautsMarsShip": "AstroBot schickt seine Arbeitskräfte zum Raumschiff, falls möglich (siehe unten). Lege die übrigen in den Vorrat zurück und gib ein, wie viele er erhalten hat:",
+    "botAstronautsMarsShip": "<b>Basis:</b> Lege AstroBots übrige Arbeitskräfte in den Vorrat zurück und gib ein, wie viele es sind, <b>ohne</b> die auf dem Raumschiff:",
     "marsShip": "<b>Raumschiff:</b> Stelle jede Arbeitskraft, die AstroBot erhält, auf ein freies, farblich passendes Feld, das an eines seiner Module angrenzt, falls vorhanden. Nimm das Feld mit den <b>meisten SP</b>.",
     "marsShipVP": "Summe der SP dieser Felder",
     "farms": "<b>Gewächshäuser</b> in den Reihen aller Arbeitskräfte, die AstroBot erhalten hat. Hat er mehrere Arbeitskräfte aus derselben Reihe erhalten, zähle die Gewächshäuser dort für jede von ihnen:",

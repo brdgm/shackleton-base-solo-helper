@@ -86,7 +86,7 @@
   "retrieveAstronauts": {
     "execute": "Assign the astronauts in the crater as usual. Place your astronauts in your base.",
     "botAstronauts": "Return AstroBot's astronauts to the supply and enter how many it has gained:",
-    "botAstronautsMarsShip": "AstroBot sends its astronauts to the Mars ship if possible (see below). Return the others to the supply and enter how many it has gained:",
+    "botAstronautsMarsShip": "<b>Base:</b> Return AstroBot's remaining astronauts to the supply and enter how many there are, <b>without</b> those on the Mars ship:",
     "marsShip": "<b>Mars ship:</b> Place each astronaut AstroBot gains on a free matching slot adjacent to one of its modules, if there is any. Take the slot with the <b>most VP</b>.",
     "marsShipVP": "Total VP of these slots",
     "farms": "<b>Farms</b> in the rows of all astronauts AstroBot has gained. If it has gained several astronauts from the same row, count the Farms there once for each of them:",

@@ -1,11 +1,5 @@
 <template>
   <p v-html="t('retrieveAstronauts.execute')"></p>
-  <p v-html="t(hasMarsModule ? 'retrieveAstronauts.botAstronautsMarsShip' : 'retrieveAstronauts.botAstronauts')"></p>
-  <NumberStepperGroup>
-    <NumberStepper v-for="astronaut in astronautTypes" :key="astronaut"
-        :label="t(`astronautType.${astronaut}`)" iconType="astronaut" :icon="astronaut" :max="maxCount"
-        :modelValue="modelValue.astronauts[astronaut]" @update:modelValue="count => updateAstronaut(astronaut, count)"/>
-  </NumberStepperGroup>
 
   <template v-if="hasMarsModule">
     <p v-html="t('retrieveAstronauts.marsShip')"></p>
@@ -16,6 +10,13 @@
       <NumberInput :id="marsShipId" class="form-control" :max="99" v-model="marsShipVP"/>
     </div>
   </template>
+
+  <p v-html="t(hasMarsModule ? 'retrieveAstronauts.botAstronautsMarsShip' : 'retrieveAstronauts.botAstronauts')"></p>
+  <NumberStepperGroup>
+    <NumberStepper v-for="astronaut in astronautTypes" :key="astronaut"
+        :label="t(`astronautType.${astronaut}`)" iconType="astronaut" :icon="astronaut" :max="maxCount"
+        :modelValue="modelValue.astronauts[astronaut]" @update:modelValue="count => updateAstronaut(astronaut, count)"/>
+  </NumberStepperGroup>
 
   <template v-if="hasFarms">
     <p v-html="t('retrieveAstronauts.farms')"></p>
