@@ -1,0 +1,20 @@
+import Player from '@/services/enum/Player'
+import { BotActionDecision, BotPersistence, Turn } from '@/store/state'
+
+export default function mockTurn(params?: MockTurnParams) : Turn {
+  return {
+    round: params?.round ?? 1,
+    turn: params?.turn ?? 1,
+    player: params?.player ?? Player.PLAYER,
+    botActionDecisions: params?.botActionDecisions,
+    botPersistence: params?.botPersistence
+  }
+}
+
+export interface MockTurnParams {
+  round?: number
+  turn?: number
+  player?: Player
+  botActionDecisions?: BotActionDecision[]
+  botPersistence?: BotPersistence
+}
