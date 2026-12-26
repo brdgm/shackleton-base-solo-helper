@@ -122,8 +122,7 @@
     "skyWatch": "AstroBot's position on the Sky Watch track",
     "goals": "AstroBot's goal tracks",
     "goalSteps": "{steps}/{total}",
-    "astronauts": "AstroBot's available astronauts",
-    "playedCards": "Solo Action cards played this round"
+    "astronauts": "AstroBot's available astronauts"
   },
   "botBase": {
     "title": "AstroBot's Base",
@@ -133,6 +132,14 @@
     "projects": "Projects",
     "victoryPoints": "{vp} VP",
     "marsShip": "{count} on the Mars ship"
+  },
+  "playedCards": {
+    "title": "Solo Action cards this round",
+    "start": "Start"
+  },
+  "cardSymbol": {
+    "development": "Development marker",
+    "goal": "Goal marker"
   },
   "craterIndicator": {
     "title": "Triangle: {triangle}, arrow: {arrow}",

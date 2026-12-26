@@ -122,8 +122,7 @@
     "skyWatch": "AstroBots Position auf der „Sky Watch“-Leiste",
     "goals": "AstroBots Projektleisten",
     "goalSteps": "{steps}/{total}",
-    "astronauts": "AstroBots verfügbare Arbeitskräfte",
-    "playedCards": "In dieser Runde gespielte Solo-Aktionskarten"
+    "astronauts": "AstroBots verfügbare Arbeitskräfte"
   },
   "botBase": {
     "title": "AstroBots Basis",
@@ -133,6 +132,14 @@
     "projects": "Projekte",
     "victoryPoints": "{vp} SP",
     "marsShip": "{count} auf dem Raumschiff"
+  },
+  "playedCards": {
+    "title": "Solo-Aktionskarten dieser Runde",
+    "start": "Start"
+  },
+  "cardSymbol": {
+    "development": "Entwicklungszähler",
+    "goal": "Zielstein"
   },
   "craterIndicator": {
     "title": "Dreieck: {triangle}, Pfeil: {arrow}",

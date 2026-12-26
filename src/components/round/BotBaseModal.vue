@@ -26,6 +26,8 @@
           </tr>
         </tbody>
       </table>
+      <hr/>
+      <PlayedCards :cards="playedCards"/>
     </template>
   </ModalDialog>
 </template>
@@ -36,19 +38,22 @@ import { useI18n } from 'vue-i18n'
 import ModalDialog from '@brdgm/brdgm-commons/src/components/structure/ModalDialog.vue'
 import AppIcon from '@/components/structure/AppIcon.vue'
 import AstronautIcons from '@/components/structure/AstronautIcons.vue'
+import PlayedCards from './PlayedCards.vue'
 import BotState from '@/services/BotState'
+import Card from '@/services/Card'
 import StructureType from '@/services/enum/StructureType'
 import { DEVELOPMENT_STRUCTURES } from '@/util/getBuildableStructures'
 
 /**
- * AstroBot's base: structures built, astronauts and projects.
+ * AstroBot's base: structures built, astronauts and projects, and the solo Action cards of the current round.
  */
 export default defineComponent({
   name: 'BotBaseModal',
   components: {
     ModalDialog,
     AppIcon,
-    AstronautIcons
+    AstronautIcons,
+    PlayedCards
   },
   setup() {
     const { t } = useI18n()
@@ -61,6 +66,11 @@ export default defineComponent({
     },
     botState: {
       type: Object as PropType<BotState>,
+      required: true
+    },
+    /** Starting card of the round, followed by the cards played in AstroBot's turns */
+    playedCards: {
+      type: Array as PropType<readonly Card[]>,
       required: true
     }
   },

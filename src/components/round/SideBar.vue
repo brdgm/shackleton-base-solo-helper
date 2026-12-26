@@ -43,19 +43,11 @@
       <AstronautIcons :astronauts="navigationState.botState.astronautsAvailable"/>
     </div>
 
-    <div v-if="playedCards.length > 0" class="played-cards" :title="t('sideBar.playedCards')">
-      <span class="visually-hidden">{{t('sideBar.playedCards')}}</span>
-      <span v-for="card in playedCards" :key="card.id" class="played-card">
-        {{card.letters.join('').toUpperCase()}}
-        <AppIcon type="action" :name="card.symbol" class="symbol"/>
-      </span>
-    </div>
-
     <button type="button" class="btn btn-sm btn-secondary mt-3" data-bs-toggle="modal" data-bs-target="#botBaseModal">
       {{t('botBase.title')}}
     </button>
   </div>
-  <BotBaseModal id="botBaseModal" :botState="navigationState.botState"/>
+  <BotBaseModal id="botBaseModal" :botState="navigationState.botState" :playedCards="navigationState.cardDeck.played"/>
 </template>
 
 <script lang="ts">
@@ -108,9 +100,6 @@ export default defineComponent({
     },
     hintCard() : Card|undefined {
       return this.navigationState.hintCard
-    },
-    playedCards() : readonly Card[] {
-      return this.navigationState.cardDeck.played.slice(1)
     },
     values() : SideBarValue[] {
       const { victoryPoints, reputation, development, skyWatchPosition } = this.navigationState.botState
@@ -223,24 +212,10 @@ interface SideBarGoal {
 }
 .astronauts {
   margin-top: 0.5rem;
-  :deep(.icon) {
-    height: 1.6rem;
-  }
-}
-.played-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.6rem;
-  margin-top: 0.5rem;
-}
-.played-card {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15rem;
-  font-size: 0.8rem;
-  font-weight: bold;
-  .symbol {
-    height: 1rem;
+  @media (max-width: 600px) {
+    :deep(.icon) {
+      height: 2rem;
+    }
   }
 }
 </style>
