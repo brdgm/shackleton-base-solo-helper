@@ -52,7 +52,8 @@ export default defineComponent({
     items() : NoticeItem[] {
       return this.notices.map(notice => {
         const { type, corporation, structure, astronaut, goalLevel, energyLevel, victoryPoints, reputation } = notice
-        const [iconType, icon] = NOTICE_ICONS[type]
+        // show the concrete astronaut the player has to place
+        const [iconType, icon] = astronaut ? ['astronaut', astronaut] : NOTICE_ICONS[type]
         return {
           iconType,
           icon,
