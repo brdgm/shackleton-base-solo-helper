@@ -1,11 +1,11 @@
 <template>
   <p v-html="t('retrieveAstronauts.execute')"></p>
   <p v-html="t(hasMarsModule ? 'retrieveAstronauts.botAstronautsMarsShip' : 'retrieveAstronauts.botAstronauts')"></p>
-  <div class="d-flex flex-column gap-2 mb-3">
+  <NumberStepperGroup>
     <NumberStepper v-for="astronaut in astronautTypes" :key="astronaut"
         :label="t(`astronautType.${astronaut}`)" iconType="astronaut" :icon="astronaut" :max="maxCount"
         :modelValue="modelValue.astronauts[astronaut]" @update:modelValue="count => updateAstronaut(astronaut, count)"/>
-  </div>
+  </NumberStepperGroup>
 
   <template v-if="hasMarsModule">
     <p v-html="t('retrieveAstronauts.marsShip')"></p>
@@ -19,11 +19,11 @@
 
   <template v-if="hasFarms">
     <p v-html="t('retrieveAstronauts.farms')"></p>
-    <div class="d-flex flex-column gap-2 mb-3">
+    <NumberStepperGroup>
       <NumberStepper v-for="size in farmSizes" :key="size"
           :label="t('decisionEvergreenFarms.size', {size})" iconType="corporation-item" :icon="`farm-${size}`" :max="maxCount"
           :modelValue="modelValue.farms?.[size - 1] ?? 0" @update:modelValue="count => updateFarm(size, count)"/>
-    </div>
+    </NumberStepperGroup>
   </template>
 
   <output v-if="returnedCount > 0" class="alert alert-warning d-block">
@@ -41,6 +41,7 @@ import getAllEnumValues from '@brdgm/brdgm-commons/src/util/enum/getAllEnumValue
 import AppIcon from '@/components/structure/AppIcon.vue'
 import AstronautIcons from '@/components/structure/AstronautIcons.vue'
 import NumberStepper from '@/components/structure/NumberStepper.vue'
+import NumberStepperGroup from '@/components/structure/NumberStepperGroup.vue'
 import { MaintenanceInput } from '@/store/state'
 import AstronautType from '@/services/enum/AstronautType'
 import Corporation from '@/services/enum/Corporation'
@@ -59,7 +60,8 @@ export default defineComponent({
     AppIcon,
     AstronautIcons,
     NumberInput,
-    NumberStepper
+    NumberStepper,
+    NumberStepperGroup
   },
   emits: {
     'update:modelValue': (_value: MaintenanceInput) => true

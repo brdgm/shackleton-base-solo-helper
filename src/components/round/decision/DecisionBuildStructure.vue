@@ -8,7 +8,9 @@
       <label class="form-check-label" :for="`solarPanel-${source}`">{{t(`decisionBuildStructure.solarPanel.${source}`)}}</label>
     </div>
   </fieldset>
-  <NumberStepper v-if="isEnergyLevelRequired" :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel" class="mb-3"/>
+  <NumberStepperGroup v-if="isEnergyLevelRequired">
+    <NumberStepper :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel"/>
+  </NumberStepperGroup>
   <output v-if="!isPossible && !isEnergyLevelMissing" class="alert alert-danger d-block">
     <span v-html="t(`decisionBuildStructure.${isSolarPanelPossible ? 'notEnoughEnergy' : 'noSolarPanel'}`)"></span>
   </output>
@@ -27,6 +29,7 @@ import getAllEnumValues from '@brdgm/brdgm-commons/src/util/enum/getAllEnumValue
 import AppIcon from '@/components/structure/AppIcon.vue'
 import NotPossibleButton from './NotPossibleButton.vue'
 import NumberStepper from '@/components/structure/NumberStepper.vue'
+import NumberStepperGroup from '@/components/structure/NumberStepperGroup.vue'
 import { BotActionDecision } from '@/store/state'
 import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
@@ -42,7 +45,8 @@ export default defineComponent({
   components: {
     AppIcon,
     NotPossibleButton,
-    NumberStepper
+    NumberStepper,
+    NumberStepperGroup
   },
   emits: {
     decide: (_decision: BotActionDecision) => true

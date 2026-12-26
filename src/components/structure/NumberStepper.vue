@@ -1,8 +1,13 @@
 <template>
   <div class="number-stepper">
-    <label :for="inputId">
-      <AppIcon :type="iconType" :name="icon" class="icon"/> {{label}}
-    </label>
+    <div class="label">
+      <label :for="inputId">
+        <AppIcon :type="iconType" :name="icon" class="icon"/> {{label}}
+      </label>
+      <div class="group-labels" aria-hidden="true">
+        <div v-for="[id, groupLabel] in groupLabels" :key="id"><AppIcon :type="iconType" :name="icon" class="icon"/> {{groupLabel}}</div>
+      </div>
+    </div>
     <div class="input-group">
       <button type="button" class="btn btn-outline-secondary" :disabled="modelValue != undefined && modelValue <= min"
           :aria-label="t('numberStepper.decrease', {label})" @click="step(-1)">−</button>
@@ -15,13 +20,13 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, useId } from 'vue'
+import { defineComponent, inject, onUnmounted, useId, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { clamp } from 'lodash'
 import AppIcon from './AppIcon.vue'
 
 /**
- * Input for a small number with buttons to decrease and increase it.
+ * Input for a small number with buttons to decrease and increase it, to be used inside NumberStepperGroup.
  * Does not use NumberInput from brdgm-commons, as it shows an initial value of 0 as empty field.
  */
 export default defineComponent({
@@ -32,9 +37,13 @@ export default defineComponent({
   emits: {
     'update:modelValue': (_value?: number) => true
   },
-  setup() {
+  setup(props) {
     const { t } = useI18n()
-    return { t, inputId: useId() }
+    const inputId = useId()
+    const groupLabels = inject<Map<string, string>|undefined>('numberStepperLabels', undefined)
+    watchEffect(() => groupLabels?.set(inputId, props.label))
+    onUnmounted(() => groupLabels?.delete(inputId))
+    return { t, inputId, groupLabels }
   },
   props: {
     modelValue: {
@@ -109,12 +118,22 @@ function getEnteredNumber(event : Event) : number|undefined {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 0.75rem;
-  max-width: 25rem;
+  gap: 0.25rem 1.5rem;
+  .label {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  // not visible, only reserves the width of the longest label
+  .group-labels {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
   .icon {
     height: 2rem;
   }
   .input-group {
+    flex-shrink: 0;
     flex-wrap: nowrap;
     width: 8.5rem;
   }

@@ -1,8 +1,8 @@
 <template>
-  <div class="d-flex flex-column gap-2 mb-3">
+  <NumberStepperGroup>
     <NumberStepper :label="t('resource.victory-points')" icon="victory-points" :max="20" v-model="victoryPoints"/>
     <NumberStepper v-if="isSolarPanel" :label="t('resource.reputation')" icon="reputation" :max="20" v-model="reputation"/>
-  </div>
+  </NumberStepperGroup>
   <button type="button" class="btn btn-success btn-lg me-2 mb-2" @click="executed()">
     {{t('botActionDecision.executed')}}
   </button>
@@ -15,6 +15,7 @@ import { useI18n } from 'vue-i18n'
 import toNumber from '@brdgm/brdgm-commons/src/util/form/toNumber'
 import NotPossibleButton from './NotPossibleButton.vue'
 import NumberStepper from '@/components/structure/NumberStepper.vue'
+import NumberStepperGroup from '@/components/structure/NumberStepperGroup.vue'
 import { BotActionDecision } from '@/store/state'
 import BotActionStep from '@/services/BotActionStep'
 import Action from '@/services/enum/Action'
@@ -27,7 +28,8 @@ export default defineComponent({
   inheritAttrs: false,
   components: {
     NotPossibleButton,
-    NumberStepper
+    NumberStepper,
+    NumberStepperGroup
   },
   emits: {
     decide: (_decision: BotActionDecision) => true

@@ -1,5 +1,7 @@
 <template>
-  <NumberStepper :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel" class="mb-3"/>
+  <NumberStepperGroup>
+    <NumberStepper :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel"/>
+  </NumberStepperGroup>
   <output v-if="energyLevel != undefined && !isPossible(0)" class="alert alert-danger d-block">
     <span v-html="t('decisionSkyWatch.notEnoughEnergy')"></span>
   </output>
@@ -18,6 +20,7 @@ import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NotPossibleButton from './NotPossibleButton.vue'
 import NumberStepper from '@/components/structure/NumberStepper.vue'
+import NumberStepperGroup from '@/components/structure/NumberStepperGroup.vue'
 import { BotActionDecision } from '@/store/state'
 import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
@@ -29,7 +32,8 @@ export default defineComponent({
   name: 'DecisionSkyWatch',
   components: {
     NotPossibleButton,
-    NumberStepper
+    NumberStepper,
+    NumberStepperGroup
   },
   emits: {
     decide: (_decision: BotActionDecision) => true
