@@ -141,6 +141,10 @@
     "development": "Development marker",
     "goal": "Goal marker"
   },
+  "numberStepper": {
+    "decrease": "Decrease {label}",
+    "increase": "Increase {label}"
+  },
   "craterIndicator": {
     "title": "Triangle: {triangle}, arrow: {arrow}",
     "triangle": {

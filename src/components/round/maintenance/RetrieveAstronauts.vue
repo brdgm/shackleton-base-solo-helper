@@ -1,8 +1,8 @@
 <template>
   <p v-html="t('retrieveAstronauts.execute')"></p>
   <p v-html="t(hasMarsModule ? 'retrieveAstronauts.botAstronautsMarsShip' : 'retrieveAstronauts.botAstronauts')"></p>
-  <div class="inputs">
-    <NumberSelect v-for="astronaut in astronautTypes" :key="astronaut"
+  <div class="d-flex flex-column gap-2 mb-3">
+    <NumberStepper v-for="astronaut in astronautTypes" :key="astronaut"
         :label="t(`astronautType.${astronaut}`)" iconType="astronaut" :icon="astronaut" :max="maxCount"
         :modelValue="modelValue.astronauts[astronaut]" @update:modelValue="count => updateAstronaut(astronaut, count)"/>
   </div>
@@ -19,8 +19,8 @@
 
   <template v-if="hasFarms">
     <p v-html="t('retrieveAstronauts.farms')"></p>
-    <div class="inputs">
-      <NumberSelect v-for="size in farmSizes" :key="size"
+    <div class="d-flex flex-column gap-2 mb-3">
+      <NumberStepper v-for="size in farmSizes" :key="size"
           :label="t('decisionEvergreenFarms.size', {size})" iconType="corporation-item" :icon="`farm-${size}`" :max="maxCount"
           :modelValue="modelValue.farms?.[size - 1] ?? 0" @update:modelValue="count => updateFarm(size, count)"/>
     </div>
@@ -40,7 +40,7 @@ import NumberInput from '@brdgm/brdgm-commons/src/components/form/NumberInput.vu
 import getAllEnumValues from '@brdgm/brdgm-commons/src/util/enum/getAllEnumValues'
 import AppIcon from '@/components/structure/AppIcon.vue'
 import AstronautIcons from '@/components/structure/AstronautIcons.vue'
-import NumberSelect from '@/components/structure/NumberSelect.vue'
+import NumberStepper from '@/components/structure/NumberStepper.vue'
 import { MaintenanceInput } from '@/store/state'
 import AstronautType from '@/services/enum/AstronautType'
 import Corporation from '@/services/enum/Corporation'
@@ -59,7 +59,7 @@ export default defineComponent({
     AppIcon,
     AstronautIcons,
     NumberInput,
-    NumberSelect
+    NumberStepper
   },
   emits: {
     'update:modelValue': (_value: MaintenanceInput) => true

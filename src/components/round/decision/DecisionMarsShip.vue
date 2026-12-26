@@ -1,15 +1,7 @@
 <template>
-  <div class="inputs mb-3">
-    <label :for="victoryPointsId">
-      <AppIcon type="resource" name="victory-points" class="icon"/> {{t('resource.victory-points')}}
-    </label>
-    <NumberInput :id="victoryPointsId" class="form-control" v-model="victoryPoints" :max="20"/>
-    <template v-if="isSolarPanel">
-      <label :for="reputationId">
-        <AppIcon type="resource" name="reputation" class="icon"/> {{t('resource.reputation')}}
-      </label>
-      <NumberInput :id="reputationId" class="form-control" v-model="reputation" :max="20"/>
-    </template>
+  <div class="d-flex flex-column gap-2 mb-3">
+    <NumberStepper :label="t('resource.victory-points')" icon="victory-points" :max="20" v-model="victoryPoints"/>
+    <NumberStepper v-if="isSolarPanel" :label="t('resource.reputation')" icon="reputation" :max="20" v-model="reputation"/>
   </div>
   <button type="button" class="btn btn-success btn-lg me-2 mb-2" @click="executed()">
     {{t('botActionDecision.executed')}}
@@ -18,12 +10,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, PropType, useId } from 'vue'
+import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
-import NumberInput from '@brdgm/brdgm-commons/src/components/form/NumberInput.vue'
 import toNumber from '@brdgm/brdgm-commons/src/util/form/toNumber'
-import AppIcon from '@/components/structure/AppIcon.vue'
 import NotPossibleButton from './NotPossibleButton.vue'
+import NumberStepper from '@/components/structure/NumberStepper.vue'
 import { BotActionDecision } from '@/store/state'
 import BotActionStep from '@/services/BotActionStep'
 import Action from '@/services/enum/Action'
@@ -35,16 +26,15 @@ export default defineComponent({
   name: 'DecisionMarsShip',
   inheritAttrs: false,
   components: {
-    AppIcon,
     NotPossibleButton,
-    NumberInput
+    NumberStepper
   },
   emits: {
     decide: (_decision: BotActionDecision) => true
   },
   setup() {
     const { t } = useI18n()
-    return { t, victoryPointsId: useId(), reputationId: useId() }
+    return { t }
   },
   props: {
     step: {
@@ -54,8 +44,8 @@ export default defineComponent({
   },
   data() {
     return {
-      victoryPoints: undefined as number|undefined,
-      reputation: undefined as number|undefined
+      victoryPoints: 0 as number|undefined,
+      reputation: 0 as number|undefined
     }
   },
   computed: {
@@ -74,18 +64,3 @@ export default defineComponent({
   }
 })
 </script>
-
-<style lang="scss" scoped>
-.inputs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  .icon {
-    height: 2rem;
-  }
-  .form-control {
-    width: 4rem;
-  }
-}
-</style>

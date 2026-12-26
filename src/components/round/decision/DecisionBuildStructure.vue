@@ -8,8 +8,8 @@
       <label class="form-check-label" :for="`solarPanel-${source}`">{{t(`decisionBuildStructure.solarPanel.${source}`)}}</label>
     </div>
   </fieldset>
-  <NumberSelect v-if="isEnergyLevelRequired" :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel" class="mb-3"/>
-  <output v-if="!isPossible" class="alert alert-danger d-block">
+  <NumberStepper v-if="isEnergyLevelRequired" :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel" class="mb-3"/>
+  <output v-if="!isPossible && !isEnergyLevelMissing" class="alert alert-danger d-block">
     <span v-html="t(`decisionBuildStructure.${isSolarPanelPossible ? 'notEnoughEnergy' : 'noSolarPanel'}`)"></span>
   </output>
 
@@ -26,7 +26,7 @@ import { useI18n } from 'vue-i18n'
 import getAllEnumValues from '@brdgm/brdgm-commons/src/util/enum/getAllEnumValues'
 import AppIcon from '@/components/structure/AppIcon.vue'
 import NotPossibleButton from './NotPossibleButton.vue'
-import NumberSelect from '@/components/structure/NumberSelect.vue'
+import NumberStepper from '@/components/structure/NumberStepper.vue'
 import { BotActionDecision } from '@/store/state'
 import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
@@ -42,7 +42,7 @@ export default defineComponent({
   components: {
     AppIcon,
     NotPossibleButton,
-    NumberSelect
+    NumberStepper
   },
   emits: {
     decide: (_decision: BotActionDecision) => true
@@ -64,7 +64,7 @@ export default defineComponent({
   data() {
     return {
       solarPanel: SolarPanelSource.NONE,
-      energyLevel: this.context.botState.energyLevel
+      energyLevel: this.context.botState.energyLevel as number|undefined
     }
   },
   computed: {
@@ -75,11 +75,15 @@ export default defineComponent({
     isEnergyLevelRequired() : boolean {
       return getSolarPanelEnergy(this.solarPanel) > 0 || getEnergyConsumption(this.structure) > 0
     },
+    isEnergyLevelMissing() : boolean {
+      return this.isEnergyLevelRequired && this.energyLevel == undefined
+    },
     isSolarPanelPossible() : boolean {
-      return getSolarPanelEnergy(this.solarPanel) == 0 || this.energyLevel <= MAX_ENERGY_LEVEL_SOLAR_PANEL
+      return getSolarPanelEnergy(this.solarPanel) == 0 || (this.energyLevel ?? 0) <= MAX_ENERGY_LEVEL_SOLAR_PANEL
     },
     isPossible() : boolean {
-      return !this.isEnergyLevelRequired || resolveStructureEnergy(this.structure, this.energyLevel, this.solarPanel) != undefined
+      return !this.isEnergyLevelRequired || (this.energyLevel != undefined
+          && resolveStructureEnergy(this.structure, this.energyLevel, this.solarPanel) != undefined)
     }
   },
   methods: {

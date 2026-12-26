@@ -141,6 +141,10 @@
     "development": "Entwicklungszähler",
     "goal": "Zielstein"
   },
+  "numberStepper": {
+    "decrease": "{label} verringern",
+    "increase": "{label} erhöhen"
+  },
   "craterIndicator": {
     "title": "Dreieck: {triangle}, Pfeil: {arrow}",
     "triangle": {

@@ -25,11 +25,11 @@ test('maintenance and scoring', async ({ page }) => {
 
   // 2 Tourists, 3 astronauts for 2 free spaces, 1 Farm of size 2 and 1 of size 3
   await page.getByLabel('2 VP', { exact: true }).check()
-  await page.getByLabel('Engineer').selectOption('1')
-  await page.getByLabel('Technician').selectOption('1')
-  await page.getByLabel('Scientist').selectOption('1')
-  await page.getByLabel('Size 2').selectOption('1')
-  await page.getByLabel('Size 3').selectOption('1')
+  await page.getByRole('button', { name: 'Increase Engineer' }).click()
+  await page.getByRole('button', { name: 'Increase Technician' }).click()
+  await page.getByRole('button', { name: 'Increase Scientist' }).click()
+  await page.getByRole('button', { name: 'Increase Size 2' }).click()
+  await page.getByRole('textbox', { name: 'Size 3' }).fill('1')
   await expect(page.locator('.alert-warning')).toContainText('1 Technician')
   // Tourists 4 VP, Farm 2 VP, scientist in a Dome 2 VP
   await expect(page.locator('.alert-info')).toContainText('8 VP and 1 Reputation')
@@ -52,6 +52,6 @@ test('maintenance and scoring', async ({ page }) => {
   await page.getByRole('link', { name: 'Back', exact: true }).click()
   await expect(page.locator('h1')).toHaveText('Round 3: Maintenance Phase')
   await expect(page.getByLabel('2 VP', { exact: true })).toBeChecked()
-  await expect(page.getByLabel('Size 3')).toHaveValue('1')
+  await expect(page.getByRole('textbox', { name: 'Size 3' })).toHaveValue('1')
   await expect(page.locator('.alert-info')).toContainText('8 VP and 1 Reputation')
 })

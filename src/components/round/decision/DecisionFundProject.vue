@@ -1,8 +1,10 @@
 <template>
   <p v-html="t('decisionFundProject.lowestSlot', {corporation:t(`corporation.${corporation}`)})"></p>
-  <NumberSelect :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel" class="mb-2"/>
-  <NumberSelect :label="t('decisionFundProject.energyRequirement')" :min="1" :max="10" v-model="energyRequirement" class="mb-2"/>
-  <NumberSelect :label="t('decisionFundProject.energyConsumption')" :max="5" v-model="energyConsumption" class="mb-3"/>
+  <div class="d-flex flex-column gap-2 mb-3">
+    <NumberStepper :label="t('botActionDecision.energyLevel')" :max="maxEnergyLevel" v-model="energyLevel"/>
+    <NumberStepper :label="t('decisionFundProject.energyRequirement')" :min="1" :max="10" v-model="energyRequirement"/>
+    <NumberStepper :label="t('decisionFundProject.energyConsumption')" :max="5" v-model="energyConsumption"/>
+  </div>
   <fieldset v-if="isSolarPanelRequired" class="mb-3">
     <legend class="fs-6"><span v-html="t('decisionFundProject.solarPanel.title')"></span></legend>
     <div class="form-check" v-for="energy in [1, 2, 0]" :key="energy">
@@ -21,7 +23,7 @@
 import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NotPossibleButton from './NotPossibleButton.vue'
-import NumberSelect from '@/components/structure/NumberSelect.vue'
+import NumberStepper from '@/components/structure/NumberStepper.vue'
 import { BotActionDecision } from '@/store/state'
 import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
@@ -35,7 +37,7 @@ export default defineComponent({
   name: 'DecisionFundProject',
   components: {
     NotPossibleButton,
-    NumberSelect
+    NumberStepper
   },
   emits: {
     decide: (_decision: BotActionDecision) => true
