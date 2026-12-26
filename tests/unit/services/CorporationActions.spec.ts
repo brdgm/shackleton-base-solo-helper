@@ -3,6 +3,7 @@ import Action from '@/services/enum/Action'
 import AstronautType from '@/services/enum/AstronautType'
 import BotActionNoticeType from '@/services/enum/BotActionNoticeType'
 import Corporation from '@/services/enum/Corporation'
+import SolarPanelSource from '@/services/enum/SolarPanelSource'
 import StructureType from '@/services/enum/StructureType'
 import BotActions from '@/services/BotActions'
 import { BotActionDecision, BotStatePersistence } from '@/store/state'
@@ -167,6 +168,33 @@ describe('services/CorporationActions', () => {
       expect(botState.victoryPoints, `${skyWatchPosition}`).to.eq(0)
     }
     expect(corporationAction(SKY_WATCH, [{executed:true, energyLevel:3}]).botState.skyWatchPosition).to.eq(4)
+  })
+
+  it('Sky Watch with a new Solar Panel', () => {
+    const corporations = [SKY_WATCH, MOON_MINING, ARTEMIS_TOURS]
+    const solarPanel = {executed:true, energyLevel:3, energyConsumption:0, solarPanelEnergy:1}
+    const solarPanelNotices = [{type:BotActionNoticeType.SOLAR_PANEL_CENTER}, {type:BotActionNoticeType.ENERGY_LEVEL, energyLevel:4, reputation:1}]
+
+    // perform 3 Corporation actions
+    const threeActions = {card:4, previousCard:1, corporations, botState:{astronautsAvailable:mockAstronautCount(0, 0, 1)}}
+    expect(mockBotActions(threeActions, [executed]).currentStep?.solarPanelAllowed).to.be.true
+    const built = mockBotActions(threeActions, [executed, solarPanel])
+    expect(built.currentStep?.notices).to.eql(solarPanelNotices)
+    expect(built.botState.energyLevel).to.eq(4)
+    expect(built.botState.skyWatchPosition).to.eq(1)
+
+    // 3rd Dome: only one new Solar Panel per turn
+    const thirdDome = {card:4, previousCard:1, corporations, botState:{structuresBuilt:mockStructureCount(2, 0, 0, 0)}}
+    const testCases : [SolarPanelSource, boolean][] = [[SolarPanelSource.NONE, true], [SolarPanelSource.CENTER, true], [SolarPanelSource.NEW_ENERGY_1, false]]
+    for (const [source, expected] of testCases) {
+      const { currentStep } = mockBotActions(thirdDome, [{executed:true, energyLevel:2, solarPanel:source}])
+      expect(currentStep?.action, source).to.eq(Action.CORPORATION_ACTION)
+      expect(currentStep?.solarPanelAllowed, source).to.eq(expected)
+    }
+
+    // visit the Lunar Gateway: not a Command action
+    expect(corporationAction(SKY_WATCH, []).currentStep?.solarPanelAllowed).to.be.undefined
+    expect(corporationAction(SKY_WATCH, [solarPanel]).botState.skyWatchPosition).to.eq(4)
   })
 
   it('To Mars', () => {

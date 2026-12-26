@@ -19,8 +19,17 @@ const FALLBACK_REPUTATION = 2
  * @param context Context
  * @param slot Slot of the Corporation
  * @param fallbackReputation Reputation AstroBot gains if the action is not possible
+ * @param solarPanelAllowed AstroBot may build a new Solar Panel if there is not enough Energy
  */
-type CorporationAction = (context : BotActionContext, slot : CorporationSlot, fallbackReputation? : number) => BotActionGenerator<CorporationActionResult>
+type CorporationAction = (context : BotActionContext, slot : CorporationSlot, fallbackReputation? : number,
+  solarPanelAllowed? : boolean) => BotActionGenerator<CorporationActionResult>
+
+export interface CorporationActionOptions {
+  /** AstroBot gains Reputation if the action is not possible (not for bonuses) */
+  hasFallback?: boolean
+  /** Part of a Command action in which no Solar Panel was built yet, so AstroBot may build one */
+  solarPanelAllowed?: boolean
+}
 
 const CORPORATION_ACTIONS : Record<Corporation, CorporationAction> = {
   [Corporation.ARTEMIS_TOURS]: artemisTours,
@@ -36,12 +45,13 @@ const CORPORATION_ACTIONS : Record<Corporation, CorporationAction> = {
  * Perform the action of a Corporation.
  * @param context Context
  * @param slot Slot of the Corporation
- * @param hasFallback AstroBot gains Reputation if the action is not possible (not for bonuses)
  */
-export default function* performCorporationAction(context : BotActionContext, slot : CorporationSlot, hasFallback : boolean) : BotActionGenerator {
+export default function* performCorporationAction(context : BotActionContext, slot : CorporationSlot,
+    options : CorporationActionOptions = {}) : BotActionGenerator {
+  const { hasFallback, solarPanelAllowed } = options
   const corporation = context.getCorporation(slot)
   const fallbackReputation = hasFallback ? FALLBACK_REPUTATION : undefined
-  const result = yield* CORPORATION_ACTIONS[corporation](context, slot, fallbackReputation)
+  const result = yield* CORPORATION_ACTIONS[corporation](context, slot, fallbackReputation, solarPanelAllowed)
   if (result == CorporationActionResult.SKIPPED) {
     context.addNotice({ type: BotActionNoticeType.CORPORATION_ACTION_NOT_POSSIBLE, corporation, reputation: fallbackReputation })
   }

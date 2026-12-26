@@ -32,6 +32,8 @@ export default interface BotActionStep {
   gainedAstronaut?: AstronautType
   /** Discount on the Energy requirement */
   energyDiscount?: number
+  /** AstroBot may build a new Solar Panel to meet the Energy requirement */
+  solarPanelAllowed?: boolean
   /** Moon Mining: slot of the Shuttle, see getMoonMiningSlots */
   cargoSlot?: string
   /** Space Robotics: Factory, see getFactoryOrder */

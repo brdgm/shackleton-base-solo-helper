@@ -2,6 +2,8 @@ import increaseEnergy, { EnergyResult, MAX_ENERGY_LEVEL_SOLAR_PANEL } from './in
 
 /** Energy AstroBot buys (without spending Credits) on the first spaces of the Energy track */
 const BUY_ENERGY = [5, 3, 1]
+/** Most Energy a new Solar Panel can produce */
+export const MAX_SOLAR_PANEL_ENERGY = 2
 
 export interface EnergyRequirementParams {
   energyLevel: number
