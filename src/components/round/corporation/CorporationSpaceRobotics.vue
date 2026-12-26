@@ -7,10 +7,11 @@
       <TargetGrid :cells="cells" :columns="columns" :target="step.factory" :unavailable="context.botState.factories"/>
     </template>
     <template #instruction>
-      <p v-html="t('rules.corporation.space-robotics.take')"></p>
+      <p v-html="t('rules.corporation.space-robotics.discard')"></p>
       <p v-html="t('rules.corporation.space-robotics.notAvailable')"></p>
     </template>
   </CorporationActionBox>
+  <p class="mt-3 mb-0" v-html="t('rules.corporation.space-robotics.discard')"></p>
 </template>
 
 <script lang="ts">

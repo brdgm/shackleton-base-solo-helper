@@ -6,11 +6,12 @@
     </template>
     <template #instruction>
       <p v-html="takeProject"></p>
-      <p v-html="t('rules.action.take-project.putAway')"></p>
-      <p v-html="t('rules.action.take-project.reveal')"></p>
+      <p v-html="t('rules.action.take-project.discard')"></p>
+      <p v-html="t('rules.action.take-project.noEffects')"></p>
     </template>
   </ActionBox>
   <p class="mt-3 mb-0" v-html="takeProject"></p>
+  <p class="mb-0" v-html="t('rules.action.take-project.discard')"></p>
 </template>
 
 <script lang="ts">

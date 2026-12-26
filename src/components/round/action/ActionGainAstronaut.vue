@@ -15,10 +15,12 @@
       <p v-html="t('rules.action.gain-astronaut.take')"></p>
       <p v-if="hasTies" v-html="t('rules.action.gain-astronaut.tie')"></p>
       <p v-html="t('rules.action.gain-astronaut.notCounted')"></p>
-      <p v-html="t('rules.action.gain-astronaut.putAway')"></p>
+      <p v-html="t(`rules.action.gain-astronaut.${whereToPut}`)"></p>
+      <p v-html="t('rules.action.gain-astronaut.managedByApp')"></p>
     </template>
   </ActionBox>
   <p class="mt-3 mb-0" v-html="t(`rules.action.gain-astronaut.${hasTies ? 'takeWithTie' : 'take'}`)"></p>
+  <p class="mb-0" v-html="t(`rules.action.gain-astronaut.${whereToPut}`)"></p>
 </template>
 
 <script lang="ts">
@@ -26,12 +28,12 @@ import { defineComponent, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ActionBox from '../ActionBox.vue'
 import AppIcon from '@/components/structure/AppIcon.vue'
+import BotActionContext from '@/services/BotActionContext'
 import BotActionStep from '@/services/BotActionStep'
 import AstronautType from '@/services/enum/AstronautType'
 
 export default defineComponent({
   name: 'ActionGainAstronaut',
-  inheritAttrs: false,
   components: {
     ActionBox,
     AppIcon
@@ -44,6 +46,10 @@ export default defineComponent({
     step: {
       type: Object as PropType<BotActionStep>,
       required: true
+    },
+    context: {
+      type: BotActionContext,
+      required: true
     }
   },
   computed: {
@@ -53,6 +59,10 @@ export default defineComponent({
     /** Several types are equally numerous in AstroBot's base */
     hasTies() : boolean {
       return this.astronautPriority.some(group => group.length > 1)
+    },
+    /** With a module on the Mars ship, the astronaut may be placed there on the next screen */
+    whereToPut() : string {
+      return this.context.botState.hasMarsModule ? 'keepForMarsShip' : 'putAway'
     }
   }
 })

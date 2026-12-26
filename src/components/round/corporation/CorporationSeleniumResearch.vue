@@ -12,6 +12,7 @@
     </template>
   </CorporationActionBox>
   <p class="mt-3 mb-0" v-html="t('rules.corporation.selenium-research.discard', {position:t(`rules.corporation.selenium-research.position.${context.triangle}`)})"></p>
+  <p class="mb-0" v-html="t('rules.corporation.selenium-research.refill')"></p>
 </template>
 
 <script lang="ts">

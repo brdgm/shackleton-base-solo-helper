@@ -182,7 +182,7 @@
     "project-not-possible": "There is <b>not enough Energy</b> for a project of <b>{corporation}</b>.",
     "solar-panel-center": "Place the next Solar Panel in clockwise order on the <b>center hex</b>.",
     "corporation-action-not-possible": "The Corporation action of <b>{corporation}</b> is <b>not possible</b>.",
-    "astronaut-returned": "AstroBot's base is full, return the {astronaut} to the <b>Lunar Gateway</b>."
+    "astronaut-returned": "AstroBot's base is full, place 1 {astronaut} from the supply in the <b>Lunar Gateway</b>."
   },
   "decisionBuildStructure": {
     "solarPanel": {
@@ -211,7 +211,7 @@
     "noProject": "No project available"
   },
   "decisionTakeProject": {
-    "victoryPoints": "How many VP is this project worth?"
+    "victoryPoints": "How many VP is the discarded project worth?"
   },
   "decisionMoonMining": {
     "slotOccupied": "Slot is occupied",
@@ -295,21 +295,23 @@
       },
       "gain-astronaut": {
         "title": "Gain an Astronaut",
-        "take": "Take the <b>first type available</b> in the Lunar Gateway, from left to right.",
-        "takeWithTie": "Take the <b>first type available</b> in the Lunar Gateway, from left to right. Types separated by “/” are tied: take the one with the <b>fewest astronauts</b> in the Lunar Gateway.",
-        "tie": "Types separated by “/” are tied: take the one with the <b>fewest astronauts</b> in the Lunar Gateway. If still tied, take the left one.",
-        "notCounted": "An astronaut AstroBot has just placed in the Lunar Gateway in this turn does not count and cannot be taken.",
-        "putAway": "Return the astronaut to the supply, the app manages the astronauts in AstroBot's base."
+        "take": "AstroBot gains the <b>first type available</b> in the Lunar Gateway, from left to right.",
+        "takeWithTie": "AstroBot gains the <b>first type available</b> in the Lunar Gateway, from left to right. Types separated by “/” are tied: it gains the one with the <b>fewest astronauts</b> in the Lunar Gateway.",
+        "tie": "Types separated by “/” are tied: AstroBot gains the one with the <b>fewest astronauts</b> in the Lunar Gateway. If still tied, it gains the left one.",
+        "notCounted": "An astronaut AstroBot has just placed in the Lunar Gateway in this turn does not count and cannot be gained.",
+        "putAway": "Return this astronaut to the supply.",
+        "keepForMarsShip": "Keep this astronaut at hand for the next screen.",
+        "managedByApp": "The app manages the astronauts in AstroBot's base."
       },
       "take-project": {
-        "title": "Take the Project",
-        "take": "Take the visible project of <b>{corporation}</b> with the <b>most VP</b>. In case of a tie, take the <b>{side}</b> one.",
+        "title": "AstroBot's Project",
+        "take": "AstroBot takes the visible project of <b>{corporation}</b> with the <b>most VP</b>, in case of a tie the <b>{side}</b> one.",
         "side": {
           "clockwise": "left",
           "counterclockwise": "right"
         },
-        "putAway": "Put the project aside, AstroBot ignores all its effects.",
-        "reveal": "Reveal a new project of this Corporation."
+        "discard": "Check its VP, then discard it and reveal a new project.",
+        "noEffects": "AstroBot ignores all effects of the project, the app only needs its VP."
       },
       "send-astronaut-to-mars": {
         "title": "Send the Astronaut to the Mars Ship",
@@ -344,7 +346,7 @@
         "noBenefits": "AstroBot does not pay any resources and ignores the benefits of the slot."
       },
       "space-robotics": {
-        "take": "Take the Factory from the highlighted slot and put it aside. AstroBot ignores its effects.",
+        "discard": "Discard the Factory from the highlighted slot. AstroBot ignores its effects.",
         "notAvailable": "If the Factory has already been taken, choose “Factory not available” and the app shows the next one."
       },
       "evergreen-farms": {

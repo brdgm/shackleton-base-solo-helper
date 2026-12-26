@@ -182,7 +182,7 @@
     "project-not-possible": "Es gibt <b>nicht genug Energie</b> für ein Projekt von <b>{corporation}</b>.",
     "solar-panel-center": "Lege die nächste Solaranlage im Uhrzeigersinn auf den <b>zentralen Sektor</b>.",
     "corporation-action-not-possible": "Die Konzernaktion von <b>{corporation}</b> ist <b>nicht möglich</b>.",
-    "astronaut-returned": "AstroBots Basis ist voll, stelle die Arbeitskraft ({astronaut}) zurück in das <b>Lunar Gateway</b>."
+    "astronaut-returned": "AstroBots Basis ist voll, stelle 1 Arbeitskraft ({astronaut}) aus dem Vorrat in das <b>Lunar Gateway</b>."
   },
   "decisionBuildStructure": {
     "solarPanel": {
@@ -211,7 +211,7 @@
     "noProject": "Kein Projekt verfügbar"
   },
   "decisionTakeProject": {
-    "victoryPoints": "Wie viele SP bringt dieses Projekt?"
+    "victoryPoints": "Wie viele SP bringt das abgeworfene Projekt?"
   },
   "decisionMoonMining": {
     "slotOccupied": "Feld ist besetzt",
@@ -295,21 +295,23 @@
       },
       "gain-astronaut": {
         "title": "Erhalte 1 Arbeitskraft",
-        "take": "Nimm die <b>erste verfügbare Art</b> aus dem Lunar Gateway, von links nach rechts.",
-        "takeWithTie": "Nimm die <b>erste verfügbare Art</b> aus dem Lunar Gateway, von links nach rechts. Durch „/“ getrennte Arten sind gleichauf: Nimm die, von der es <b>am wenigsten</b> im Lunar Gateway gibt.",
-        "tie": "Durch „/“ getrennte Arten sind gleichauf: Nimm die, von der es <b>am wenigsten</b> im Lunar Gateway gibt. Bei erneutem Gleichstand nimm die linke.",
-        "notCounted": "Eine Arbeitskraft, die AstroBot in diesem Zug gerade in das Lunar Gateway gestellt hat, zählt nicht und kann nicht genommen werden.",
-        "putAway": "Lege die Arbeitskraft in den Vorrat zurück, die App verwaltet die Arbeitskräfte in AstroBots Basis."
+        "take": "AstroBot erhält die <b>erste verfügbare Art</b> aus dem Lunar Gateway, von links nach rechts.",
+        "takeWithTie": "AstroBot erhält die <b>erste verfügbare Art</b> aus dem Lunar Gateway, von links nach rechts. Durch „/“ getrennte Arten sind gleichauf: Er erhält die, von der es <b>am wenigsten</b> im Lunar Gateway gibt.",
+        "tie": "Durch „/“ getrennte Arten sind gleichauf: AstroBot erhält die, von der es <b>am wenigsten</b> im Lunar Gateway gibt. Bei erneutem Gleichstand erhält er die linke.",
+        "notCounted": "Eine Arbeitskraft, die AstroBot in diesem Zug gerade in das Lunar Gateway gestellt hat, zählt nicht, und er kann sie nicht erhalten.",
+        "putAway": "Lege diese Arbeitskraft in den Vorrat zurück.",
+        "keepForMarsShip": "Halte diese Arbeitskraft für die nächste Seite bereit.",
+        "managedByApp": "Die App verwaltet die Arbeitskräfte in AstroBots Basis."
       },
       "take-project": {
-        "title": "Nimm das Projekt",
-        "take": "Nimm das ausliegende Projekt von <b>{corporation}</b> mit den <b>meisten SP</b>. Bei einem Gleichstand nimm das <b>{side}</b>.",
+        "title": "AstroBots Projekt",
+        "take": "AstroBot nimmt das ausliegende Projekt von <b>{corporation}</b> mit den <b>meisten SP</b>, bei einem Gleichstand das <b>{side}</b>.",
         "side": {
           "clockwise": "linke",
           "counterclockwise": "rechte"
         },
-        "putAway": "Lege das Projekt zur Seite, AstroBot ignoriert alle Effekte.",
-        "reveal": "Decke 1 neues Projekt dieses Konzerns auf."
+        "discard": "Merke dir die SP, wirf es ab und decke 1 neues Projekt auf.",
+        "noEffects": "AstroBot ignoriert alle Effekte des Projekts, die App braucht nur die SP."
       },
       "send-astronaut-to-mars": {
         "title": "Weise die Arbeitskraft dem Raumschiff zu",
@@ -344,7 +346,7 @@
         "noBenefits": "AstroBot bezahlt keine Ressourcen und ignoriert die Belohnungen des Feldes."
       },
       "space-robotics": {
-        "take": "Nimm die Fabrik vom markierten Feld und lege sie zur Seite. AstroBot ignoriert ihre Effekte.",
+        "discard": "Wirf die Fabrik vom markierten Feld ab. AstroBot ignoriert ihre Effekte.",
         "notAvailable": "Wurde die Fabrik bereits genommen, wähle „Fabrik nicht verfügbar“. Die App zeigt dann die nächste an."
       },
       "evergreen-farms": {
