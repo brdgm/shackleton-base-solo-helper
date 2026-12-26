@@ -69,7 +69,7 @@ export default defineComponent({
     },
     /** AstroBot can only contribute with a new Solar Panel */
     isSolarPanelRequired() : boolean {
-      return this.step.solarPanelAllowed == true && !this.hasEnergy(0) && this.hasEnergy(0, MAX_SOLAR_PANEL_ENERGY)
+      return !!this.step.solarPanelAllowed && !this.hasEnergy(0) && this.hasEnergy(0, MAX_SOLAR_PANEL_ENERGY)
     },
     isEnergyMissing() : boolean {
       const isSolarPanelOpen = this.isSolarPanelRequired && this.solarPanelEnergy == undefined
