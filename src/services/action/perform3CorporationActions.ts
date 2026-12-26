@@ -18,7 +18,7 @@ export default function* perform3CorporationActions(context : BotActionContext, 
     return
   }
   for (const slot of getAllEnumValues(CorporationSlot)) {
-    yield* performCorporationAction(context, slot, true)
+    yield* performCorporationAction(context, slot, { hasFallback: true, solarPanelAllowed: true })
   }
   yield* gainAstronaut(context)
 }
