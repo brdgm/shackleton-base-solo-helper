@@ -198,7 +198,7 @@
     "whichAstronaut": "Which astronaut did AstroBot gain?"
   },
   "decisionFundProject": {
-    "lowestSlot": "Enter the values of the lowest visible slot on the right side of the Corporation board of <b>{corporation}</b>:",
+    "lowestSlot": "Check the values of the lowest visible slot on the right side of the Corporation board of <b>{corporation}</b>, and adjust them if they have changed:",
     "energyRequirement": "Energy requirement (white)",
     "energyConsumption": "Energy consumption (red)",
     "solarPanel": {

@@ -5,8 +5,10 @@ import getAllEnumValues from '@brdgm/brdgm-commons/src/util/enum/getAllEnumValue
 import { BotStatePersistence } from '@/store/state'
 import AstronautCount from './AstronautCount'
 import GoalProgress from './GoalProgress'
+import ProjectEnergy from './ProjectEnergy'
 import StructureCount from './StructureCount'
 import AstronautType from './enum/AstronautType'
+import Corporation from './enum/Corporation'
 import CorporationSlot from './enum/CorporationSlot'
 import GoalLevel from './enum/GoalLevel'
 import StructureType from './enum/StructureType'
@@ -22,6 +24,8 @@ export const MAX_SKY_WATCH_POSITION = 12
 export const GOAL_STEPS = 3
 /** Space of the Energy marker at the start of the game (2 players) */
 const INITIAL_ENERGY_LEVEL = 4
+/** Project slot visible at the start of the game, same on all Corporation boards */
+const INITIAL_PROJECT_ENERGY : Readonly<ProjectEnergy> = { requirement: 4, consumption: 1 }
 
 /**
  * AstroBot's state: everything on its base and the Solo board, VP, Reputation and Corporation specific values.
@@ -211,6 +215,18 @@ export default class BotState {
 
   public addProject(victoryPoints : number) : void {
     this._state.value.projects.push(victoryPoints)
+  }
+
+  /**
+   * Get Energy values of the lowest visible project slot, as last entered by the player.
+   * They change only if a Corporation token is taken from the board.
+   */
+  public getProjectEnergy(corporation : Corporation) : Readonly<ProjectEnergy> {
+    return this._state.value.projectEnergy?.[corporation] ?? INITIAL_PROJECT_ENERGY
+  }
+
+  public setProjectEnergy(corporation : Corporation, projectEnergy : ProjectEnergy) : void {
+    this._state.value.projectEnergy = { ...this._state.value.projectEnergy, [corporation]: projectEnergy }
   }
 
   public setEnergyLevel(energyLevel : number) : void {

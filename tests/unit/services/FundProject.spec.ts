@@ -53,6 +53,26 @@ describe('services/FundProject', () => {
     expect(mockBotActions(params, [notEnoughEnergy, notEnoughEnergy, notEnoughEnergy]).currentStep?.action).to.eq(Action.VISIT_LUNAR_GATEWAY)
   })
 
+  it('Energy values entered are kept per Corporation', () => {
+    const initial = {requirement:4, consumption:1}
+    const step1 = mockBotActions(params)
+    expect(step1.botState.getProjectEnergy(Corporation.MOON_MINING)).to.eql(initial)
+
+    // also if there is not enough Energy
+    const step2 = mockBotActions(params, [{executed:true, energyLevel:3, energyRequirement:6, energyConsumption:2}])
+    expect(step2.botState.getProjectEnergy(Corporation.MOON_MINING)).to.eql({requirement:6, consumption:2})
+    expect(step2.botState.getProjectEnergy(Corporation.SELENIUM_RESEARCH)).to.eql(initial)
+
+    // next turn
+    const nextTurn = mockBotActions({...params, botState:step2.botState.toPersistence()}, [{executed:true, energyLevel:8, energyRequirement:7, energyConsumption:2}])
+    expect(nextTurn.botState.getProjectEnergy(Corporation.MOON_MINING)).to.eql({requirement:7, consumption:2})
+    // state before is not changed, so the decision can be undone
+    expect(step2.botState.getProjectEnergy(Corporation.MOON_MINING)).to.eql({requirement:6, consumption:2})
+
+    // not possible: nothing entered
+    expect(mockBotActions(params, [notPossible]).botState.getProjectEnergy(Corporation.MOON_MINING)).to.eql(initial)
+  })
+
   it('no project or slot available', () => {
     expect(mockBotActions(params, [notPossible]).currentStep?.action).to.eq(Action.VISIT_LUNAR_GATEWAY)
   })

@@ -198,7 +198,7 @@
     "whichAstronaut": "Welche Arbeitskraft hat AstroBot erhalten?"
   },
   "decisionFundProject": {
-    "lowestSlot": "Gib die Werte des untersten sichtbaren Feldes am rechten Rand des Konzerntableaus von <b>{corporation}</b> ein:",
+    "lowestSlot": "Prüfe die Werte des untersten sichtbaren Feldes am rechten Rand des Konzerntableaus von <b>{corporation}</b> und passe sie an, falls sie sich geändert haben:",
     "energyRequirement": "Energievoraussetzung (weiß)",
     "energyConsumption": "Energieverbrauch (rot)",
     "solarPanel": {

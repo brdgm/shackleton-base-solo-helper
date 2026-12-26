@@ -24,6 +24,10 @@ export default function* fundProject(context : BotActionContext, astronaut? : As
     if (!decision.executed) {
       break
     }
+    const { energyRequirement, energyConsumption } = decision
+    if (energyRequirement != undefined && energyConsumption != undefined) {
+      context.botState.setProjectEnergy(context.getCorporation(slot), { requirement: energyRequirement, consumption: energyConsumption })
+    }
     if (payEnergy(context, decision, energyDiscount)) {
       const { victoryPoints = 0 } = yield context.createStep({ action: Action.TAKE_PROJECT, slot })
       context.botState.addProject(victoryPoints)

@@ -3,6 +3,7 @@ import { name } from '@/../package.json'
 import Player from '@/services/enum/Player'
 import AstronautCount from '@/services/AstronautCount'
 import GoalProgress from '@/services/GoalProgress'
+import ProjectEnergy from '@/services/ProjectEnergy'
 import StructureCount from '@/services/StructureCount'
 import AstronautType from '@/services/enum/AstronautType'
 import Corporation from '@/services/enum/Corporation'
@@ -164,6 +165,8 @@ export interface BotStatePersistence {
   marsModules: StructureCount
   /** VP of the funded projects */
   projects: number[]
+  /** Energy values of the project slots last entered, only for Corporations with values entered in this game */
+  projectEnergy?: Partial<Record<Corporation, ProjectEnergy>>
   energyLevel: number
   tourists: number
   cargoSlots: string[]

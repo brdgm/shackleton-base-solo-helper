@@ -57,10 +57,12 @@ export default defineComponent({
     }
   },
   data() {
+    const { botState, activeSlot } = this.context
+    const { requirement, consumption } = botState.getProjectEnergy(this.context.getCorporation(this.step.slot ?? activeSlot))
     return {
-      energyLevel: this.context.botState.energyLevel as number|undefined,
-      energyRequirement: undefined as number|undefined,
-      energyConsumption: undefined as number|undefined,
+      energyLevel: botState.energyLevel as number|undefined,
+      energyRequirement: requirement as number|undefined,
+      energyConsumption: consumption as number|undefined,
       /** 0: no Solar Panel left */
       solarPanelEnergy: undefined as number|undefined
     }
